@@ -19,7 +19,8 @@ Each layer depends only on the ones below it.
 | | `Packages/SwiftVNCClient` | `SwiftVNCClient` wraps LibVNCClient; `VNCBackend` adapts it to the contract. |
 | Decoding | `Packages/RemoteDesktopDecode` | VideoToolbox and AudioToolbox decoding for High Performance. |
 | Transport | `Packages/RemoteDesktopTransport` | TCP and UDP, SSH tunnels, SOCKS5, SFTP, and the seeded network impairment layer used by tests. |
-| Wrappers | `Packages/SwiftSSH2`, `SwiftSRTP`, `COpenSSL` | libssh2, libsrtp and OpenSSL. |
+| Wrappers | `Packages/SwiftSSH2`, `SwiftSRTP` | libssh2 and libsrtp. `SwiftSSH2` also holds libssh2's cryptography: `CLibSSH2/crypto` in C, `SSH2Crypto` in Swift. |
+| Arithmetic | `Packages/ModularArithmetic` | Big-number exponentiation for every Diffie-Hellman and SRP login, with a C entry point for LibVNCClient and libssh2. |
 
 `Tools/marionettectl` drives the back ends from a terminal without the app.
 
@@ -58,7 +59,15 @@ Each layer depends only on the ones below it.
   picks the JPEG quality and colour depth; the shim in `CLibVNCClient` keeps one update request
   outstanding, so that a change of pixel format never meets an update already on its way, and
   converts 256-colour pixels back to the 32-bit framebuffer the rest of the app sees.
-- **`ARDProtocol` and `ARDCrypto` are compiled optimised in every configuration.** Unoptimised
-  big-number arithmetic made a debug login take about 3 s.
+- **`ARDProtocol`, `ARDCrypto` and `ModularArithmetic` are compiled optimised in every
+  configuration.** Unoptimised big-number arithmetic made a debug login take about 3 s.
+- **The cryptography is Apple's.** libssh2 has a back end of its own, `CLibSSH2/crypto`:
+  CommonCrypto for hashes, MACs and ciphers; CryptoKit and the Security framework, through
+  `SSH2Crypto`, for keys, signatures and ECDH and X25519; `ModularArithmetic` for Diffie-Hellman.
+  libssh2's `src/crypto.h` has two lines added that include it. AES-GCM is left out: libssh2 hands
+  it over a block at a time, and CryptoKit takes a message whole. `SSH2Crypto` also reads the PEM
+  key formats older than OpenSSH's own. LibVNCClient's `crypto.h` is implemented by
+  `shim/crypto_apple.c`; it has no TLS, so a VNC server that insists on it is reached through an
+  SSH tunnel.
 - **Two licences.** Anything that links LibVNCClient is GPL-3.0-or-later; everything else is
   Apache-2.0, so the Apple back end can be reused without the GPL.

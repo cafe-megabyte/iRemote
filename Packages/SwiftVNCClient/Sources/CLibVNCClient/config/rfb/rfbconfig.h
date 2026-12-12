@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * Build configuration for LibVNCClient on Apple platforms, written by hand in place of the one
- * its CMake build generates from rfbconfig.h.cmakein. TLS and login cryptography come from
- * OpenSSL; zlib is the system's. JPEG (for the Tight encoding) is decoded by the system's own
+ * its CMake build generates from rfbconfig.h.cmakein. Login cryptography comes from CommonCrypto
+ * (shim/crypto_apple.c) and zlib is the system's. There is no TLS, so LibVNCClient does not offer
+ * the TLS and VeNCrypt security types. JPEG (for the Tight encoding) is decoded by the system's own
  * decoder through the shim's TurboJPEG functions (shim/jpeg.c).
  */
 #ifndef _RFB_RFBCONFIG_H
@@ -41,7 +42,6 @@
 #define LIBVNCSERVER_HAVE_VPRINTF 1
 #define LIBVNCSERVER_HAVE_MMAP 1
 #define LIBVNCSERVER_IPv6 1
-#define LIBVNCSERVER_HAVE_LIBSSL 1
 
 #define LIBVNCSERVER_PACKAGE_STRING "LibVNCServer 0.9.15"
 #define LIBVNCSERVER_PACKAGE_VERSION "0.9.15"

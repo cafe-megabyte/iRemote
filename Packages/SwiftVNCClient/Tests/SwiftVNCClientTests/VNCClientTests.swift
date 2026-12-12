@@ -164,13 +164,7 @@ private final class Observed: Sendable {
         client.disconnect()
     }
 
-    /// LibVNCClient's DES code loads and unloads OpenSSL providers by hand, which would leave the
-    /// process without its default algorithms; every later login and SSH tunnel depends on those.
-    @Test func aPasswordLoginLeavesTheRestOfOpenSSLWorking() async throws {
-        let (client, _, _, _) = start(password: "s3cret", credential: VNCCredential(password: "s3cret"))
-        _ = try await client.connect()
-        client.disconnect()
-        #expect(marionette_vnc_crypto_self_test() == 1)
+    @Test func theLoginCryptographyGivesKnownAnswers() {
         #expect(marionette_vnc_crypto_self_test() == 1)
     }
 

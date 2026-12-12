@@ -1,4 +1,0 @@
-[submodule "ThirdParty/openssl"]
-	path = ThirdParty/openssl
-	url = https://github.com/openssl/openssl.git
-	shallow = true

@@ -12,8 +12,6 @@
 #include <sys/socket.h>
 #include <unistd.h>
 #include <zlib.h>
-#include <openssl/provider.h>
-#include <openssl/rand.h>
 #include <rfb/rfbclient.h>
 #include "crypto.h"
 #include "../include/CLibVNCClient.h"
@@ -134,26 +132,49 @@ static pthread_once_t log_once = PTHREAD_ONCE_INIT;
 static void install_log_hooks(void) {
     rfbClientLog = log_info;
     rfbClientErr = log_error;
-    /* LibVNCClient loads OpenSSL's "legacy" and "default" providers around each DES operation and
-       unloads them afterwards. Once a provider has been loaded by hand OpenSSL stops falling back
-       to the default one, so after the first VNC password every later use of OpenSSL in the
-       process would fail (the next login to a Mac, an SSH tunnel). Holding both for the life of
-       the process turns that load and unload into a reference count going up and down. */
-    OSSL_PROVIDER_load(NULL, "default");
-    OSSL_PROVIDER_load(NULL, "legacy");
 }
 
 int marionette_vnc_crypto_self_test(void) {
-    pthread_once(&log_once, install_log_hooks);
-    static const unsigned char key[8] = {1, 2, 3, 4, 5, 6, 7, 8};
-    static const unsigned char aes_key[16] = {0};
-    unsigned char block[16] = {0}, sealed[32], random[16];
-    int sealed_length = 0;
-    /* DES is in the legacy provider; AES and the random generator (which every key exchange
-       needs) are in the default one. In that order on purpose. */
-    if (!encrypt_rfbdes(sealed, &sealed_length, key, block, sizeof(block))) return 0;
-    if (!encrypt_aes128ecb(sealed, &sealed_length, aes_key, block, sizeof(block))) return 0;
-    if (RAND_bytes(random, sizeof(random)) != 1) return 0;
+    /* Known answers from OpenSSL. The VNC response to the challenge 00 01 … 0f for the password
+       "password"; FIPS-197's AES-128 example; MD5 and SHA-1 of "abc". */
+    static const unsigned char password[8] = {'p', 'a', 's', 's', 'w', 'o', 'r', 'd'};
+    static const unsigned char response[16] = {0xb8, 0x66, 0x92, 0x41, 0x25, 0xc8, 0xee, 0xbb,
+                                               0x9d, 0xeb, 0xc1, 0xdb, 0x61, 0xc5, 0x38, 0xe2};
+    static const unsigned char aes_key[16] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
+                                              0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f};
+    static const unsigned char aes_plain[16] = {0x00, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77,
+                                                0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff};
+    static const unsigned char aes_sealed[16] = {0x69, 0xc4, 0xe0, 0xd8, 0x6a, 0x7b, 0x04, 0x30,
+                                                 0xd8, 0xcd, 0xb7, 0x80, 0x70, 0xb4, 0xc5, 0x5a};
+    static const unsigned char md5_abc[16] = {0x90, 0x01, 0x50, 0x98, 0x3c, 0xd2, 0x4f, 0xb0,
+                                              0xd6, 0x96, 0x3f, 0x7d, 0x28, 0xe1, 0x7f, 0x72};
+    static const unsigned char sha1_abc[20] = {0xa9, 0x99, 0x3e, 0x36, 0x47, 0x06, 0x81, 0x6a, 0xba, 0x3e,
+                                               0x25, 0x71, 0x78, 0x50, 0xc2, 0x6c, 0x9c, 0xd0, 0xd8, 0x9d};
+    unsigned char block[16], digest[20];
+    int length = 0;
+
+    /* In place, as LibVNCClient encrypts the challenge. */
+    for (int i = 0; i < 16; i++) block[i] = (unsigned char)i;
+    if (!encrypt_rfbdes(block, &length, password, block, sizeof(block)) || length != 16) return 0;
+    if (memcmp(block, response, sizeof(response)) != 0) return 0;
+    if (!decrypt_rfbdes(block, &length, password, block, sizeof(block)) || block[15] != 15) return 0;
+    if (!encrypt_aes128ecb(block, &length, aes_key, aes_plain, sizeof(aes_plain))) return 0;
+    if (memcmp(block, aes_sealed, sizeof(aes_sealed)) != 0) return 0;
+    if (!hash_md5(digest, "abc", 3) || memcmp(digest, md5_abc, sizeof(md5_abc)) != 0) return 0;
+    if (!hash_sha1(digest, "abc", 3) || memcmp(digest, sha1_abc, sizeof(sha1_abc)) != 0) return 0;
+
+    /* Diffie-Hellman both ways round in UltraVNC's 64-bit group (2^64 - 59, generator 5), and a
+       public value of 1, which would fix the secret, refused. */
+    static const uint8_t prime[8] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xc5};
+    static const uint8_t generator[8] = {0, 0, 0, 0, 0, 0, 0, 5};
+    static const uint8_t one[8] = {0, 0, 0, 0, 0, 0, 0, 1};
+    uint8_t ours[8], our_public[8], theirs[8], their_public[8], secret[8], their_secret[8];
+    if (!dh_generate_keypair(ours, our_public, generator, sizeof(generator), prime, sizeof(prime))) return 0;
+    if (!dh_generate_keypair(theirs, their_public, generator, sizeof(generator), prime, sizeof(prime))) return 0;
+    if (!dh_compute_shared_key(secret, ours, their_public, prime, sizeof(prime))) return 0;
+    if (!dh_compute_shared_key(their_secret, theirs, our_public, prime, sizeof(prime))) return 0;
+    if (memcmp(secret, their_secret, sizeof(secret)) != 0) return 0;
+    if (dh_compute_shared_key(secret, ours, one, prime, sizeof(prime))) return 0;
     return 1;
 }
 

@@ -3,6 +3,7 @@
 
 public import ARDProtocol
 import BigInt
+import ModularArithmetic
 public import Foundation
 
 /// Security type 30: a Diffie-Hellman exchange whose shared secret encrypts the account's name and

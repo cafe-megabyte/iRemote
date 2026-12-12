@@ -10,6 +10,7 @@
 import ARDProtocol
 import BigInt
 import CommonCrypto
+import ModularArithmetic
 public import Foundation
 
 /// Security type 36: SRP-6a over RFC 5054's 4096-bit group (2048-bit for wayshare) with SHA-512, the

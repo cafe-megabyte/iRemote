@@ -13,7 +13,7 @@ let package = Package(
         .library(name: "VNCBackend", targets: ["VNCBackend"]),
     ],
     dependencies: [
-        .package(path: "../COpenSSL"),
+        .package(path: "../ModularArithmetic"),
         .package(path: "../RemoteDesktopCore"),
         .package(path: "../RemoteDesktopTransport"),
     ],
@@ -22,19 +22,20 @@ let package = Package(
         // source. GPL-2.0-or-later, which makes everything that links this package GPL.
         .target(
             name: "CLibVNCClient",
-            dependencies: [.product(name: "COpenSSL", package: "COpenSSL")],
+            // ModularArithmetic does the Diffie-Hellman arithmetic of shim/crypto_apple.c.
+            dependencies: [.product(name: "ModularArithmetic", package: "ModularArithmetic")],
             sources: [
                 "shim/shim.c",
                 "shim/jpeg.c",
+                "shim/crypto_apple.c",
                 "libvncserver/src/libvncclient/cursor.c",
                 "libvncserver/src/libvncclient/listen.c",
                 // rfbclient.c includes the encoding decoders (zrle.c, hextile.c, ...) as templates.
                 "libvncserver/src/libvncclient/rfbclient.c",
                 "libvncserver/src/libvncclient/sockets.c",
                 "libvncserver/src/libvncclient/vncviewer.c",
-                "libvncserver/src/libvncclient/tls_openssl.c",
+                "libvncserver/src/libvncclient/tls_none.c",
                 "libvncserver/src/common/sockets.c",
-                "libvncserver/src/common/crypto_openssl.c",
                 "libvncserver/src/common/minilzo.c",
             ],
             publicHeadersPath: "include",

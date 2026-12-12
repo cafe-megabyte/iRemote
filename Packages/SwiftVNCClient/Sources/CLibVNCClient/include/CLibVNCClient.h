@@ -133,8 +133,8 @@ int marionette_vnc_send_pointer(marionette_vnc_client *client, int x, int y, int
  */
 int marionette_vnc_send_clipboard(marionette_vnc_client *client, const char *utf8, int utf8_length, const char *latin1, int latin1_length);
 /**
- * Checks that both the old ciphers VNC passwords need and the modern ones are usable, in the order
- * that would expose one disabling the other. Returns 1 when they are.
+ * Checks LibVNCClient's cryptography against known answers: the VNC password response, AES-128,
+ * MD5, SHA-1 and a Diffie-Hellman agreement. Returns 1 when all of them hold.
  */
 int marionette_vnc_crypto_self_test(void);
 /**

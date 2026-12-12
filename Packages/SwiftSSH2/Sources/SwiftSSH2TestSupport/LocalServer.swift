@@ -130,13 +130,17 @@ public final class LocalSSHServer: @unchecked Sendable {
     public private(set) var keys: [String: Data] = [:]
     public private(set) var hostFingerprint = ""
 
-    public init() throws {
+    /// - Parameters:
+    ///   - hostKey: `ssh-keygen` arguments for the host key, such as `["-t", "rsa", "-b", "2048"]`.
+    ///   - settings: lines added to sshd's configuration, such as `Ciphers aes128-cbc` to offer
+    ///     clients that one cipher only.
+    public init(hostKey: [String] = ["-t", "ed25519"], settings: [String] = []) throws {
         directory = FileManager.default.temporaryDirectory.appending(path: "swiftssh2-\(UUID().uuidString.prefix(8))")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         port = freePort()
 
         func path(_ name: String) -> String { directory.appending(path: name).path }
-        try runTool("/usr/bin/ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-f", path("host")])
+        try runTool("/usr/bin/ssh-keygen", ["-q"] + hostKey + ["-N", "", "-f", path("host")])
         // "256 SHA256:… comment (ED25519)"
         hostFingerprint = try runTool("/usr/bin/ssh-keygen", ["-lf", path("host.pub")]).split(separator: " ")[1].description
 
@@ -176,6 +180,7 @@ public final class LocalSSHServer: @unchecked Sendable {
         # drop some at random; tests on a slow machine get there.
         PerSourcePenalties no
         MaxStartups 100
+        \(settings.joined(separator: "\n"))
         """
         try configuration.write(toFile: path("sshd_config"), atomically: true, encoding: .utf8)
 
@@ -214,7 +219,11 @@ public final class LocalSSHServer: @unchecked Sendable {
 
     public func stop() {
         try? lifeline.fileHandleForWriting.close()
-        if process.isRunning { process.waitUntilExit() }
+        // Polled rather than `waitUntilExit()`, which never returns now and then when servers of
+        // tests running side by side stop together. The keeper is gone within a second or two.
+        for _ in 0..<500 where process.isRunning {
+            usleep(20_000)
+        }
     }
 
     /// A connected session, not logged in.

@@ -19,6 +19,7 @@ let package = Package(
         .package(path: "../SwiftSRTP"),
         .package(path: "../RemoteDesktopDecode"),
         .package(path: "../RemoteDesktopTransport"),
+        .package(path: "../ModularArithmetic"),
         .package(path: "../BigInt"),
     ],
     targets: [
@@ -35,7 +36,11 @@ let package = Package(
         // Login mathematics and the record layer. No I/O.
         .target(
             name: "ARDCrypto",
-            dependencies: ["ARDProtocol", .product(name: "BigInt", package: "BigInt")],
+            dependencies: [
+                "ARDProtocol",
+                .product(name: "BigInt", package: "BigInt"),
+                .product(name: "ModularArithmetic", package: "ModularArithmetic"),
+            ],
             // Optimised in every configuration: unoptimised, a login's 4096-bit arithmetic takes
             // seconds, and debug builds are where the app is run most.
             swiftSettings: [.unsafeFlags(["-O"])]
@@ -53,7 +58,10 @@ let package = Package(
         ),
         .target(name: "ARDTestSupport", path: "Tests/ARDTestSupport"),
         .testTarget(name: "ARDProtocolTests", dependencies: ["ARDProtocol", "ARDTestSupport"], resources: [.copy("Fixtures")]),
-        .testTarget(name: "ARDCryptoTests", dependencies: ["ARDCrypto", "ARDTestSupport"]),
+        .testTarget(
+            name: "ARDCryptoTests",
+            dependencies: ["ARDCrypto", "ARDTestSupport", .product(name: "ModularArithmetic", package: "ModularArithmetic")]
+        ),
         .testTarget(
             name: "AppleScreenSharingTests",
             dependencies: [
@@ -61,6 +69,7 @@ let package = Package(
                 "ARDProtocol",
                 "ARDCrypto",
                 .product(name: "BigInt", package: "BigInt"),
+                .product(name: "ModularArithmetic", package: "ModularArithmetic"),
                 .product(name: "RemoteDesktopDecode", package: "RemoteDesktopDecode"),
                 .product(name: "SwiftSRTP", package: "SwiftSRTP"),
                 .product(name: "RemoteDesktopConformance", package: "RemoteDesktopCore"),

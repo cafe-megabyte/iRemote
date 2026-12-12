@@ -7,6 +7,7 @@ import BigInt
 import CoreMedia
 import CoreVideo
 import Foundation
+import ModularArithmetic
 import RemoteDesktopCore
 import SwiftSRTP
 import Synchronization

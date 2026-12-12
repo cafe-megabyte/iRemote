@@ -57,7 +57,7 @@ Needs a Mac with Xcode 27.1 or later (with the iOS platform) and [XcodeGen](http
 
 ```
 git clone <repository> && cd <repository>
-Scripts/bootstrap.sh          # fetches the pinned dependencies, builds OpenSSL (about ten minutes), makes the Xcode project
+Scripts/bootstrap.sh          # makes the Xcode project
 open Marionette.xcodeproj     # choose your team under Signing & Capabilities, then run the Marionette scheme
 ```
 

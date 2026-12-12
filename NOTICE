@@ -10,11 +10,8 @@ libsrtp — https://github.com/cisco/libsrtp
 libssh2 — https://github.com/libssh2/libssh2
   Copyright © 2004–2023 Sara Golemon, Daniel Stenberg, Simon Josefsson, The Written Word, Inc.
   and others (see its COPYING). BSD 3-Clause License.
-  Compiled from source in Packages/SwiftSSH2 (release 1.11.1, copied in, unmodified).
-
-OpenSSL — https://github.com/openssl/openssl
-  Copyright © 1998–2026 The OpenSSL Project Authors. Apache License 2.0.
-  Built from source by Scripts/build-deps.sh (git submodule in ThirdParty/openssl, unmodified).
+  Compiled from source in Packages/SwiftSSH2 (release 1.11.1, copied in), with two lines added to
+  src/crypto.h that include the cryptography back end in Packages/SwiftSSH2/Sources/CLibSSH2/crypto.
 
 LibVNCServer (its client half, LibVNCClient) — https://github.com/LibVNC/libvncserver
   Copyright © 1999 AT&T Laboratories Cambridge; © 2000–2002 Constantin Kaplinsky;

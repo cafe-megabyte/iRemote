@@ -1,7 +1,7 @@
 // Copyright © 2026 Turing Software, LLC
 // SPDX-License-Identifier: Apache-2.0
 
-import BigInt
+public import BigInt
 import Foundation
 
 /// `base ^ exponent mod modulus` for an odd modulus, by Montgomery multiplication over 64-bit limbs.
@@ -13,8 +13,8 @@ import Foundation
 /// The exponent is processed in fixed 4-bit windows: always four squarings and one multiplication,
 /// and the multiplier is read from the table by scanning all of it, so neither the sequence of
 /// operations nor the memory touched depends on the secret exponent's bits.
-enum ModularPower {
-    static func power(_ base: BigUInt, _ exponent: BigUInt, modulus: BigUInt) -> BigUInt {
+public enum ModularPower {
+    public static func power(_ base: BigUInt, _ exponent: BigUInt, modulus: BigUInt) -> BigUInt {
         precondition(modulus > 1 && modulus[bitAt: 0], "Montgomery arithmetic needs an odd modulus above 1")
         let context = Montgomery(modulus: modulus)
         return context.power(base % modulus, exponent)

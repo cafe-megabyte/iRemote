@@ -6,6 +6,7 @@ import ARDProtocol
 import ARDTestSupport
 import BigInt
 import Foundation
+import ModularArithmetic
 import Testing
 
 /// Hands out one fixed value, whatever is asked for: the viewer's SRP private key in the transcript.

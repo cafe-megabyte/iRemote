@@ -51,6 +51,8 @@
 #include "os400qc3.h"
 #elif defined(LIBSSH2_WINCNG)
 #include "wincng.h"
+#elif defined(LIBSSH2_APPLE)
+#include "libssh2_apple.h"
 #else
 #error "no cryptography backend selected"
 #endif

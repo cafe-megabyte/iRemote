@@ -10,7 +10,6 @@ xcuserdata/
 /.env.*
 !/.env.example
 *.xcuserstate
-ThirdParty/build/
 /Artifacts/
 *.pcap
 *.keylog
