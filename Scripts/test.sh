@@ -21,7 +21,7 @@ else
 fi
 
 # Swift Testing otherwise starts every test of a package at once: MarionetteKit's three hundred
-# sessions then take 6 GB and queue on the one main actor, and on a CI runner with few cores tests
+# sessions then take 6 GB and queue on the one main actor, and on a machine with few cores tests
 # that wait for a connection time out by the dozen. As many at a time as there are cores runs as fast.
 export SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH="${SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH:-$(sysctl -n hw.activecpu)}"
 
@@ -29,7 +29,7 @@ status=0
 output="$(mktemp)"
 trap 'rm -f "$output"' EXIT
 # Prints the lines matching $1, and each issue or warning with the lines under it that say what
-# was expected and what came: they are what a failure on CI has to be understood from.
+# was expected and what came: they are what a failure has to be understood from.
 summarise() {
     awk -v keep="$1" '
         /recorded (an issue|a warning)/ { print; details = 12; next }

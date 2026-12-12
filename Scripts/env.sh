@@ -25,7 +25,7 @@
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 file="${MARIONETTE_ENV_FILE:-$root/.env}"
-path_keys=" MARIONETTE_DEVELOPMENT_PROFILE MARIONETTE_DISTRIBUTION_PROFILE MARIONETTE_ASC_KEY "
+path_keys=" MARIONETTE_DEVELOPMENT_PROFILE "
 
 usage() { sed -n '9,14p' "$0" | sed 's/^# //' >&2; exit 2; }
 valid_key() { [[ "$1" =~ ^MARIONETTE_[A-Z0-9_]+$ ]] || { echo "Not a setting name: $1" >&2; exit 2; }; }

@@ -11,8 +11,8 @@ mistakes to avoid.
 
 ## Before building
 
-- `Marionette.xcodeproj` is generated. Run `xcodegen generate` after adding, moving or removing a
-  source file, but never while a build or test run is using the project.
+- `App/Marionette` and `App/MarionetteUITests` are folders Xcode keeps in step with the disk: a file
+  added, moved or removed there needs no change to the project.
 - Give each concurrent job its own `-derivedDataPath` (`DerivedData` for tests and the scripts,
   `DerivedData-device` for a device). Two `xcodebuild` runs in one folder wait on each other or fail.
 - Look at `xcrun simctl list devices booted` and `uptime` first. Use a simulator that is already
@@ -55,9 +55,6 @@ that check a failed build leaves the old app on the device and the launch looks 
   `Scripts/env.sh set MARIONETTE_DEVICE --connected [model]`, which keeps the identifier out of the
   conversation. Keep the team, the profile and the device identifier out of files, commits and
   reports.
-- To try the build that GitHub Actions made rather than a local one, download the run's
-  `Marionette.xcarchive` artifact (`gh run download <run id> -n Marionette.xcarchive -D <folder>`)
-  and run `Scripts/sign-archive.sh device <folder>/Marionette.xcarchive.zip`.
 - Signing needs a profile that covers the bundle identifier and that device. If none does, that is
   for the person to fix in their developer account.
 - A locked device refuses the launch. The install has still happened: ask the person to open the app.

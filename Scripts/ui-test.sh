@@ -186,7 +186,6 @@ if [[ "${free_memory:-100}" -lt 30 ]]; then
 fi
 
 if [[ "$build" -eq 1 ]]; then
-    if command -v xcodegen >/dev/null 2>&1; then xcodegen generate --quiet; fi
     echo "==> Building"
     xcodebuild build-for-testing -project Marionette.xcodeproj -scheme Marionette \
         -destination "generic/platform=iOS Simulator" -derivedDataPath "$DERIVED" -quiet

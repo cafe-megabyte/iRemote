@@ -26,13 +26,6 @@ DERIVED="DerivedData"
 OUTPUT="Artifacts/screenshots"
 RUNNER_BUNDLE_ID="llc.turing.Marionette.UITests.xctrunner"
 
-if command -v xcodegen >/dev/null 2>&1; then
-    xcodegen generate --quiet
-elif [[ ! -d Marionette.xcodeproj ]]; then
-    echo "error: Marionette.xcodeproj is generated from project.yml; install xcodegen (brew install xcodegen)." >&2
-    exit 1
-fi
-
 udid_for() {
     xcrun simctl list devices available -j | /usr/bin/python3 -c '
 import json, sys

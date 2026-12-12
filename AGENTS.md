@@ -1,14 +1,16 @@
 # Marionette
 
 A remote desktop app for iPhone, iPad and iPhone Duo. It speaks Apple's Screen Sharing protocol,
-High Performance mode included, and plain VNC as a fallback. Swift 6 and SwiftUI over Swift packages;
-the Xcode project is generated from `project.yml`.
+High Performance mode included, and plain VNC as a fallback. Swift 6 and SwiftUI over Swift packages
+and `Marionette.xcodeproj`. Every dependency is in the repository: a clone builds with Xcode alone,
+without a network connection.
 
 ## Read before working
 
 | For | Read |
 |---|---|
 | Setting up a clone and building | [README.md](README.md) |
+| Merging upstream Marionette's changes | [README.md](README.md#upstream), `Scripts/sync-upstream.sh` |
 | Where code lives and why it is shaped so | [Docs/architecture.md](Docs/architecture.md) |
 | How code, comments, UI and text are written | [Docs/coding-guide.md](Docs/coding-guide.md) |
 | Running the tests, the app and `marionettectl` | [Docs/testing.md](Docs/testing.md) |
@@ -27,7 +29,6 @@ you start.
 - `live-testing`: anything that connects to a real Mac or VNC server.
 - `protocol-research`: finding out what a Mac does, and turning it into code and documentation.
 - `ui-review`: any change to a screen, control, gesture or user-visible text.
-- `release`: setting the version, and uploading the CI build of it to App Store Connect.
 - `app-store-assets`: capturing and rendering the App Store's screenshots, promo images and
   creative assets.
 

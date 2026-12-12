@@ -1,7 +1,6 @@
 # Testing
 
-Run `Scripts/bootstrap.sh` once before anything below. In the commands, replace each `<…>` with a
-value; `xcrun simctl list devices available` lists the simulators and their identifiers.
+In the commands, replace each `<…>` with a value; `xcrun simctl list devices available` lists the simulators and their identifiers.
 
 ## Local settings
 
@@ -10,10 +9,8 @@ which git ignores. `.env.example` lists the keys; a variable set in the environm
 
 | Key | What it is | Used by |
 |---|---|---|
-| `MARIONETTE_DEVELOPMENT_PROFILE` | path to a development profile that covers `llc.turing.Marionette` and the device | building for a device, `Scripts/sign-archive.sh device` |
+| `MARIONETTE_DEVELOPMENT_PROFILE` | path to a development profile that covers `llc.turing.Marionette` and the device | building for a device |
 | `MARIONETTE_DEVICE` | the device's UDID | the same |
-| `MARIONETTE_DISTRIBUTION_PROFILE` | path to an App Store profile for `llc.turing.Marionette` | `Scripts/sign-archive.sh upload` |
-| `MARIONETTE_ASC_KEY`, `MARIONETTE_ASC_ISSUER` | path to an App Store Connect API key (`AuthKey_<key id>.p8`) and its issuer ID; `MARIONETTE_ASC_KEY_ID` when the file name does not give the key ID | the same |
 | `MARIONETTE_TEST_HOST_PROFILE` | the keychain profile `Scripts/with-test-host.sh` uses without `--profile` | live tests |
 
 ```
@@ -34,8 +31,7 @@ Scripts/test.sh
 Runs `swift test` for every package on this Mac; `swift test --package-path Packages/<Name> --filter
 <pattern>` runs one package or one test. The script runs as many tests at a time as the Mac has
 cores, through `SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH`. `swift test` on its own starts all
-of a package's tests at once, and MarionetteKit's then time out on a machine with few cores, such as
-a CI runner. Nothing here touches the network: protocol code is
+of a package's tests at once, and MarionetteKit's then time out on a machine with few cores. Nothing here touches the network: protocol code is
 tested against recorded fixtures and scripted servers (`ScriptedMac` for Apple's protocol, a scripted
 RFB server for LibVNCClient, an `sshd` on the loopback interface for SSH), and network conditions
 are simulated with a seeded impairment layer. Every back end also has to pass the conformance suite in
@@ -265,28 +261,9 @@ step, including file drags, gestures and raw messages, is listed above `runInput
 - A wrong account and a wrong password look alike, and so does an account that may not use Screen
   Sharing.
 
-## Continuous integration and releases
+## Releases
 
-`.github/workflows/build.yml` runs on every push to a branch, not on a pushed tag. One job builds
-an unsigned archive of the Release configuration and keeps it as the run's `Marionette.xcarchive`
-artifact (a zip) for 30 days; the other runs `Scripts/test.sh`. Caches are saved from `main` only:
-OpenSSL, keyed on its submodule commit and the Xcode version, and Xcode's compilation cache for the
-archive, which is keyed on content and so carries over to a fresh checkout.
-
-`Scripts/sign-archive.sh` signs such an archive, or the zip of one, with the settings above:
-
-```
-gh run download <run id> -n Marionette.xcarchive -D <folder>
-Scripts/sign-archive.sh device <folder>/Marionette.xcarchive.zip     # installs and launches on MARIONETTE_DEVICE
-Scripts/sign-archive.sh upload <folder>/Marionette.xcarchive.zip     # uploads to App Store Connect
-Scripts/sign-archive.sh check device|upload                          # checks the settings only
-```
-
-Options (`--profile`, `--device`, `--key`, `--issuer`, `--key-id`) override `.env`. The Apple
-Development or Apple Distribution certificate for the profile's team must be in the login keychain.
-The script refuses a profile that has expired, is for another app or is of the wrong kind, and checks
-the signed app's entitlements before installing or uploading it.
-
-To release, an agent follows the [`release` skill](../.agents/skills/release/SKILL.md): it raises the
-build number in `project.yml` (`.agents/skills/release/scripts/set-version.sh [version] [build]`),
-pushes the change to `main`, waits for the run to pass and uploads its archive.
+There is no continuous integration; `Scripts/test.sh` and, for changes to the UI, `Scripts/ui-test.sh`
+are run before a change goes in. The version and build are `MARKETING_VERSION` and
+`CURRENT_PROJECT_VERSION` in the project's build settings. A release is archived with Product ›
+Archive in Xcode and uploaded to App Store Connect from the Organizer.

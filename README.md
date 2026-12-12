@@ -52,27 +52,35 @@ mode, and works with any VNC server as a fallback.
 
 ## Building
 
-Needs a Mac with Xcode 27.1 or later (with the iOS platform) and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
-(`brew install xcodegen`). The app runs on iOS and iPadOS 26 or later.
+Needs a Mac with Xcode 27.1 or later (with the iOS platform), and nothing else: every dependency is
+in the repository, so a clone builds without a network connection. The app runs on iOS and iPadOS 26
+or later.
 
 ```
 git clone <repository> && cd <repository>
-Scripts/bootstrap.sh          # makes the Xcode project
 open Marionette.xcodeproj     # choose your team under Signing & Capabilities, then run the Marionette scheme
 ```
 
-The Xcode project is generated from `project.yml` and is not checked in; run `xcodegen generate` after
-changing that file or adding, moving or removing a source file. To sign from the command line, pass `MARIONETTE_PROVISIONING_PROFILE=<uuid>` to
-`xcodebuild` in place of `PROVISIONING_PROFILE`.
+`App/Marionette` and `App/MarionetteUITests` are folders Xcode keeps in step with the disk: a file
+added there belongs to its target without further steps. To sign from the command line, pass
+`MARIONETTE_PROVISIONING_PROFILE=<uuid>` to `xcodebuild` in place of `PROVISIONING_PROFILE`.
 
 On the Mac you connect to, turn on **Screen Sharing** (System Settings › General › Sharing). Turn on
 **Remote Login** as well to use SSH tunnels and file browsing.
 
+## Upstream
+
+This copy follows [Marionette](https://github.com/TuringSoftware/Marionette), the git remote
+`upstream`, and differs from it in what lets it build with Xcode alone: the C libraries and BigInt
+are in the repository rather than fetched, the Xcode project is kept in Xcode rather than generated
+from `project.yml`, and there is no continuous integration. `Scripts/sync-upstream.sh` merges
+upstream's changes, carries these differences through and says what is left to do by hand, such as
+a change to `project.yml` that the Xcode project needs too.
+
 ## Documentation
 
 - [Architecture](Docs/architecture.md): the layers, the packages and the decisions behind them.
-- [Testing](Docs/testing.md): unit, UI, screenshot and live tests, `marionettectl`, continuous
-  integration and releases.
+- [Testing](Docs/testing.md): unit, UI, screenshot and live tests, `marionettectl` and releases.
 - [Test machines](Docs/test-machines.md): setting up the Macs and VNC servers the live tests use.
 - [App Store assets](Docs/app-store-assets.md): making the screenshots, promo images, product page
   header and search result image.
