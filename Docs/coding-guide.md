@@ -129,9 +129,11 @@ people something the screen does not already show them.
 - Choose third-party libraries for being well established: long-lived, widely used and actively
   maintained. Licence is not a selection criterion; the project takes the most permissive licence its
   dependencies allow.
-- Third-party source is never copied in. C libraries are git submodules pinned to release tags and
-  compiled by SwiftPM from an explicit source list; OpenSSL is built by `Scripts/build-deps.sh` into an
-  xcframework.
+- Third-party source is in the repository as its project released it, so that a clone builds without
+  a network connection: each C library beside its wrapper (`Sources/<C target>/<library>`), BigInt in
+  `Packages/BigInt`. A change made to it is listed in `NOTICE`. C libraries are compiled by SwiftPM
+  from an explicit source list; OpenSSL, still a git submodule, is built by
+  `Scripts/build-deps.sh` into an xcframework.
 - Wrap a C library in its own Swift package (`SwiftSSH2`, `SwiftSRTP`, `SwiftVNCClient`) with its own
   tests before anything depends on it. The package has a hand-written `config/` header and a `shim/`
   that exposes narrow `marionette_`-prefixed functions in place of macros and variadic calls. A

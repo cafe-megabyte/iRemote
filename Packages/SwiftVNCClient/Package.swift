@@ -18,8 +18,8 @@ let package = Package(
         .package(path: "../RemoteDesktopTransport"),
     ],
     targets: [
-        // LibVNCClient (the client half of LibVNCServer), pinned as a git submodule and compiled
-        // from source. GPL-2.0-or-later, which makes everything that links this package GPL.
+        // LibVNCClient (the client half of LibVNCServer), copied in at a release and compiled from
+        // source. GPL-2.0-or-later, which makes everything that links this package GPL.
         .target(
             name: "CLibVNCClient",
             dependencies: [.product(name: "COpenSSL", package: "COpenSSL")],

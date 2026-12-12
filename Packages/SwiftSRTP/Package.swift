@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "SwiftSRTP", targets: ["SwiftSRTP"]),
     ],
     targets: [
-        // cisco/libsrtp, pinned as a git submodule and compiled from source with its built-in
+        // cisco/libsrtp, copied in at a release and compiled from source with its built-in
         // AES and SHA-1, so the package has no binary dependency.
         .target(
             name: "CLibSRTP",

@@ -44,6 +44,8 @@ summarise() {
 for manifest in Packages/*/Package.swift; do
     package="$(dirname "$manifest")"
     [[ -d "$package/Tests" ]] || continue
+    # BigInt is third-party code, copied in; its own project tests it.
+    [[ "$package" != Packages/BigInt ]] || continue
     echo "==> $package"
     if swift test --package-path "$package" >"$output" 2>&1; then
         summarise "Test run with"

@@ -19,7 +19,7 @@ let package = Package(
         .package(path: "../SwiftSRTP"),
         .package(path: "../RemoteDesktopDecode"),
         .package(path: "../RemoteDesktopTransport"),
-        .package(url: "https://github.com/attaswift/BigInt.git", from: "5.7.0"),
+        .package(path: "../BigInt"),
     ],
     targets: [
         // Wire formats and parsers. No cryptography and no I/O, so it can be fuzzed on its own.
