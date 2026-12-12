@@ -654,7 +654,7 @@ actor ARDEngine {
             guard all.allSatisfy({ $0 >= 1024 }), Set(all).count == all.count else {
                 core.note("the Mac named unusable media ports: sound \(audio), pictures \(videoPorts)")
                 core.ready.resolve(.failure(.modeUnavailable(mode: .highPerformance, reason: .notSupportedByServer)))
-                throw ARDError.unsupported(String(localized: "the Mac named media ports this viewer cannot use (sound \(audio), pictures \(videoPorts))", bundle: #bundle))
+                throw ARDError.unsupported(String(localized: "the Mac named media ports this viewer cannot use (sound \(audio), pictures \(String(describing: videoPorts)))", bundle: #bundle))
             }
             guard !state.offerOutstanding else {
                 // A Mac repeats its port message while it waits; the offer that is out is for them.
@@ -710,7 +710,7 @@ actor ARDEngine {
                 reason = .modeUnavailable(mode: .highPerformance, reason: .notSupportedByServer)
             }
             core.ready.resolve(.failure(reason))
-            throw ARDError.refused(reason: String(localized: "the Mac could not start the media stream (\(failure))", bundle: #bundle))
+            throw ARDError.refused(reason: String(localized: "the Mac could not start the media stream (\(String(describing: failure)))", bundle: #bundle))
         case .unknown:
             break
         }

@@ -10,7 +10,7 @@ import SwiftUI
 /// pieces on some presentations and nothing on others.
 struct ConfettiView: View {
     /// How long new pieces keep coming, in seconds.
-    static let emissionTime = 2.0
+    nonisolated static let emissionTime = 2.0
     /// How long a piece is drawn, in seconds: the slowest falls about 1400 pt in that time, the
     /// height of a tall sheet.
     static let fallTime = 4.5
@@ -20,8 +20,8 @@ struct ConfettiView: View {
     private static let gravity = 110.0
 
     private static let pieces = Piece.burst(count: 220)
-    private static let colours: [Color] = [.red, .orange, .yellow, .green, .teal, .blue, .purple, .pink]
-    fileprivate static let colourCount = colours.count
+    private nonisolated static let colours: [Color] = [.red, .orange, .yellow, .green, .teal, .blue, .purple, .pink]
+    fileprivate nonisolated static let colourCount = colours.count
 
     @State private var start = Date()
 

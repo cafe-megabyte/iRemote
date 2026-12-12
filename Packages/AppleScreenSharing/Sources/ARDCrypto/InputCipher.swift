@@ -1,7 +1,7 @@
 // Copyright © 2026 Turing Software, LLC
 // SPDX-License-Identifier: Apache-2.0
 
-public import ARDProtocol
+import ARDProtocol
 import CommonCrypto
 public import Foundation
 import Synchronization

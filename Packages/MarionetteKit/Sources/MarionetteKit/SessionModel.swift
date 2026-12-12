@@ -1666,7 +1666,9 @@ public final class SessionModel: Identifiable {
         _ body: (inout any GestureInterpreter, inout InteractionContext) -> [InteractionEffect]
     ) {
         switch (surface, uiState.inputMode) {
-        case (.deck, _), (.stage, .trackpad) where externalDisplayMode == .externalOnly:
+        case (.deck, _):
+            fallthrough
+        case (.stage, .trackpad) where externalDisplayMode == .externalOnly:
             // With the picture on the monitor, this screen is a trackpad and nothing else.
             interact(relative: true) { context in
                 var interpreter: any GestureInterpreter = deckTrackpad

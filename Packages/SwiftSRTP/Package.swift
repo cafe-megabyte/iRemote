@@ -41,6 +41,8 @@ let package = Package(
                 .headerSearchPath("config"),
                 .headerSearchPath("libsrtp/include"),
                 .headerSearchPath("libsrtp/crypto/include"),
+                // Upstream's warnings are upstream's; they would bury our own.
+                .unsafeFlags(["-w"]),
             ]
         ),
         .target(name: "SwiftSRTP", dependencies: ["CLibSRTP"]),

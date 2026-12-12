@@ -218,15 +218,15 @@ extension SSHConnectionError {
         case .unreachable(.localNetworkDenied):
             .localNetworkDenied
         case .unreachable(.timedOut):
-            .tunnelFailed(detail: String(localized: "The SSH server at \(server) didn’t answer.", bundle: #bundle))
+            .tunnelFailed(detail: String(localized: "The SSH server at \(String(describing: server)) didn’t answer.", bundle: #bundle))
         case .unreachable(.unreachable(let detail)):
             .tunnelFailed(detail: detail.isEmpty
-                ? String(localized: "The SSH server at \(server) couldn’t be reached.", bundle: #bundle)
-                : String(localized: "The SSH server at \(server) couldn’t be reached (\(detail)).", bundle: #bundle))
+                ? String(localized: "The SSH server at \(String(describing: server)) couldn’t be reached.", bundle: #bundle)
+                : String(localized: "The SSH server at \(String(describing: server)) couldn’t be reached (\(detail)).", bundle: #bundle))
         case .unreachable(let error) where error.explanation.isEmpty:
-            .tunnelFailed(detail: String(localized: "The SSH server at \(server) couldn’t be reached.", bundle: #bundle))
+            .tunnelFailed(detail: String(localized: "The SSH server at \(String(describing: server)) couldn’t be reached.", bundle: #bundle))
         case .unreachable(let error):
-            .tunnelFailed(detail: String(localized: "The SSH server at \(server) couldn’t be reached. \(error.explanation)", bundle: #bundle))
+            .tunnelFailed(detail: String(localized: "The SSH server at \(String(describing: server)) couldn’t be reached. \(error.explanation)", bundle: #bundle))
         case .hostKeyRejected:
             .hostKeyRejected(host: server.host)
         case .authenticationFailed:

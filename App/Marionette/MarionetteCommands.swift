@@ -47,6 +47,7 @@ enum AppShortcut {
         .keyboardF, .keyboardH, .keyboardT, .keyboardK, .keyboardO, .keyboardM, .keyboardW,
     ]
 
+    @MainActor
     static func isAppShortcut(_ key: UIKey) -> Bool {
         let held = key.modifierFlags.intersection([.control, .alternate, .command, .shift])
         return held == [.control, .alternate, .command] && keys.contains(key.keyCode)
