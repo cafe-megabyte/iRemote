@@ -9,8 +9,8 @@
 #   Scripts/store-assets.sh capture <simulator udid> <iphone|ipad|duo> <set> [display]
 #       Brings the app to the states of one set and captures the simulator's display into
 #       captures/<device>/. Sets: library, session-landscape, session-keyboard, docked.
-#       The app must be built for testing into DerivedData/. Every set but library opens the
-#       library's "Mac VM" (Scripts/add-test-computers.sh adds it), so run those through
+#       The app must be built for testing (Docs/testing.md, "Testing by hand"). Every set but
+#       library opens the library's "Mac VM" (Scripts/add-test-computers.sh adds it), so run those through
 #       Scripts/with-test-host.sh, one session at a time. "display" is the simulator display to
 #       capture; for duo it defaults to primary-1, the inner display.
 #       HOLD=<seconds> keeps the last state of "docked" on screen until captures/duo/hold.done exists.
@@ -31,6 +31,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+derived="$(Scripts/build-folder.sh simulator)"
 kit="Tools/store-assets"
 out="Artifacts/app-store"
 tool="$out/.build/picture"
@@ -106,7 +107,7 @@ capture() {
         TEST_RUNNER_MARIONETTE_STORE_TURNS="$turns" TEST_RUNNER_MARIONETTE_STORE_LIBRARY_LANDSCAPE="$landscape" \
         TEST_RUNNER_MARIONETTE_STORE_HOLD="${HOLD:-}" \
         xcodebuild test-without-building -project Marionette.xcodeproj -scheme Marionette \
-        -destination "platform=iOS Simulator,id=$udid" -derivedDataPath DerivedData \
+        -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$derived" \
         -only-testing:"MarionetteUITests/StoreScreenshots/$method" -parallel-testing-enabled NO -collect-test-diagnostics never 2>&1 \
         | grep --line-buffered -E "STORE |Test Case .* (passed|failed|skipped)|error:|\*\* TEST"
     status=${PIPESTATUS[0]}

@@ -22,7 +22,7 @@ MATRIX=(
     "iPhone Duo outer display (iOS 27.1)|iPhone Duo|iOS-27-1|MARIONETTE_SCREENSHOT_FOLD=1"
 )
 FILTER="${1:-}"
-DERIVED="DerivedData"
+DERIVED="$(Scripts/build-folder.sh simulator)"
 OUTPUT="Artifacts/screenshots"
 RUNNER_BUNDLE_ID="llc.turing.Marionette.UITests.xctrunner"
 

@@ -11,9 +11,10 @@
 #   MARIONETTE_TEST_HOST=… MARIONETTE_TEST_USER=… MARIONETTE_TEST_PASSWORD=… [MARIONETTE_TEST_USER2=… MARIONETTE_TEST_PASSWORD2=…] \
 #   MARIONETTE_MAC_SHELL='<command that runs its argument as a shell command on the Mac>' \
 #       Scripts/live-app-checks.sh <simulator udid> [test name…]
-# The app must already be built for testing into DerivedData/ (xcodebuild build-for-testing … -derivedDataPath DerivedData).
+# The app must already be built for testing (Docs/testing.md, "Testing by hand").
 set -uo pipefail
 cd "$(dirname "$0")/.."
+derived="$(Scripts/build-folder.sh simulator)"
 udid="$1"; shift
 tests=("$@")
 [[ ${#tests[@]} -eq 0 ]] && tests=(testSessionSelectLogInAsSelf testNativeFileSend testClipboardBothWays)
@@ -23,7 +24,7 @@ mac() { $MARIONETTE_MAC_SHELL "$1"; }
 
 xcrun simctl boot "$udid" 2>/dev/null
 xcrun simctl bootstatus "$udid" -b >/dev/null
-app="$(find DerivedData/Build/Products -maxdepth 2 -name Marionette.app -path '*iphonesimulator*' | head -1)"
+app="$(find "$derived/Build/Products" -maxdepth 2 -name Marionette.app -path '*iphonesimulator*' | head -1)"
 xcrun simctl install "$udid" "$app"
 status=0
 nonce="$(date +%s)"
@@ -33,7 +34,7 @@ run() {  # run <test> [extra TEST_RUNNER_ assignments…]
     env TEST_RUNNER_MARIONETTE_TEST_HOST="$MARIONETTE_TEST_HOST" TEST_RUNNER_MARIONETTE_TEST_USER="$MARIONETTE_TEST_USER" \
         TEST_RUNNER_MARIONETTE_TEST_PASSWORD="$MARIONETTE_TEST_PASSWORD" "$@" \
         xcodebuild test-without-building -project Marionette.xcodeproj -scheme Marionette \
-        -destination "platform=iOS Simulator,id=$udid" -derivedDataPath DerivedData \
+        -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$derived" \
         "-only-testing:MarionetteUITests/LiveConnectionTests/$test" -collect-test-diagnostics never 2>&1 \
         | grep --line-buffered -E "LIVE |Test Case .* (passed|failed)|error:|\*\* TEST"
     return "${PIPESTATUS[0]}"

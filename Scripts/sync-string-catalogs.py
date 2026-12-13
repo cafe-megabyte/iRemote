@@ -7,16 +7,18 @@
 # in the source are removed unless they carry translations (those are listed instead).
 #
 #   xcodebuild build -project Marionette.xcodeproj -scheme Marionette \
-#       -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData
+#       -destination 'generic/platform=iOS Simulator' -derivedDataPath "$(Scripts/build-folder.sh simulator)"
 #   Scripts/sync-string-catalogs.py [derived data folder]
 import collections
 import glob
 import json
 import os
+import subprocess
 import sys
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-derived = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, "DerivedData")
+derived = sys.argv[1] if len(sys.argv) > 1 else subprocess.check_output(
+    [os.path.join(root, "Scripts/build-folder.sh"), "simulator"], text=True).strip()
 extractions = glob.glob(os.path.join(derived, "Build/Intermediates.noindex/**/*.stringsdata"), recursive=True)
 if not extractions:
     sys.exit("No extracted strings under %s: build the app into it first." % derived)

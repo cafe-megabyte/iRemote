@@ -8,14 +8,15 @@
 # Then runs the ExternalDisplayTests UI test (which skips without a monitor) and detaches the monitor.
 #
 #   Scripts/external-display.sh <simulator udid> <label>
-# Expects the app to have been built with `xcodebuild build-for-testing … -derivedDataPath DerivedData`.
+# The app must already be built for testing (Docs/testing.md, "Testing by hand").
 set -euo pipefail
 cd "$(dirname "$0")/.."
+derived="$(Scripts/build-folder.sh simulator)"
 udid="$1"
 label="$2"
 out="Artifacts/screenshots/external/$label"
 mkdir -p "$out"
-app="DerivedData/Build/Products/Debug-iphonesimulator/Marionette.app"
+app="$derived/Build/Products/Debug-iphonesimulator/Marionette.app"
 
 booted_here=0
 if ! xcrun simctl list devices booted | grep -q "$udid"; then
@@ -55,7 +56,7 @@ echo "screenshots in $out"
 
 ( sleep 25; xcrun simctl io "$udid" screenConfig --display=2 power on >/dev/null ) &
 TEST_RUNNER_MARIONETTE_EXTERNAL_DISPLAY=1 xcodebuild test-without-building -project Marionette.xcodeproj -scheme Marionette -destination "platform=iOS Simulator,id=$udid" \
-    -derivedDataPath DerivedData -only-testing:MarionetteUITests/ExternalDisplayTests -parallel-testing-enabled NO \
+    -derivedDataPath "$derived" -only-testing:MarionetteUITests/ExternalDisplayTests -parallel-testing-enabled NO \
     -collect-test-diagnostics never 2>&1 | grep -E "Test Case .*(passed|failed|skipped)|error:" || true
 
 xcrun simctl io "$udid" screenConfig --display=2 power off >/dev/null

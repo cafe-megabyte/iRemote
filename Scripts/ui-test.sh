@@ -26,7 +26,7 @@ MATRIX=(
     "iphone|Marionette UI Tests iPhone|com.apple.CoreSimulator.SimDeviceType.iPhone-17|com.apple.CoreSimulator.SimRuntime.iOS-27-0"
     "ipad|Marionette UI Tests iPad|com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB|com.apple.CoreSimulator.SimRuntime.iOS-27-0"
 )
-DERIVED="DerivedData"
+DERIVED="$(Scripts/build-folder.sh simulator)"
 RESULTS="Artifacts/ui-tests"
 
 build=1

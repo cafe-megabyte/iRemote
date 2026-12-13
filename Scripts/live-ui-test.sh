@@ -11,6 +11,7 @@
 # must already be built for testing (Scripts/screenshots.sh does that, or xcodebuild build-for-testing).
 set -euo pipefail
 cd "$(dirname "$0")/.."
+derived="$(Scripts/build-folder.sh simulator)"
 udid="$1"; test="$2"
 : "${MARIONETTE_TEST_HOST:?}" "${MARIONETTE_TEST_USER:?}" "${MARIONETTE_TEST_PASSWORD:?}"
 runner="llc.turing.Marionette.UITests.xctrunner"
@@ -25,7 +26,7 @@ xcrun simctl bootstatus "$udid" -b >/dev/null
 TEST_RUNNER_MARIONETTE_TEST_HOST="$MARIONETTE_TEST_HOST" TEST_RUNNER_MARIONETTE_TEST_USER="$MARIONETTE_TEST_USER" TEST_RUNNER_MARIONETTE_TEST_PASSWORD="$MARIONETTE_TEST_PASSWORD" \
     TEST_RUNNER_MARIONETTE_TEST_VNC_ADDRESS="${MARIONETTE_TEST_VNC_ADDRESS:-}" TEST_RUNNER_MARIONETTE_TEST_VNC_PASSWORD="${MARIONETTE_TEST_VNC_PASSWORD:-}" \
     xcodebuild test-without-building -project Marionette.xcodeproj -scheme Marionette \
-    -destination "platform=iOS Simulator,id=$udid" -derivedDataPath DerivedData \
+    -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$derived" \
     "-only-testing:MarionetteUITests/LiveConnectionTests/$test" -collect-test-diagnostics never 2>&1 \
     | grep --line-buffered -E "LIVE |Test Case .* (passed|failed)|error:|\*\* TEST" || true
 mkdir -p Artifacts/screenshots/live

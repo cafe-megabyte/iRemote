@@ -58,5 +58,8 @@ and automation both use.
 - **Watch long runs.** Check a command running in the background at least every 10 minutes. Output
   that has not grown in that time means it is stuck: find out why, stop it and tell the person,
   rather than wait on it.
+- **Build outside the repository.** Use `Scripts/swift.sh` in place of `swift`, and give `xcodebuild`
+  `-derivedDataPath "$(Scripts/build-folder.sh simulator)"`; see "Build folders" in
+  [testing.md](Docs/testing.md#build-folders).
 - **Stay in scope.** Do what was asked; propose the rest. When told a change made things worse,
   revert it fully first.

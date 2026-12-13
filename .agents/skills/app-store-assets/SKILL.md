@@ -16,7 +16,8 @@ work and the mistakes to avoid.
   `Scripts/store-assets.sh render` works from the captures already in `Artifacts/app-store/`.
 - Make your own simulators, named so that they are plainly yours, and shut them down when you
   finish. Someone else's simulator holds their library and may be in use by another session.
-- Capture from a clean checkout of what is being released, built for testing into `DerivedData/`.
+- Capture from a clean checkout of what is being released, built for testing as under "Testing by
+  hand" in [testing.md](../../../Docs/testing.md#testing-by-hand).
   If another build or test run is using the project, wait for it.
 - Run every session capture through `one-session.sh` and `Scripts/with-test-host.sh`, one simulator
   booted at a time.

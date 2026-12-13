@@ -15,6 +15,7 @@
 # succeeded.
 set -euo pipefail
 cd "$(dirname "$0")/../../../.."
+derived="$(Scripts/build-folder.sh device)"
 while IFS= read -r -d '' setting; do export "$setting"; done < <(Scripts/env.sh load)
 
 device="${MARIONETTE_DEVICE:-}"
@@ -38,13 +39,13 @@ redact() { Scripts/redact.sh --device "$device" "$team" "$uuid"; }
 
 echo "==> Building"
 xcodebuild build -project Marionette.xcodeproj -scheme Marionette -configuration Debug \
-    -destination "id=$device" -derivedDataPath DerivedData-device -quiet \
+    -destination "id=$device" -derivedDataPath "$derived" -quiet \
     CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="$team" \
     CODE_SIGN_IDENTITY="Apple Development" MARIONETTE_PROVISIONING_PROFILE="$uuid" 2>&1 | redact
 
 echo "==> Installing"
 xcrun devicectl device install app --device "$device" --quiet \
-    DerivedData-device/Build/Products/Debug-iphoneos/Marionette.app 2>&1 | redact
+    "$derived/Build/Products/Debug-iphoneos/Marionette.app" 2>&1 | redact
 
 echo "==> Launching"
 if (( $# > 0 )); then

@@ -22,14 +22,22 @@ Scripts/env.sh check MARIONETTE_DEVELOPMENT_PROFILE MARIONETTE_DEVICE
 `Scripts/env.sh` prints no values, so it can be run where its output is shared. A profile's team and
 UUID are read from the profile itself.
 
+## Build folders
+
+The scripts build into Xcode's DerivedData folder, `~/Library/Developer/Xcode/DerivedData`, and
+leave nothing in the clone. `Scripts/build-folder.sh simulator`, `device` and `packages` print the
+folders; delete them to free the space. `IREMOTE_BUILD_FOLDER` puts them somewhere else. For the
+Swift packages, use `Scripts/swift.sh` in place of `swift`, which would leave a `.build` folder in
+each package.
+
 ## Unit tests
 
 ```
 Scripts/test.sh
 ```
 
-Runs `swift test` for every package on this Mac; `swift test --package-path Packages/<Name> --filter
-<pattern>` runs one package or one test. The script runs as many tests at a time as the Mac has
+Runs `swift test` for every package on this Mac; `Scripts/swift.sh test --package-path
+Packages/<Name> --filter <pattern>` runs one package or one test. The script runs as many tests at a time as the Mac has
 cores, through `SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH`. `swift test` on its own starts all
 of a package's tests at once, and MarionetteKit's then time out on a machine with few cores. Nothing here touches the network: protocol code is
 tested against recorded fixtures and scripted servers (`ScriptedMac` for Apple's protocol, a scripted
@@ -146,9 +154,10 @@ or by hand:
 
 ```
 xcodebuild build -project Marionette.xcodeproj -scheme Marionette -destination 'id=<device udid>' \
-    -derivedDataPath DerivedData-device CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=<team id> \
-    CODE_SIGN_IDENTITY="Apple Development" MARIONETTE_PROVISIONING_PROFILE=<profile uuid>
-xcrun devicectl device install app --device <device udid> DerivedData-device/Build/Products/Debug-iphoneos/Marionette.app
+    -derivedDataPath "$(Scripts/build-folder.sh device)" \
+    CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=<team id> CODE_SIGN_IDENTITY="Apple Development" MARIONETTE_PROVISIONING_PROFILE=<profile uuid>
+xcrun devicectl device install app --device <device udid> \
+    "$(Scripts/build-folder.sh device)/Build/Products/Debug-iphoneos/Marionette.app"
 xcrun devicectl device process launch --device <device udid> --terminate-existing llc.turing.Marionette
 ```
 
@@ -159,7 +168,7 @@ install still succeeds. Launch arguments follow a `--`.
 
 ```
 xcodebuild build-for-testing -project Marionette.xcodeproj -scheme Marionette \
-    -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData
+    -destination 'generic/platform=iOS Simulator' -derivedDataPath "$(Scripts/build-folder.sh simulator)"
 Scripts/with-test-host.sh Scripts/add-test-computers.sh <simulator udid>…
 ```
 
@@ -226,12 +235,12 @@ Scripts/set-test-host.sh --delete studio
 for the full list of commands and options.
 
 ```
-swift run --package-path Tools/marionettectl marionettectl probe <mac>
-swift run --package-path Tools/marionettectl marionettectl session <mac> --mode hp --stats --trace
-swift run --package-path Tools/marionettectl marionettectl session <mac> --mode hp --loss 1 --seed 7   # seeded packet loss
-swift run --package-path Tools/marionettectl marionettectl session <mac> --backend vnc
-swift run --package-path Tools/marionettectl marionettectl session <mac> --ssh --files
-swift run --package-path Tools/marionettectl marionettectl proxy <mac> --output DIR
+Scripts/swift.sh run --package-path Tools/marionettectl marionettectl probe <mac>
+Scripts/swift.sh run --package-path Tools/marionettectl marionettectl session <mac> --mode hp --stats --trace
+Scripts/swift.sh run --package-path Tools/marionettectl marionettectl session <mac> --mode hp --loss 1 --seed 7   # seeded packet loss
+Scripts/swift.sh run --package-path Tools/marionettectl marionettectl session <mac> --backend vnc
+Scripts/swift.sh run --package-path Tools/marionettectl marionettectl session <mac> --ssh --files
+Scripts/swift.sh run --package-path Tools/marionettectl marionettectl proxy <mac> --output DIR
 ```
 
 `proxy` stands in for the Mac on `127.0.0.1:55900` and records, in plaintext, what Apple's Screen

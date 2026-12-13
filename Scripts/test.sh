@@ -44,7 +44,7 @@ for manifest in Packages/*/Package.swift; do
     # BigInt is third-party code, copied in; its own project tests it.
     [[ "$package" != Packages/BigInt ]] || continue
     echo "==> $package"
-    if swift test --package-path "$package" >"$output" 2>&1; then
+    if Scripts/swift.sh test --package-path "$package" >"$output" 2>&1; then
         summarise "Test run with"
     else
         status=1

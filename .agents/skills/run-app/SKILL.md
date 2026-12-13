@@ -13,8 +13,9 @@ mistakes to avoid.
 
 - `App/Marionette` and `App/MarionetteUITests` are folders Xcode keeps in step with the disk: a file
   added, moved or removed there needs no change to the project.
-- Give each concurrent job its own `-derivedDataPath` (`DerivedData` for tests and the scripts,
-  `DerivedData-device` for a device). Two `xcodebuild` runs in one folder wait on each other or fail.
+- Build outside the repository: pass `-derivedDataPath "$(Scripts/build-folder.sh simulator)"`, or
+  `device` for a device. Two `xcodebuild` runs in one folder wait on each other or fail, so give a
+  concurrent job a folder of its own beside these.
 - Look at `xcrun simctl list devices booted` and `uptime` first. Use a simulator that is already
   booted if it suits; shut down the ones you booted when you finish, and leave the others as they
   were. Never erase a simulator: its library and settings may be someone's test set-up.
@@ -23,7 +24,7 @@ mistakes to avoid.
 
 1. Build once: the `build-for-testing` command under "Testing by hand" in testing.md.
 2. Install and launch with the launch arguments you need:
-   `xcrun simctl install <udid> DerivedData/Build/Products/Debug-iphonesimulator/Marionette.app`, then
+   `xcrun simctl install <udid> "$(Scripts/build-folder.sh simulator)/Build/Products/Debug-iphonesimulator/Marionette.app"`, then
    `xcrun simctl launch --terminate-running-process <udid> llc.turing.Marionette -MarionetteUITestMode -MarionetteScenario hp -MarionetteAutoConnect`.
    `-MarionetteUITestMode` replaces the library with seeded computers; leave it out to keep the
    simulator's own library.
