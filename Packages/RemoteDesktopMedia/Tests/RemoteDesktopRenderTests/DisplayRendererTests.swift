@@ -140,7 +140,7 @@ struct DisplayCompositionTests {
         renderer.submit(try makeFrame(width: 64, height: 64) { _, _ in .red })
         renderer.waitUntilIdle()
         let path = try #require(renderer.texturePath)
-        print("Marionette-TEXTURE-PATH: \(path)")
+        print("iRemote-TEXTURE-PATH: \(path)")
         #expect(path == .zeroCopy)
         let size = await MainActor.run { renderer.layer.drawableSize }
         #expect(size == CGSize(width: 100, height: 100))
@@ -185,7 +185,7 @@ struct DisplayCompositionTests {
             renderer.waitUntilIdle()
         }
         let elapsed = ContinuousClock.now - started
-        print("Marionette-DETACHED-DRAWS: 40 draws in \(elapsed)")
+        print("iRemote-DETACHED-DRAWS: 40 draws in \(elapsed)")
         #expect(elapsed < .seconds(3))
         #expect(try render(renderer)[50, 50] == RGB(UInt8(39 * 6), 0, 0))
     }

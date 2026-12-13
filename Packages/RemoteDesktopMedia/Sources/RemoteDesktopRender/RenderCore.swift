@@ -73,7 +73,7 @@ final class RenderCore {
         guard let commandQueue = device.makeCommandQueue() else { return nil }
         self.device = device
         self.commandQueue = commandQueue
-        commandQueue.label = "Marionette display"
+        commandQueue.label = "iRemote display"
     }
 
     // MARK: Targets
@@ -401,13 +401,13 @@ final class RenderCore {
             }
 
             let frameDescriptor = MTLRenderPipelineDescriptor()
-            frameDescriptor.label = "Marionette frame"
+            frameDescriptor.label = "iRemote frame"
             frameDescriptor.vertexFunction = vertex
             frameDescriptor.fragmentFunction = frameFragment
             frameDescriptor.colorAttachments[0].pixelFormat = format
 
             let cursorDescriptor = MTLRenderPipelineDescriptor()
-            cursorDescriptor.label = "Marionette cursor"
+            cursorDescriptor.label = "iRemote cursor"
             cursorDescriptor.vertexFunction = vertex
             cursorDescriptor.fragmentFunction = cursorFragment
             let attachment = cursorDescriptor.colorAttachments[0]!
@@ -447,7 +447,7 @@ final class RenderCore {
             return made
         } catch {
             pipelinesFailed = true
-            assertionFailure("Marionette shaders failed to build: \(error)")
+            assertionFailure("iRemote shaders failed to build: \(error)")
             return nil
         }
     }

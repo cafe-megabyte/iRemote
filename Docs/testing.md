@@ -9,14 +9,14 @@ which git ignores. `.env.example` lists the keys; a variable set in the environm
 
 | Key | What it is | Used by |
 |---|---|---|
-| `MARIONETTE_DEVELOPMENT_PROFILE` | path to a development profile that covers `llc.turing.Marionette` and the device | building for a device |
-| `MARIONETTE_DEVICE` | the device's UDID | the same |
-| `MARIONETTE_TEST_HOST_PROFILE` | the keychain profile `Scripts/with-test-host.sh` uses without `--profile` | live tests |
+| `IREMOTE_DEVELOPMENT_PROFILE` | path to a development profile that covers `de.cafe-megabyte.iRemote` and the device | building for a device |
+| `IREMOTE_DEVICE` | the device's UDID | the same |
+| `IREMOTE_TEST_HOST_PROFILE` | the keychain profile `Scripts/with-test-host.sh` uses without `--profile` | live tests |
 
 ```
-Scripts/env.sh set MARIONETTE_DEVELOPMENT_PROFILE ~/Downloads/Marionette_Development.mobileprovision
-Scripts/env.sh set MARIONETTE_DEVICE --connected [model]    # the iPhone or iPad that is connected
-Scripts/env.sh check MARIONETTE_DEVELOPMENT_PROFILE MARIONETTE_DEVICE
+Scripts/env.sh set IREMOTE_DEVELOPMENT_PROFILE ~/Downloads/iRemote_Development.mobileprovision
+Scripts/env.sh set IREMOTE_DEVICE --connected [model]    # the iPhone or iPad that is connected
+Scripts/env.sh check IREMOTE_DEVELOPMENT_PROFILE IREMOTE_DEVICE
 ```
 
 `Scripts/env.sh` prints no values, so it can be run where its output is shared. A profile's team and
@@ -39,7 +39,7 @@ Scripts/test.sh
 Runs `swift test` for every package on this Mac; `Scripts/swift.sh test --package-path
 Packages/<Name> --filter <pattern>` runs one package or one test. The script runs as many tests at a time as the Mac has
 cores, through `SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH`. `swift test` on its own starts all
-of a package's tests at once, and MarionetteKit's then time out on a machine with few cores. Nothing here touches the network: protocol code is
+of a package's tests at once, and iRemoteKit's then time out on a machine with few cores. Nothing here touches the network: protocol code is
 tested against recorded fixtures and scripted servers (`ScriptedMac` for Apple's protocol, a scripted
 RFB server for LibVNCClient, an `sshd` on the loopback interface for SSH), and network conditions
 are simulated with a seeded impairment layer. Every back end also has to pass the conformance suite in
@@ -54,11 +54,11 @@ an hour for each:
 ```
 Scripts/ui-test.sh                      # builds, then runs the suite on the iPhone and on the iPad
 Scripts/ui-test.sh --pause-vms iphone   # one device; UTM's running virtual machines stopped meanwhile
-Scripts/ui-test.sh --no-build ipad -only-testing:MarionetteUITests/SessionFlowTests/testKeyboardAccessory
+Scripts/ui-test.sh --no-build ipad -only-testing:iRemoteUITests/SessionFlowTests/testKeyboardAccessory
 ```
 
 A failure from this script is the test's or the app's, not left-over state. It keeps its own
-simulators, named "Marionette UI Tests …", and gives each run a fresh clone of a template that has
+simulators, named "iRemote UI Tests …", and gives each run a fresh clone of a template that has
 been through its first boot, so nothing from an earlier run, another test or someone's own use of a
 simulator carries over. Results are kept in `Artifacts/ui-tests/<device>/`; open one in Xcode for a
 failure's screenshots. What it cannot control, it checks:
@@ -96,13 +96,13 @@ pasteboard measurement in the same test target skip themselves unless their envi
 are set.
 
 `xcodebuild` passes a variable to the tests only when its name starts with `TEST_RUNNER_`, which it
-strips: `TEST_RUNNER_MARIONETTE_TEST_HOST=… xcodebuild test …`. The scripts do this.
+strips: `TEST_RUNNER_IREMOTE_TEST_HOST=… xcodebuild test …`. The scripts do this.
 
 ### Donations
 
 The Support Us sheet sells one non-consumable, `Donations.productID`; App Store Connect has to offer
 it under the same identifier. In a simulator the App Store is stood in for by
-`App/MarionetteUITests/Donations.storekit`: the scheme's Run action uses it when the app is run from
+`App/iRemoteUITests/Donations.storekit`: the scheme's Run action uses it when the app is run from
 Xcode, and the UI tests load it with `SKTestSession`. An app launched with `simctl` has no store, and
 the sheet shows the donation as unavailable.
 
@@ -129,21 +129,21 @@ iOS 27.2 simulator; the iOS 27.1 one has not been tried.
 ### What simulators cannot do
 
 - The iPhone Duo simulator cannot be opened or turned from the command line, so
-  `Scripts/screenshots.sh` captures only its outer display. `-MarionetteFoldOverride` lays the
+  `Scripts/screenshots.sh` captures only its outer display. `-iRemoteFoldOverride` lays the
   session out as the app expects the system to when the device is partly open; these screenshots
   say "Simulated fold" on screen and in their file names.
 - Hardware key presses from XCUITest never arrive on the iPhone Duo simulator, so the tests that
   press keys fail there. Run the suite on other simulators and only Duo-specific tests on the Duo.
 - The iOS 27.0 iPad simulator crashes while tiling windows; `testDroppingFromTheFilesAppOntoTheMac`
   runs on an iOS 26 iPad.
-- Simulators share this Mac's network ports, so only one of them, or `marionettectl`, can hold a
+- Simulators share this Mac's network ports, so only one of them, or `iremotectl`, can hold a
   High Performance session at a time. The others get Standard.
 - A hinge at an angle DeviceHub's poses do not offer, a real external monitor, HDR, a hardware
   keyboard on a Duo and hardware HEVC 4:4:4 decoding need a device.
 
 ## On a device
 
-Run the Marionette scheme from Xcode, or, with the device and a development profile in
+Run the iRemote scheme from Xcode, or, with the device and a development profile in
 [local settings](#local-settings), build, install and launch from a terminal:
 
 ```
@@ -153,12 +153,12 @@ Run the Marionette scheme from Xcode, or, with the device and a development prof
 or by hand:
 
 ```
-xcodebuild build -project Marionette.xcodeproj -scheme Marionette -destination 'id=<device udid>' \
+xcodebuild build -project iRemote.xcodeproj -scheme iRemote -destination 'id=<device udid>' \
     -derivedDataPath "$(Scripts/build-folder.sh device)" \
-    CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=<team id> CODE_SIGN_IDENTITY="Apple Development" MARIONETTE_PROVISIONING_PROFILE=<profile uuid>
+    CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=<team id> CODE_SIGN_IDENTITY="Apple Development" IREMOTE_PROVISIONING_PROFILE=<profile uuid>
 xcrun devicectl device install app --device <device udid> \
-    "$(Scripts/build-folder.sh device)/Build/Products/Debug-iphoneos/Marionette.app"
-xcrun devicectl device process launch --device <device udid> --terminate-existing llc.turing.Marionette
+    "$(Scripts/build-folder.sh device)/Build/Products/Debug-iphoneos/iRemote.app"
+xcrun devicectl device process launch --device <device udid> --terminate-existing de.cafe-megabyte.iRemote
 ```
 
 `xcrun devicectl list devices` lists the devices. Launching fails while the device is locked; the
@@ -167,30 +167,30 @@ install still succeeds. Launch arguments follow a `--`.
 ## Testing by hand
 
 ```
-xcodebuild build-for-testing -project Marionette.xcodeproj -scheme Marionette \
+xcodebuild build-for-testing -project iRemote.xcodeproj -scheme iRemote \
     -destination 'generic/platform=iOS Simulator' -derivedDataPath "$(Scripts/build-folder.sh simulator)"
 Scripts/with-test-host.sh Scripts/add-test-computers.sh <simulator udid>…
 ```
 
 installs the app on each simulator and adds the saved Mac, and the VNC server named by
-`MARIONETTE_TEST_VNC_ADDRESS`, to its library through the app's own editor. The simulators are left
+`IREMOTE_TEST_VNC_ADDRESS`, to its library through the app's own editor. The simulators are left
 booted, ready to use.
 
 ### Launch arguments
 
 | Argument | Effect |
 |---|---|
-| `-MarionetteScenario <name>` | Uses the simulated back end in the named scenario (`hp`, `standard`, `vnc`, `ssh`, `bad-password`, `host-key-changed`, `session-select`, `unreliable-network`, `showcase`, … ; see `ScenarioCatalog` in `Packages/MarionetteKit`). |
-| `-MarionetteUITestMode` | A seeded library, a fixed clock and no animations. |
-| `-MarionetteAutoConnect` | Opens the scenario's computer at launch. |
-| `-MarionetteFoldOverride docked\|book` | Lays a session out as on a partly open iPhone Duo. |
-| `-MarionetteAppearance light\|dark` | Forces the appearance (XCUITest does not apply the simulator's). |
-| `-MarionetteClipboardMode explicit\|automatic\|off` | Overrides the clipboard setting. |
-| `-MarionetteExternalMode mirror\|externalOnly\|dual` | Overrides the external display mode. |
-| `-MarionetteWindowed` | Behaves as in a window smaller than the screen. |
-| `-MarionetteThumbnails <folder>` | A JPEG in the folder named after a seeded computer (`Studio Mac.jpg`) is its thumbnail in the library. |
-| `-MarionetteSessionCount <n>` | Starts as after `n` sessions, with no prompt answered: the donation tip shows from 10, and the system's review prompt is asked for when the fifth session ends. On a real device it replaces what the app had counted; `0` is a clean start. |
-| `-MarionetteDiagnostics` | Puts what UI tests read (zoom, display size, input received) in the remote display's accessibility value, also against a real computer. Implied by `-MarionetteUITestMode`. Given by itself, it also keeps the prompts for a review and a donation away. |
+| `-iRemoteScenario <name>` | Uses the simulated back end in the named scenario (`hp`, `standard`, `vnc`, `ssh`, `bad-password`, `host-key-changed`, `session-select`, `unreliable-network`, `showcase`, … ; see `ScenarioCatalog` in `Packages/iRemoteKit`). |
+| `-iRemoteUITestMode` | A seeded library, a fixed clock and no animations. |
+| `-iRemoteAutoConnect` | Opens the scenario's computer at launch. |
+| `-iRemoteFoldOverride docked\|book` | Lays a session out as on a partly open iPhone Duo. |
+| `-iRemoteAppearance light\|dark` | Forces the appearance (XCUITest does not apply the simulator's). |
+| `-iRemoteClipboardMode explicit\|automatic\|off` | Overrides the clipboard setting. |
+| `-iRemoteExternalMode mirror\|externalOnly\|dual` | Overrides the external display mode. |
+| `-iRemoteWindowed` | Behaves as in a window smaller than the screen. |
+| `-iRemoteThumbnails <folder>` | A JPEG in the folder named after a seeded computer (`Studio Mac.jpg`) is its thumbnail in the library. |
+| `-iRemoteSessionCount <n>` | Starts as after `n` sessions, with no prompt answered: the donation tip shows from 10, and the system's review prompt is asked for when the fifth session ends. On a real device it replaces what the app had counted; `0` is a clean start. |
+| `-iRemoteDiagnostics` | Puts what UI tests read (zoom, display size, input received) in the remote display's accessibility value, also against a real computer. Implied by `-iRemoteUITestMode`. Given by itself, it also keeps the prompts for a review and a donation away. |
 
 ## Live tests
 
@@ -199,17 +199,17 @@ must be allowed to use Screen Sharing. [Test machines](test-machines.md) describ
 second account, the desktop the drag tests expect and the VNC servers.
 
 ```
-MARIONETTE_TEST_HOST=<mac> MARIONETTE_TEST_USER=<account> MARIONETTE_TEST_PASSWORD=<password> Scripts/test.sh --live
+IREMOTE_TEST_HOST=<mac> IREMOTE_TEST_USER=<account> IREMOTE_TEST_PASSWORD=<password> Scripts/test.sh --live
 Scripts/live-ui-test.sh <simulator udid> testHighPerformance      # one live UI test; screenshots to Artifacts/screenshots/live/
 Scripts/live-app-checks.sh <simulator udid> [test name…]          # UI tests that also check the Mac's side over SSH
 ```
 
-Optional variables: `MARIONETTE_TEST_USER2` and `MARIONETTE_TEST_PASSWORD2` name a second account for
-session select; `MARIONETTE_TEST_VNC_ADDRESS` (`host:port`) and `MARIONETTE_TEST_VNC_PASSWORD` name a
+Optional variables: `IREMOTE_TEST_USER2` and `IREMOTE_TEST_PASSWORD2` name a second account for
+session select; `IREMOTE_TEST_VNC_ADDRESS` (`host:port`) and `IREMOTE_TEST_VNC_PASSWORD` name a
 VNC server that is not a Mac.
 
 A Mac serves High Performance to one viewer at a time on fixed UDP ports, so run only one live session
-at a time: package tests, UI tests, `marionettectl` and the app all count. A High Performance test
+at a time: package tests, UI tests, `iremotectl` and the app all count. A High Performance test
 that ends up in Standard usually means another session held the ports.
 
 Live tests write to the Mac: files under `~/Downloads` and on the desktop, and its clipboard. The
@@ -219,7 +219,7 @@ clipboard test also replaces the clipboard of the Mac running the simulator.
 
 Save a Mac's address, account and password in the login keychain once, then run commands through
 `Scripts/with-test-host.sh`. It sets the variables above for that command only (and
-`MARIONETTE_MAC_SHELL`, an SSH shell on the Mac), and replaces the three values with placeholders in
+`IREMOTE_MAC_SHELL`, an SSH shell on the Mac), and replaces the three values with placeholders in
 everything the command prints. UI tests log the text they type, passwords included, so this matters.
 
 ```
@@ -229,18 +229,18 @@ Scripts/with-test-host.sh --profile studio Scripts/live-app-checks.sh <simulator
 Scripts/set-test-host.sh --delete studio
 ```
 
-## marionettectl
+## iremotectl
 
-`Tools/marionettectl` drives the same back ends as the app from a terminal. Run it without arguments
+`Tools/iremotectl` drives the same back ends as the app from a terminal. Run it without arguments
 for the full list of commands and options.
 
 ```
-Scripts/swift.sh run --package-path Tools/marionettectl marionettectl probe <mac>
-Scripts/swift.sh run --package-path Tools/marionettectl marionettectl session <mac> --mode hp --stats --trace
-Scripts/swift.sh run --package-path Tools/marionettectl marionettectl session <mac> --mode hp --loss 1 --seed 7   # seeded packet loss
-Scripts/swift.sh run --package-path Tools/marionettectl marionettectl session <mac> --backend vnc
-Scripts/swift.sh run --package-path Tools/marionettectl marionettectl session <mac> --ssh --files
-Scripts/swift.sh run --package-path Tools/marionettectl marionettectl proxy <mac> --output DIR
+Scripts/swift.sh run --package-path Tools/iremotectl iremotectl probe <mac>
+Scripts/swift.sh run --package-path Tools/iremotectl iremotectl session <mac> --mode hp --stats --trace
+Scripts/swift.sh run --package-path Tools/iremotectl iremotectl session <mac> --mode hp --loss 1 --seed 7   # seeded packet loss
+Scripts/swift.sh run --package-path Tools/iremotectl iremotectl session <mac> --backend vnc
+Scripts/swift.sh run --package-path Tools/iremotectl iremotectl session <mac> --ssh --files
+Scripts/swift.sh run --package-path Tools/iremotectl iremotectl proxy <mac> --output DIR
 ```
 
 `proxy` stands in for the Mac on `127.0.0.1:55900` and records, in plaintext, what Apple's Screen
@@ -249,7 +249,7 @@ Continue when Screen Sharing warns that it cannot verify the server.
 
 `session --script` plays input such as `"key:cmd+space; text:Terminal; key:return; wait:1500"`. Every
 step, including file drags, gestures and raw messages, is listed above `runInputScript` in
-`Tools/marionettectl/Sources/marionettectl/Session.swift`.
+`Tools/iremotectl/Sources/iremotectl/Session.swift`.
 
 - `--timeout` limits the whole run, not the connection attempt: keep it above `--seconds`.
 - `proxy` prints every decrypted byte. Send its output to a file, and search `DIR/NN/log.txt` with

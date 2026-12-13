@@ -9,7 +9,7 @@
 #
 #   Scripts/with-test-host.sh [--profile NAME] .agents/skills/live-testing/scripts/watch-mac.sh <pid>
 set -uo pipefail
-: "${MARIONETTE_MAC_SHELL:?run this through Scripts/with-test-host.sh}"
+: "${IREMOTE_MAC_SHELL:?run this through Scripts/with-test-host.sh}"
 pid="${1:?the process id of the run to watch}"
 health="$(dirname "$0")/mac-health.sh"
 

@@ -17,12 +17,12 @@
 #include "../include/CLibVNCClient.h"
 
 /* The opaque handle is the rfbClient itself; our state rides in its client data. */
-struct marionette_vnc_client {
+struct iremote_vnc_client {
     rfbClient rfb;
 };
 
 typedef struct {
-    marionette_vnc_callbacks callbacks;
+    iremote_vnc_callbacks callbacks;
     /* The encoding names handed to LibVNCClient, which must outlive the client. */
     char *encodings;
     /* Whether the encodings were looked at again after the first update (see `review_encodings`). */
@@ -31,7 +31,7 @@ typedef struct {
     int extended_desktop_size;
     /* The caller's framebuffer, B, G, R, X: what the caller sees, whatever format the server sends. */
     uint8_t *pixels;
-    /* The colour depth (see `marionette_vnc_set_full_colour`): what was asked for, and what the
+    /* The colour depth (see `iremote_vnc_set_full_colour`): what was asked for, and what the
        server sends. */
     int wanted_low_colour;
     int low_colour;
@@ -50,7 +50,7 @@ typedef struct {
     /* The JPEG quality asked for, -1 for none. LibVNCClient keeps its own copy in `appData`, but
        sets it to 9 whenever a ZRLE rectangle arrives. */
     int quality_level;
-    /* The server takes only full colour (see `marionette_vnc_keep_full_colour`). */
+    /* The server takes only full colour (see `iremote_vnc_keep_full_colour`). */
     int full_colour_only;
     /* The extended-clipboard capabilities the server sent; 0 until it does. */
     uint32_t server_clipboard;
@@ -66,7 +66,7 @@ static char state_tag;
    know afterwards is kept per thread: each client runs on a thread of its own. */
 static _Thread_local char last_error[512];
 static _Thread_local char last_reason[512];
-static _Thread_local marionette_vnc_failure_kind last_failure;
+static _Thread_local iremote_vnc_failure_kind last_failure;
 static _Thread_local int refused_before_authentication;
 static _Thread_local int server_major, server_minor;
 
@@ -74,7 +74,7 @@ static client_state *state_of(rfbClient *client) {
     return (client_state *)rfbClientGetClientData(client, &state_tag);
 }
 
-static marionette_vnc_callbacks *callbacks_of(rfbClient *client) {
+static iremote_vnc_callbacks *callbacks_of(rfbClient *client) {
     client_state *state = state_of(client);
     return state ? &state->callbacks : NULL;
 }
@@ -104,14 +104,14 @@ static void log_info(const char *format, ...) {
     } else if (strcmp(format, "VNC connection failed: %s\n") == 0) {
         const char *reason = va_arg(arguments, const char *);
         snprintf(last_reason, sizeof(last_reason), "%s", reason ? reason : "");
-        last_failure = refused_before_authentication ? MARIONETTE_VNC_FAILURE_REFUSED : MARIONETTE_VNC_FAILURE_REJECTED;
+        last_failure = refused_before_authentication ? IREMOTE_VNC_FAILURE_REFUSED : IREMOTE_VNC_FAILURE_REJECTED;
     } else if (strcmp(format, "VNC authentication failed\n") == 0) {
-        last_failure = MARIONETTE_VNC_FAILURE_REJECTED;
+        last_failure = IREMOTE_VNC_FAILURE_REJECTED;
     } else if (strcmp(format, "VNC authentication failed - too many tries\n") == 0) {
-        last_failure = MARIONETTE_VNC_FAILURE_TOO_MANY_ATTEMPTS;
+        last_failure = IREMOTE_VNC_FAILURE_TOO_MANY_ATTEMPTS;
     } else if (strncmp(format, "Unknown authentication scheme from VNC server", 45) == 0
                || strncmp(format, "Unknown sub authentication scheme from VNC server", 49) == 0) {
-        last_failure = MARIONETTE_VNC_FAILURE_UNSUPPORTED_AUTHENTICATION;
+        last_failure = IREMOTE_VNC_FAILURE_UNSUPPORTED_AUTHENTICATION;
         keep_line(last_error, sizeof(last_error), format, arguments);
     } else if (strncmp(format, "Rect too large", 14) == 0 || strncmp(format, "Unknown", 7) == 0) {
         /* Data the library could not make sense of: the reason a session ends as a protocol error. */
@@ -134,7 +134,7 @@ static void install_log_hooks(void) {
     rfbClientErr = log_error;
 }
 
-int marionette_vnc_crypto_self_test(void) {
+int iremote_vnc_crypto_self_test(void) {
     /* Known answers from OpenSSL. The VNC response to the challenge 00 01 … 0f for the password
        "password"; FIPS-197's AES-128 example; MD5 and SHA-1 of "abc". */
     static const unsigned char password[8] = {'p', 'a', 's', 's', 'w', 'o', 'r', 'd'};
@@ -178,16 +178,16 @@ int marionette_vnc_crypto_self_test(void) {
     return 1;
 }
 
-const char *marionette_vnc_last_error(void) {
+const char *iremote_vnc_last_error(void) {
     return last_error;
 }
 
-marionette_vnc_failure_kind marionette_vnc_last_failure(const char **reason) {
+iremote_vnc_failure_kind iremote_vnc_last_failure(const char **reason) {
     if (reason) *reason = last_reason;
     return last_failure;
 }
 
-void marionette_vnc_server_version(int *major, int *minor) {
+void iremote_vnc_server_version(int *major, int *minor) {
     if (major) *major = server_major;
     if (minor) *minor = server_minor;
 }
@@ -420,7 +420,7 @@ static void adopt_format(rfbClient *client, client_state *state) {
    ExtendedDesktopSize arrives; if that was the update's last rectangle, the library asks for the
    next update itself and the shim does not.
 
-   A request asked for outside that rhythm (`marionette_vnc_request_update`) is needed on a still
+   A request asked for outside that rhythm (`iremote_vnc_request_update`) is needed on a still
    desktop, where the outstanding incremental request may go unanswered for good; but whether a
    server answers both with one update or with two cannot be told, so from then on the colour depth
    stays as it is. */
@@ -537,7 +537,7 @@ static int inflate_exactly(z_stream *stream, uint8_t *output, uint32_t length) {
 
 /* A Provide: zlib data holding, for each format in it, a length and the bytes. Text comes first. */
 static void deliver_provided_text(rfbClient *client, const uint8_t *data, uint32_t length) {
-    marionette_vnc_callbacks *callbacks = callbacks_of(client);
+    iremote_vnc_callbacks *callbacks = callbacks_of(client);
     z_stream stream = {0};
     if (!callbacks || !callbacks->clipboard || inflateInit(&stream) != Z_OK) return;
     stream.next_in = (Bytef *)data;
@@ -608,7 +608,7 @@ static rfbBool handle_cut_text(rfbClient *client) {
     if (extended) {
         handled = handle_extended_clipboard(client, payload, length);
     } else {
-        marionette_vnc_callbacks *callbacks = callbacks_of(client);
+        iremote_vnc_callbacks *callbacks = callbacks_of(client);
         if (callbacks && callbacks->clipboard && length > 0) callbacks->clipboard(callbacks->context, (const char *)payload, (int)length, 0);
     }
     free(payload);
@@ -660,12 +660,12 @@ static void on_finished(rfbClient *client) {
 }
 
 static char *on_password(rfbClient *client) {
-    marionette_vnc_callbacks *callbacks = callbacks_of(client);
+    iremote_vnc_callbacks *callbacks = callbacks_of(client);
     return callbacks && callbacks->password ? callbacks->password(callbacks->context) : NULL;
 }
 
 static rfbCredential *on_credential(rfbClient *client, int type) {
-    marionette_vnc_callbacks *callbacks = callbacks_of(client);
+    iremote_vnc_callbacks *callbacks = callbacks_of(client);
     if (type != rfbCredentialTypeUser || !callbacks || !callbacks->credential) return NULL;
     char *username = NULL;
     char *password = NULL;
@@ -686,7 +686,7 @@ static rfbCredential *on_credential(rfbClient *client, int type) {
 }
 
 static void on_cursor(rfbClient *client, int hotspot_x, int hotspot_y, int width, int height, int bytes_per_pixel) {
-    marionette_vnc_callbacks *callbacks = callbacks_of(client);
+    iremote_vnc_callbacks *callbacks = callbacks_of(client);
     if (!callbacks || !callbacks->cursor || !client->rcSource || !client->rcMask || width <= 0 || height <= 0) return;
     if (bytes_per_pixel == 4) {
         callbacks->cursor(callbacks->context, hotspot_x, hotspot_y, width, height, client->rcSource, client->rcMask);
@@ -701,13 +701,13 @@ static void on_cursor(rfbClient *client, int hotspot_x, int hotspot_y, int width
 }
 
 static void on_bell(rfbClient *client) {
-    marionette_vnc_callbacks *callbacks = callbacks_of(client);
+    iremote_vnc_callbacks *callbacks = callbacks_of(client);
     if (callbacks && callbacks->bell) callbacks->bell(callbacks->context);
 }
 
 // MARK: - Lifecycle
 
-marionette_vnc_client *marionette_vnc_create(const marionette_vnc_callbacks *callbacks) {
+iremote_vnc_client *iremote_vnc_create(const iremote_vnc_callbacks *callbacks) {
     pthread_once(&log_once, install_log_hooks);
     last_error[0] = '\0';
     rfbClient *client = rfbGetClient(8, 3, 4);
@@ -734,10 +734,10 @@ marionette_vnc_client *marionette_vnc_create(const marionette_vnc_callbacks *cal
     client->GotCursorShape = on_cursor;
     client->Bell = on_bell;
     client->GotXCutTextUTF8 = on_cut_text_utf8;
-    return (marionette_vnc_client *)client;
+    return (iremote_vnc_client *)client;
 }
 
-void marionette_vnc_set_encodings(marionette_vnc_client *handle, const char *encodings, int compress_level, int quality_level) {
+void iremote_vnc_set_encodings(iremote_vnc_client *handle, const char *encodings, int compress_level, int quality_level) {
     rfbClient *client = &handle->rfb;
     client_state *state = state_of(client);
     free(state->encodings);
@@ -750,7 +750,7 @@ void marionette_vnc_set_encodings(marionette_vnc_client *handle, const char *enc
     state->quality_level = quality_level < 0 ? -1 : quality_level;
 }
 
-int marionette_vnc_set_quality(marionette_vnc_client *handle, int quality_level) {
+int iremote_vnc_set_quality(iremote_vnc_client *handle, int quality_level) {
     rfbClient *client = &handle->rfb;
     client_state *state = state_of(client);
     if (quality_level < 0) quality_level = -1;
@@ -761,7 +761,7 @@ int marionette_vnc_set_quality(marionette_vnc_client *handle, int quality_level)
     return send_encodings(client, state->encodings, state->extended_desktop_size) ? 1 : 0;
 }
 
-int marionette_vnc_set_full_colour(marionette_vnc_client *handle, int full_colour, int refresh) {
+int iremote_vnc_set_full_colour(iremote_vnc_client *handle, int full_colour, int refresh) {
     client_state *state = state_of(&handle->rfb);
     /* Before the handshake the server's version is not known, and the wish is kept for it. */
     if (handle->rfb.major != 0 && !can_change_colour(&handle->rfb, state)) return 0;
@@ -770,13 +770,13 @@ int marionette_vnc_set_full_colour(marionette_vnc_client *handle, int full_colou
     return 1;
 }
 
-void marionette_vnc_keep_full_colour(marionette_vnc_client *handle) {
+void iremote_vnc_keep_full_colour(iremote_vnc_client *handle) {
     client_state *state = state_of(&handle->rfb);
     state->full_colour_only = 1;
     state->wanted_low_colour = 0;
 }
 
-int marionette_vnc_can_change_colour(const marionette_vnc_client *handle) {
+int iremote_vnc_can_change_colour(const iremote_vnc_client *handle) {
     return can_change_colour(&handle->rfb, state_of((rfbClient *)&handle->rfb));
 }
 
@@ -788,11 +788,11 @@ static void free_state(client_state *state) {
     free(state);
 }
 
-int marionette_vnc_connect(marionette_vnc_client *handle, int socket, int shared) {
+int iremote_vnc_connect(iremote_vnc_client *handle, int socket, int shared) {
     rfbClient *client = &handle->rfb;
     last_error[0] = '\0';
     last_reason[0] = '\0';
-    last_failure = MARIONETTE_VNC_FAILURE_OTHER;
+    last_failure = IREMOTE_VNC_FAILURE_OTHER;
     refused_before_authentication = 0;
     server_major = server_minor = 0;
     /* LibVNCClient closes its socket when it gives up, and the caller closes the one it passed:
@@ -823,13 +823,13 @@ int marionette_vnc_connect(marionette_vnc_client *handle, int socket, int shared
     return 1;
 }
 
-int marionette_vnc_width(const marionette_vnc_client *handle) { return handle->rfb.width; }
-int marionette_vnc_height(const marionette_vnc_client *handle) { return handle->rfb.height; }
-const char *marionette_vnc_desktop_name(const marionette_vnc_client *handle) {
+int iremote_vnc_width(const iremote_vnc_client *handle) { return handle->rfb.width; }
+int iremote_vnc_height(const iremote_vnc_client *handle) { return handle->rfb.height; }
+const char *iremote_vnc_desktop_name(const iremote_vnc_client *handle) {
     return handle->rfb.desktopName ? handle->rfb.desktopName : "";
 }
 
-int marionette_vnc_wait(marionette_vnc_client *handle, int wake_fd, int timeout_ms) {
+int iremote_vnc_wait(iremote_vnc_client *handle, int wake_fd, int timeout_ms) {
     rfbClient *client = &handle->rfb;
     /* Bytes LibVNCClient has already read ahead will not show up in poll(). */
     if (client->buffered > 0) return 1;
@@ -869,13 +869,13 @@ static rfbBool handle_message(rfbClient *client) {
     return TRUE;
 }
 
-long marionette_vnc_unread_bytes(const marionette_vnc_client *handle) {
+long iremote_vnc_unread_bytes(const iremote_vnc_client *handle) {
     int pending = 0;
     if (ioctl(handle->rfb.sock, FIONREAD, &pending) != 0) pending = 0;
     return (long)pending + (handle->rfb.buffered > 0 ? handle->rfb.buffered : 0);
 }
 
-int marionette_vnc_process(marionette_vnc_client *handle) {
+int iremote_vnc_process(iremote_vnc_client *handle) {
     rfbClient *client = &handle->rfb;
     for (;;) {
         /* WaitForMessage only looks at the socket; bytes already read ahead count as well. */
@@ -888,15 +888,15 @@ int marionette_vnc_process(marionette_vnc_client *handle) {
     }
 }
 
-int marionette_vnc_send_key(marionette_vnc_client *handle, uint32_t keysym, int down) {
+int iremote_vnc_send_key(iremote_vnc_client *handle, uint32_t keysym, int down) {
     return SendKeyEvent(&handle->rfb, keysym, down ? TRUE : FALSE) ? 1 : 0;
 }
 
-int marionette_vnc_send_pointer(marionette_vnc_client *handle, int x, int y, int button_mask) {
+int iremote_vnc_send_pointer(iremote_vnc_client *handle, int x, int y, int button_mask) {
     return SendPointerEvent(&handle->rfb, x, y, button_mask) ? 1 : 0;
 }
 
-int marionette_vnc_send_clipboard(marionette_vnc_client *handle, const char *utf8, int utf8_length, const char *latin1, int latin1_length) {
+int iremote_vnc_send_clipboard(iremote_vnc_client *handle, const char *utf8, int utf8_length, const char *latin1, int latin1_length) {
     rfbClient *client = &handle->rfb;
     client_state *state = state_of(client);
     uint32_t extended = state->server_clipboard;
@@ -926,7 +926,7 @@ int marionette_vnc_send_clipboard(marionette_vnc_client *handle, const char *utf
     return send_clipboard_provide(client, state) ? 1 : 0;
 }
 
-int marionette_vnc_request_update(marionette_vnc_client *handle, int x, int y, int width, int height, int incremental) {
+int iremote_vnc_request_update(iremote_vnc_client *handle, int x, int y, int width, int height, int incremental) {
     rfbClient *client = &handle->rfb;
     client_state *state = state_of(client);
     /* One request beyond the one kept outstanding (see `send_request`). */
@@ -937,7 +937,7 @@ int marionette_vnc_request_update(marionette_vnc_client *handle, int x, int y, i
     return sent ? 1 : 0;
 }
 
-void marionette_vnc_destroy(marionette_vnc_client *handle) {
+void iremote_vnc_destroy(iremote_vnc_client *handle) {
     rfbClient *client = &handle->rfb;
     free_state(state_of(client));
     rfbClientSetClientData(client, &state_tag, NULL);

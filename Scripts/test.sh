@@ -4,23 +4,23 @@
 #
 # Runs the unit tests of every Swift package on this Mac.
 #   Scripts/test.sh            unit and replay tests
-#   Scripts/test.sh --live     also tests that need MARIONETTE_TEST_HOST (with MARIONETTE_TEST_USER and
-#                              MARIONETTE_TEST_PASSWORD; MARIONETTE_TEST_USER2 and MARIONETTE_TEST_PASSWORD2 name a second
+#   Scripts/test.sh --live     also tests that need IREMOTE_TEST_HOST (with IREMOTE_TEST_USER and
+#                              IREMOTE_TEST_PASSWORD; IREMOTE_TEST_USER2 and IREMOTE_TEST_PASSWORD2 name a second
 #                              account for session select)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [[ "${1:-}" == "--live" ]]; then
-    if [[ -z "${MARIONETTE_TEST_HOST:-}" ]]; then
-        echo "Set MARIONETTE_TEST_HOST to the address of the test machine." >&2
+    if [[ -z "${IREMOTE_TEST_HOST:-}" ]]; then
+        echo "Set IREMOTE_TEST_HOST to the address of the test machine." >&2
         exit 2
     fi
 else
     # Live tests run whenever a host is named; without --live nothing touches the network.
-    unset MARIONETTE_TEST_HOST
+    unset IREMOTE_TEST_HOST
 fi
 
-# Swift Testing otherwise starts every test of a package at once: MarionetteKit's three hundred
+# Swift Testing otherwise starts every test of a package at once: iRemoteKit's three hundred
 # sessions then take 6 GB and queue on the one main actor, and on a machine with few cores tests
 # that wait for a connection time out by the dozen. As many at a time as there are cores runs as fast.
 export SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH="${SWT_EXPERIMENTAL_MAXIMUM_PARALLELIZATION_WIDTH:-$(sysctl -n hw.activecpu)}"

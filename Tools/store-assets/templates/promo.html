@@ -6,7 +6,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Marionette promo</title>
+<title>iRemote promo</title>
 <link rel="stylesheet" href="style.css">
 <style>
     /* One unit is 1/886 of the width, so the layout is the same picture at every size. */
@@ -55,7 +55,7 @@
     const fill = (id, items) => { document.getElementById(id).innerHTML = items.map(text => `<li>${text.replace("&", "&amp;")}</li>`).join(""); };
     fill("above", features.slice(0, 4));
     fill("below", features.slice(4));
-    document.getElementById("lockup").innerHTML = Store.iconSVG() + "<span>Marionette</span>";
+    document.getElementById("lockup").innerHTML = Store.iconSVG() + "<span>iRemote</span>";
     document.getElementById("device").innerHTML = Store.frameSVG(options.device, { landscape: true, href: Store.capture(options.device, "session-landscape-chevron") });
 </script>
 </body>

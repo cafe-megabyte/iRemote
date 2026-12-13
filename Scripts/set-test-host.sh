@@ -13,7 +13,7 @@
 # stays on this Mac.
 set -euo pipefail
 
-service="Marionette live test host"
+service="iRemote live test host"
 
 if [[ "${1:-}" == --delete ]]; then
     profile="${2:-default}"

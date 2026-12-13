@@ -301,7 +301,7 @@ import Testing
             try await sftp.download(missing, to: try server.directory.appending(path: "never"))
         }
         #expect(!FileManager.default.fileExists(atPath: try server.directory.appending(path: "never").path))
-        await #expect(throws: SSHError.self) { try await sftp.makeDirectory("/System/marionette-not-allowed") }
+        await #expect(throws: SSHError.self) { try await sftp.makeDirectory("/System/iremote-not-allowed") }
         await session.disconnect()
     }
 

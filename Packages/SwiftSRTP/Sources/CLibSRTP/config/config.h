@@ -6,8 +6,8 @@
  * CMake or autoconf build would generate. Internal crypto only: AES-ICM and HMAC-SHA1, no external
  * crypto library.
  */
-#ifndef MARIONETTE_LIBSRTP_CONFIG_H
-#define MARIONETTE_LIBSRTP_CONFIG_H
+#ifndef IREMOTE_LIBSRTP_CONFIG_H
+#define IREMOTE_LIBSRTP_CONFIG_H
 
 #define PACKAGE_VERSION "2.8.2"
 #define PACKAGE_STRING "libsrtp2 2.8.2"

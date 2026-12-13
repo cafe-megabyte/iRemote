@@ -1,9 +1,9 @@
-# Marionette Privacy Policy
+# iRemote Privacy Policy
 
-Marionette collects no data about you. The app is made by Turing Software, LLC ("we"), and this
-policy covers the Marionette app for iPhone and iPad.
+iRemote collects no data about you. The app is made by Turing Software, LLC ("we"), and this
+policy covers the iRemote app for iPhone and iPad.
 
-## What Marionette does not do
+## What iRemote does not do
 
 - It does not collect, sell or share personal data.
 - It has no analytics, advertising or tracking code, ours or any third party's.

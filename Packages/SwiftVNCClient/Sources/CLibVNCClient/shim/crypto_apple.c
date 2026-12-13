@@ -14,7 +14,7 @@
 
 /* ModularArithmetic's `modularPowerForC`: result = base ^ exponent mod modulus, big-endian, the
    result padded to modulus_length. Returns 0 for a modulus it refuses (even, below 2, too long). */
-extern int marionette_modular_power(uint8_t *result, const uint8_t *base, size_t base_length,
+extern int iremote_modular_power(uint8_t *result, const uint8_t *base, size_t base_length,
                                     const uint8_t *exponent, size_t exponent_length,
                                     const uint8_t *modulus, size_t modulus_length);
 
@@ -98,12 +98,12 @@ int dh_generate_keypair(uint8_t *priv_out, uint8_t *pub_out, const uint8_t *gen,
                         const uint8_t *prime, const size_t keylen) {
     if (keylen == 0 || !(prime[keylen - 1] & 1)) return 0;
     random_bytes(priv_out, keylen);
-    return marionette_modular_power(pub_out, gen, gen_len, priv_out, keylen, prime, keylen);
+    return iremote_modular_power(pub_out, gen, gen_len, priv_out, keylen, prime, keylen);
 }
 
 int dh_compute_shared_key(uint8_t *shared_out, const uint8_t *priv, const uint8_t *pub, const uint8_t *prime,
                           const size_t keylen) {
     if (keylen == 0 || !(prime[keylen - 1] & 1)) return 0;
     if (!is_valid_public_value(pub, prime, keylen)) return 0;
-    return marionette_modular_power(shared_out, pub, keylen, priv, keylen, prime, keylen);
+    return iremote_modular_power(shared_out, pub, keylen, priv, keylen, prime, keylen);
 }

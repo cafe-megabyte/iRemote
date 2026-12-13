@@ -4,7 +4,7 @@
 import BigInt
 import Foundation
 
-/// The largest modulus `marionette_modular_power` takes: 16 384 bits, the most libssh2 accepts
+/// The largest modulus `iremote_modular_power` takes: 16 384 bits, the most libssh2 accepts
 /// from a server for a Diffie-Hellman group.
 let maximumModulusLength = 2048
 
@@ -13,7 +13,7 @@ let maximumModulusLength = 2048
 /// C declares it as
 ///
 /// ```c
-/// int marionette_modular_power(uint8_t *result, const uint8_t *base, size_t base_length,
+/// int iremote_modular_power(uint8_t *result, const uint8_t *base, size_t base_length,
 ///                              const uint8_t *exponent, size_t exponent_length,
 ///                              const uint8_t *modulus, size_t modulus_length);
 /// ```
@@ -22,7 +22,7 @@ let maximumModulusLength = 2048
 /// touching `result` when the modulus is even, below 2 or longer than ``maximumModulusLength``, or
 /// the exponent is longer than that: the numbers come from a server, so they are checked rather
 /// than trusted. The exponent is a secret; see ``ModularPower`` for what its timing reveals.
-@_cdecl("marionette_modular_power")
+@_cdecl("iremote_modular_power")
 public func modularPowerForC(
     _ result: UnsafeMutablePointer<UInt8>?,
     _ base: UnsafePointer<UInt8>?, _ baseLength: Int,

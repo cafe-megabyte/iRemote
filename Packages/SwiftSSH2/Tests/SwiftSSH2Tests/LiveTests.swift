@@ -8,12 +8,12 @@ import Synchronization
 import Testing
 
 /// Logins that need a real account's password, which the private test server cannot offer. Run
-/// only when `MARIONETTE_TEST_HOST` names a machine with Remote Login on (an IPv4 address).
+/// only when `IREMOTE_TEST_HOST` names a machine with Remote Login on (an IPv4 address).
 private enum LiveSSH {
     static let environment = ProcessInfo.processInfo.environment
-    static let host = environment["MARIONETTE_TEST_HOST"]
-    static let user = environment["MARIONETTE_TEST_USER"] ?? ""
-    static let password = environment["MARIONETTE_TEST_PASSWORD"] ?? "password"
+    static let host = environment["IREMOTE_TEST_HOST"]
+    static let user = environment["IREMOTE_TEST_USER"] ?? ""
+    static let password = environment["IREMOTE_TEST_PASSWORD"] ?? "password"
 
     static func connect() async throws -> SSHSession {
         try await SSHSession.connect(over: try SocketTransport(host: host ?? "", port: 22))

@@ -8,7 +8,7 @@ import Testing
 @testable import ARDProtocol
 
 /// Native file transfer against what Screen Sharing.app and macOS 27.0.1 actually sent
-/// (`Fixtures/file-transfer`, recorded through `marionettectl proxy`).
+/// (`Fixtures/file-transfer`, recorded through `iremotectl proxy`).
 struct FileTransferTests {
     static func fixture(_ name: String) throws -> Data {
         let url = try #require(Bundle.module.url(forResource: "Fixtures/file-transfer/\(name)", withExtension: "bin"))

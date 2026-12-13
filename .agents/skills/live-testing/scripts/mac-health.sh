@@ -8,9 +8,9 @@
 #
 #   Scripts/with-test-host.sh [--profile NAME] .agents/skills/live-testing/scripts/mac-health.sh
 set -euo pipefail
-: "${MARIONETTE_MAC_SHELL:?run this through Scripts/with-test-host.sh}"
+: "${IREMOTE_MAC_SHELL:?run this through Scripts/with-test-host.sh}"
 
-$MARIONETTE_MAC_SHELL '
+$IREMOTE_MAC_SHELL '
 pgrep -xq screensharingd || echo "screensharingd is not running (it starts on demand)"
 for pid in $(pgrep -x screensharingd); do
     echo "screensharingd pid $pid: $(ps -o pcpu= -p $pid | tr -d " ") % CPU, up $(ps -o etime= -p $pid | tr -d " ")"

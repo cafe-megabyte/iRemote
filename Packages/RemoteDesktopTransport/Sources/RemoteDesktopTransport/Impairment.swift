@@ -335,8 +335,8 @@ public final class ImpairedDatagramChannel: DatagramChannel {
             generator: SeededGenerator(seed: seed),
             outboundGenerator: SeededGenerator(seed: seed ^ 0x5555_5555_5555_5555)
         ))
-        arrivals = DelayLine(label: "llc.turing.Marionette.impairment.in")
-        departures = DelayLine(label: "llc.turing.Marionette.impairment.out")
+        arrivals = DelayLine(label: "de.cafe-megabyte.iRemote.impairment.in")
+        departures = DelayLine(label: "de.cafe-megabyte.iRemote.impairment.out")
     }
 
     public var localPort: UInt16 { base.localPort }

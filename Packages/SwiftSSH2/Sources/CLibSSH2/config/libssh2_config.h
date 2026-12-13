@@ -6,8 +6,8 @@
  * CMake build would generate. Cryptography comes from Apple's frameworks, through the back end in
  * crypto/, which libssh2's src/crypto.h includes for LIBSSH2_APPLE.
  */
-#ifndef MARIONETTE_LIBSSH2_CONFIG_H
-#define MARIONETTE_LIBSSH2_CONFIG_H
+#ifndef IREMOTE_LIBSSH2_CONFIG_H
+#define IREMOTE_LIBSSH2_CONFIG_H
 
 #define LIBSSH2_APPLE 1
 

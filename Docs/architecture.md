@@ -10,8 +10,8 @@ Each layer depends only on the ones below it.
 
 | Layer | Where | What it holds |
 |---|---|---|
-| App | `App/Marionette` | SwiftUI views and UIKit bridges. No logic of its own. |
-| Models | `Packages/MarionetteKit` | Observable models (`LibraryModel`, `SessionModel`, `ComputerEditorModel`), saved computers, prompts, the connection ladder, when to ask for a review and a donation (`SupportPrompts`), the simulated scenarios, and platform services behind protocols. |
+| App | `App/iRemote` | SwiftUI views and UIKit bridges. No logic of its own. |
+| Models | `Packages/iRemoteKit` | Observable models (`LibraryModel`, `SessionModel`, `ComputerEditorModel`), saved computers, prompts, the connection ladder, when to ask for a review and a donation (`SupportPrompts`), the simulated scenarios, and platform services behind protocols. |
 | Interaction | `Packages/RemoteDesktopInteraction` | Pure Swift: viewport, gesture and pointer interpreters, modifier latching, key translation, the shortcut catalogue. |
 | Rendering | `Packages/RemoteDesktopMedia` | Product `RemoteDesktopRender`: the Metal renderer and audio output every back end shares. |
 | Contract | `Packages/RemoteDesktopCore` | `RemoteDesktopBackend`, `RemoteSession`, capabilities and the value types that cross the boundary. Also `RemoteDesktopSimulated` (the back end behind UI tests and the built-in demo) and `RemoteDesktopConformance` (the suite every back end passes). |
@@ -22,7 +22,7 @@ Each layer depends only on the ones below it.
 | Wrappers | `Packages/SwiftSSH2`, `SwiftSRTP` | libssh2 and libsrtp. `SwiftSSH2` also holds libssh2's cryptography: `CLibSSH2/crypto` in C, `SSH2Crypto` in Swift. |
 | Arithmetic | `Packages/ModularArithmetic` | Big-number exponentiation for every Diffie-Hellman and SRP login, with a C entry point for LibVNCClient and libssh2. |
 
-`Tools/marionettectl` drives the back ends from a terminal without the app.
+`Tools/iremotectl` drives the back ends from a terminal without the app.
 
 ## Decisions a reader would not guess
 

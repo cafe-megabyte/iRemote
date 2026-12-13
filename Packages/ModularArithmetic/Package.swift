@@ -15,7 +15,7 @@ let package = Package(
     ],
     targets: [
         // Big-number exponentiation for the Diffie-Hellman and SRP logins, in Swift and, through
-        // `marionette_modular_power`, in C.
+        // `iremote_modular_power`, in C.
         .target(
             name: "ModularArithmetic",
             dependencies: [.product(name: "BigInt", package: "BigInt")],

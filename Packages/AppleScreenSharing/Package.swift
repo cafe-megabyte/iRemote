@@ -11,7 +11,7 @@ let package = Package(
     products: [
         .library(name: "AppleScreenSharing", targets: ["AppleScreenSharing"]),
         .library(name: "ARDProtocol", targets: ["ARDProtocol"]),
-        // For tools that stand between a viewer and a Mac (marionettectl proxy).
+        // For tools that stand between a viewer and a Mac (iremotectl proxy).
         .library(name: "ARDCrypto", targets: ["ARDCrypto"]),
     ],
     dependencies: [

@@ -1,6 +1,6 @@
 ---
 name: run-app
-description: Build, install and launch the Marionette app on an iOS simulator or a connected iPhone or iPad, against the simulated back end or a real computer, and look at the result. Use it to see a change working, reproduce a reported UI bug, prepare simulators or a device for someone to test by hand, or investigate a crash or freeze.
+description: Build, install and launch the iRemote app on an iOS simulator or a connected iPhone or iPad, against the simulated back end or a real computer, and look at the result. Use it to see a change working, reproduce a reported UI bug, prepare simulators or a device for someone to test by hand, or investigate a crash or freeze.
 ---
 
 # Running the app
@@ -11,7 +11,7 @@ mistakes to avoid.
 
 ## Before building
 
-- `App/Marionette` and `App/MarionetteUITests` are folders Xcode keeps in step with the disk: a file
+- `App/iRemote` and `App/iRemoteUITests` are folders Xcode keeps in step with the disk: a file
   added, moved or removed there needs no change to the project.
 - Build outside the repository: pass `-derivedDataPath "$(Scripts/build-folder.sh simulator)"`, or
   `device` for a device. Two `xcodebuild` runs in one folder wait on each other or fail, so give a
@@ -24,14 +24,14 @@ mistakes to avoid.
 
 1. Build once: the `build-for-testing` command under "Testing by hand" in testing.md.
 2. Install and launch with the launch arguments you need:
-   `xcrun simctl install <udid> "$(Scripts/build-folder.sh simulator)/Build/Products/Debug-iphonesimulator/Marionette.app"`, then
-   `xcrun simctl launch --terminate-running-process <udid> llc.turing.Marionette -MarionetteUITestMode -MarionetteScenario hp -MarionetteAutoConnect`.
-   `-MarionetteUITestMode` replaces the library with seeded computers; leave it out to keep the
+   `xcrun simctl install <udid> "$(Scripts/build-folder.sh simulator)/Build/Products/Debug-iphonesimulator/iRemote.app"`, then
+   `xcrun simctl launch --terminate-running-process <udid> de.cafe-megabyte.iRemote -iRemoteUITestMode -iRemoteScenario hp -iRemoteAutoConnect`.
+   `-iRemoteUITestMode` replaces the library with seeded computers; leave it out to keep the
    simulator's own library.
 3. Look: `xcrun simctl io <udid> screenshot <file>.png`, then read the picture.
 4. To tap, type or reach a state the launch arguments do not give, write a temporary XCUITest that
    finds elements by accessibility identifier and saves screenshots, run it with `-only-testing`,
-   and delete it afterwards. Existing tests in `App/MarionetteUITests` show the helpers.
+   and delete it afterwards. Existing tests in `App/iRemoteUITests` show the helpers.
 
 To reproduce a bug reported from a device, reproduce it in a simulator first, with the same device
 family and system version if you can, and fix it there. Then install on the device for the reporter
@@ -47,13 +47,13 @@ that check a failed build leaves the old app on the device and the launch looks 
 ```
 
 - The device and the development profile come from `.env`. Run
-  `Scripts/env.sh check MARIONETTE_DEVELOPMENT_PROFILE MARIONETTE_DEVICE` first.
+  `Scripts/env.sh check IREMOTE_DEVELOPMENT_PROFILE IREMOTE_DEVICE` first.
 - If the profile is missing, ask the person for the path to their development profile; do not pick
   one from the keychain or Xcode's folder yourself. Save it with
-  `Scripts/env.sh set MARIONETTE_DEVELOPMENT_PROFILE <path>` once they agree, or when they ask you to
+  `Scripts/env.sh set IREMOTE_DEVELOPMENT_PROFILE <path>` once they agree, or when they ask you to
   remember it. Do the same when they say it has been renewed or replaced.
 - If the device is missing, or the person names another one, save it with
-  `Scripts/env.sh set MARIONETTE_DEVICE --connected [model]`, which keeps the identifier out of the
+  `Scripts/env.sh set IREMOTE_DEVICE --connected [model]`, which keeps the identifier out of the
   conversation. Keep the team, the profile and the device identifier out of files, commits and
   reports.
 - Signing needs a profile that covers the bundle identifier and that device. If none does, that is

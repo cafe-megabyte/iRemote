@@ -6,7 +6,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Marionette laptop pose</title>
+<title>iRemote laptop pose</title>
 <link rel="stylesheet" href="style.css">
 <style>
     /* The second iPhone Duo promo: one phrase and the half-open device. Same field, lockup and type
@@ -28,7 +28,7 @@
     // laptop.html?phrase=…    ("|" breaks the line)
     // captures/duo/laptop-pose.png is the half-open device cut out of DeviceHub's window.
     const options = Store.parameters({ phrase: "Use your phone as|a tiny laptop" });
-    document.getElementById("lockup").innerHTML = Store.iconSVG() + "<span>Marionette</span>";
+    document.getElementById("lockup").innerHTML = Store.iconSVG() + "<span>iRemote</span>";
     document.getElementById("phrase").innerHTML = options.phrase.split("|").map(line => line.replace("&", "&amp;")).join("<br>");
     document.getElementById("pose").src = Store.capture("duo", "laptop-pose");
 </script>

@@ -259,7 +259,7 @@ static int modular_power(_libssh2_bn *result, const _libssh2_bn *base, const _li
     bytes = malloc(p->length);
     if(!bytes)
         return -1;
-    if(marionette_modular_power(bytes, base->bytes, base->length, exponent->bytes, exponent->length,
+    if(iremote_modular_power(bytes, base->bytes, base->length, exponent->bytes, exponent->length,
                                 p->bytes, p->length) == 1)
         rc = bn_set(result, bytes, p->length);
     _libssh2_explicit_zero(bytes, p->length);
@@ -363,30 +363,30 @@ int _libssh2_rsa_new(libssh2_rsa_ctx **rsa, const unsigned char *edata, unsigned
     (void)e2data;
     (void)e2len;
     if(ddata)
-        *rsa = marionette_ssh2_rsa_private(ndata, nlen, edata, elen, ddata, dlen, pdata, plen,
+        *rsa = iremote_ssh2_rsa_private(ndata, nlen, edata, elen, ddata, dlen, pdata, plen,
                                            qdata, qlen, coeffdata, coefflen);
     else
-        *rsa = marionette_ssh2_rsa_public(edata, elen, ndata, nlen);
+        *rsa = iremote_ssh2_rsa_public(edata, elen, ndata, nlen);
     return *rsa ? 0 : -1;
 }
 
 int _libssh2_rsa_sha1_verify(libssh2_rsa_ctx *rsa, const unsigned char *sig, size_t sig_len,
                              const unsigned char *m, size_t m_len)
 {
-    return marionette_ssh2_rsa_verify(rsa, SHA_DIGEST_LENGTH, sig, sig_len, m, m_len);
+    return iremote_ssh2_rsa_verify(rsa, SHA_DIGEST_LENGTH, sig, sig_len, m, m_len);
 }
 
 int _libssh2_rsa_sha2_verify(libssh2_rsa_ctx *rsa, size_t hash_len, const unsigned char *sig,
                              size_t sig_len, const unsigned char *m, size_t m_len)
 {
-    return marionette_ssh2_rsa_verify(rsa, hash_len, sig, sig_len, m, m_len);
+    return iremote_ssh2_rsa_verify(rsa, hash_len, sig, sig_len, m, m_len);
 }
 
 int _libssh2_rsa_sha2_sign(LIBSSH2_SESSION *session, libssh2_rsa_ctx *rsactx, const unsigned char *hash,
                            size_t hash_len, unsigned char **signature, size_t *signature_len)
 {
     size_t length = 0;
-    unsigned char *buffer = marionette_ssh2_rsa_sign(rsactx, hash, hash_len, &length);
+    unsigned char *buffer = iremote_ssh2_rsa_sign(rsactx, hash, hash_len, &length);
     return sign_result(session, buffer, length, signature, signature_len);
 }
 
@@ -415,27 +415,27 @@ int _libssh2_ecdsa_curve_type_from_name(const char *name, libssh2_curve_type *ou
 
 libssh2_curve_type _libssh2_ecdsa_get_curve_type(libssh2_ecdsa_ctx *ec_ctx)
 {
-    return (libssh2_curve_type)marionette_ssh2_key_kind(ec_ctx);
+    return (libssh2_curve_type)iremote_ssh2_key_kind(ec_ctx);
 }
 
 int _libssh2_ecdsa_curve_name_with_octal_new(libssh2_ecdsa_ctx **ecdsactx, const unsigned char *k,
                                              size_t k_len, libssh2_curve_type type)
 {
-    *ecdsactx = marionette_ssh2_ecdsa_public(type, k, k_len);
+    *ecdsactx = iremote_ssh2_ecdsa_public(type, k, k_len);
     return *ecdsactx ? 0 : -1;
 }
 
 int _libssh2_ecdsa_verify(libssh2_ecdsa_ctx *ctx, const unsigned char *r, size_t r_len,
                           const unsigned char *s, size_t s_len, const unsigned char *m, size_t m_len)
 {
-    return marionette_ssh2_ecdsa_verify(ctx, r, r_len, s, s_len, m, m_len);
+    return iremote_ssh2_ecdsa_verify(ctx, r, r_len, s, s_len, m, m_len);
 }
 
 int _libssh2_ecdsa_sign(LIBSSH2_SESSION *session, libssh2_ecdsa_ctx *ec_ctx, const unsigned char *hash,
                         size_t hash_len, unsigned char **signature, size_t *signature_len)
 {
     size_t length = 0;
-    unsigned char *buffer = marionette_ssh2_ecdsa_sign(ec_ctx, hash, hash_len, &length);
+    unsigned char *buffer = iremote_ssh2_ecdsa_sign(ec_ctx, hash, hash_len, &length);
     return sign_result(session, buffer, length, signature, signature_len);
 }
 
@@ -445,12 +445,12 @@ int _libssh2_ecdsa_create_key(LIBSSH2_SESSION *session, _libssh2_ec_key **out_pr
 {
     unsigned char point[EC_MAX_POINT_LEN];
     size_t point_len = 0;
-    _libssh2_ec_key *key = marionette_ssh2_ecdh_new(curve_type, point, &point_len);
+    _libssh2_ec_key *key = iremote_ssh2_ecdh_new(curve_type, point, &point_len);
     if(!key)
         return -1;
     *out_public_key_octal = LIBSSH2_ALLOC(session, point_len);
     if(!*out_public_key_octal) {
-        marionette_ssh2_key_release(key);
+        iremote_ssh2_key_release(key);
         return -1;
     }
     memcpy(*out_public_key_octal, point, point_len);
@@ -465,7 +465,7 @@ int _libssh2_ecdh_gen_k(_libssh2_bn **k, _libssh2_ec_key *private_key,
     unsigned char shared[EC_MAX_POINT_LEN];
     size_t shared_len = 0;
     int rc = -1;
-    if(marionette_ssh2_ecdh_shared(private_key, server_public_key, server_public_key_len, shared,
+    if(iremote_ssh2_ecdh_shared(private_key, server_public_key, server_public_key_len, shared,
                                    &shared_len) == 0)
         rc = _libssh2_apple_bn_from_bin(*k, shared_len, shared);
     _libssh2_explicit_zero(shared, sizeof(shared));
@@ -479,7 +479,7 @@ int _libssh2_curve25519_new(LIBSSH2_SESSION *session, uint8_t **out_public_key, 
     unsigned char private_key[LIBSSH2_ED25519_KEY_LEN], public_key[LIBSSH2_ED25519_KEY_LEN];
     unsigned char *private_copy = NULL, *public_copy = NULL;
     int rc = -1;
-    if(marionette_ssh2_x25519_new(private_key, public_key) != 0)
+    if(iremote_ssh2_x25519_new(private_key, public_key) != 0)
         goto out;
     if(out_private_key) {
         private_copy = LIBSSH2_ALLOC(session, LIBSSH2_ED25519_KEY_LEN);
@@ -518,7 +518,7 @@ int _libssh2_curve25519_gen_k(_libssh2_bn **k, uint8_t private_key[LIBSSH2_ED255
 {
     unsigned char shared[LIBSSH2_ED25519_KEY_LEN];
     int rc = -1;
-    if(marionette_ssh2_x25519_shared(private_key, server_public_key, shared) == 0)
+    if(iremote_ssh2_x25519_shared(private_key, server_public_key, shared) == 0)
         rc = _libssh2_apple_bn_from_bin(*k, sizeof(shared), shared);
     _libssh2_explicit_zero(shared, sizeof(shared));
     return rc;
@@ -530,21 +530,21 @@ int _libssh2_ed25519_new_public(libssh2_ed25519_ctx **ed_ctx, LIBSSH2_SESSION *s
     (void)session;
     if(key_len != LIBSSH2_ED25519_KEY_LEN)
         return -1;
-    *ed_ctx = marionette_ssh2_ed25519_public(raw_pub_key, key_len);
+    *ed_ctx = iremote_ssh2_ed25519_public(raw_pub_key, key_len);
     return *ed_ctx ? 0 : -1;
 }
 
 int _libssh2_ed25519_verify(libssh2_ed25519_ctx *ctx, const uint8_t *s, size_t s_len, const uint8_t *m,
                             size_t m_len)
 {
-    return marionette_ssh2_ed25519_verify(ctx, s, s_len, m, m_len);
+    return iremote_ssh2_ed25519_verify(ctx, s, s_len, m, m_len);
 }
 
 int _libssh2_ed25519_sign(libssh2_ed25519_ctx *ctx, LIBSSH2_SESSION *session, uint8_t **out_sig,
                           size_t *out_sig_len, const uint8_t *message, size_t message_len)
 {
     size_t length = 0;
-    unsigned char *buffer = marionette_ssh2_ed25519_sign(ctx, message, message_len, &length);
+    unsigned char *buffer = iremote_ssh2_ed25519_sign(ctx, message, message_len, &length);
     return sign_result(session, buffer, length, out_sig, out_sig_len);
 }
 
@@ -561,7 +561,7 @@ typedef enum {
 /* Whether `key` is of the kind wanted; the kinds are SSH2Crypto's `KeyKind`. */
 static int key_is(_libssh2_apple_key *key, wanted_key wanted)
 {
-    int kind = marionette_ssh2_key_kind(key);
+    int kind = iremote_ssh2_key_kind(key);
     switch(wanted) {
     case any_key: return 1;
     case rsa_key: return kind == 1;
@@ -584,7 +584,7 @@ static _libssh2_apple_key *openssh_key(const char *type, struct string_buf *decr
            _libssh2_get_string(decrypted, &b, &b_len) || b_len != LIBSSH2_ED25519_PRIVATE_KEY_LEN ||
            memcmp(a, b + LIBSSH2_ED25519_KEY_LEN, LIBSSH2_ED25519_KEY_LEN) != 0)
             return NULL;
-        return marionette_ssh2_ed25519_private(b, LIBSSH2_ED25519_KEY_LEN, a, a_len);
+        return iremote_ssh2_ed25519_private(b, LIBSSH2_ED25519_KEY_LEN, a, a_len);
     }
     if(strcmp(type, "ssh-rsa") == 0) {
         /* n, e, d, iqmp, p, q. */
@@ -595,7 +595,7 @@ static _libssh2_apple_key *openssh_key(const char *type, struct string_buf *decr
            _libssh2_get_bignum_bytes(decrypted, &e, &e_len) ||
            _libssh2_get_bignum_bytes(decrypted, &f, &f_len))
             return NULL;
-        return marionette_ssh2_rsa_private(a, a_len, b, b_len, c, c_len, e, e_len, f, f_len, d, d_len);
+        return iremote_ssh2_rsa_private(a, a_len, b, b_len, c, c_len, e, e_len, f, f_len, d, d_len);
     }
     if(_libssh2_ecdsa_curve_type_from_name(type, &curve) == 0) {
         /* The curve's name, the public point and the private scalar. */
@@ -604,7 +604,7 @@ static _libssh2_apple_key *openssh_key(const char *type, struct string_buf *decr
            _libssh2_get_bignum_bytes(decrypted, &c, &c_len) ||
            a_len != 8 || memcmp(a, type + 11, 8) != 0)
             return NULL;
-        return marionette_ssh2_ecdsa_private(curve, b, b_len, c, c_len);
+        return iremote_ssh2_ecdsa_private(curve, b, b_len, c, c_len);
     }
     return NULL;
 }
@@ -644,7 +644,7 @@ static _libssh2_apple_key *read_private_key(LIBSSH2_SESSION *session, const char
         return NULL;
     }
     else {
-        key = marionette_ssh2_pem_key(filedata, filedata_len, (const char *)passphrase, &failure);
+        key = iremote_ssh2_pem_key(filedata, filedata_len, (const char *)passphrase, &failure);
         if(!key) {
             if(failure == 2)
                 _libssh2_error(session, LIBSSH2_ERROR_KEYFILE_AUTH_FAILED,
@@ -657,7 +657,7 @@ static _libssh2_apple_key *read_private_key(LIBSSH2_SESSION *session, const char
     }
 
     if(!key_is(key, wanted)) {
-        marionette_ssh2_key_release(key);
+        iremote_ssh2_key_release(key);
         _libssh2_error(session, LIBSSH2_ERROR_FILE, "The private key is not of the expected type");
         return NULL;
     }
@@ -759,7 +759,7 @@ static int describe_key(LIBSSH2_SESSION *session, _libssh2_apple_key *key, unsig
                         size_t *method_len, unsigned char **pubkeydata, size_t *pubkeydata_len)
 {
     size_t blob_len = 0;
-    unsigned char *blob = marionette_ssh2_key_public_blob(key, &blob_len);
+    unsigned char *blob = iremote_ssh2_key_public_blob(key, &blob_len);
     uint32_t name_len;
     if(!blob || blob_len < 4)
         goto failed;
@@ -796,7 +796,7 @@ int _libssh2_pub_priv_keyfilememory(LIBSSH2_SESSION *session, unsigned char **me
     if(!key)
         return libssh2_session_last_errno(session);
     rc = describe_key(session, key, method, method_len, pubkeydata, pubkeydata_len);
-    marionette_ssh2_key_release(key);
+    iremote_ssh2_key_release(key);
     return rc;
 }
 
@@ -809,7 +809,7 @@ int _libssh2_pub_priv_keyfile(LIBSSH2_SESSION *session, unsigned char **method, 
     if(!key)
         return libssh2_session_last_errno(session);
     rc = describe_key(session, key, method, method_len, pubkeydata, pubkeydata_len);
-    marionette_ssh2_key_release(key);
+    iremote_ssh2_key_release(key);
     return rc;
 }
 

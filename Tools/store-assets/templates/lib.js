@@ -18,7 +18,7 @@
     // Everything a page reads is found from the templates' own place in the repository, so a page
     // needs no parameters to find its pictures.
     const CAPTURES = "../../../Artifacts/app-store/captures";
-    const ICON_LAYERS = "../../../App/Marionette/Resources/AppIcon.icon/Assets";
+    const ICON_LAYERS = "../../../App/iRemote/Resources/AppIcon.icon/Assets";
 
     let serial = 0;
 

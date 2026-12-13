@@ -94,7 +94,7 @@ public struct KeyCode: RawRepresentable, Sendable, Hashable, Codable {
     public static let rightControl = KeyCode(rawValue: 0xE4), rightShift = KeyCode(rawValue: 0xE5)
     public static let rightOption = KeyCode(rawValue: 0xE6), rightCommand = KeyCode(rawValue: 0xE7)
 
-    /// The Globe / fn key. Not part of the HID keyboard page; this value is private to Marionette.
+    /// The Globe / fn key. Not part of the HID keyboard page; this value is private to iRemote.
     public static let function = KeyCode(rawValue: 0xFF01)
 
     /// The modifier flag this key toggles while held, if it is a modifier key.

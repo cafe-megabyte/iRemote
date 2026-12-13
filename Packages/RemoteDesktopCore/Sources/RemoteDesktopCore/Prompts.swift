@@ -148,7 +148,7 @@ public enum PromptResponse: Sendable, Hashable {
     case cancel
 }
 
-/// Answers a back end's questions. Implemented above the back ends (MarionetteKit), where saved secrets and
+/// Answers a back end's questions. Implemented above the back ends (iRemoteKit), where saved secrets and
 /// the user interface live. Called at most one prompt at a time per connection attempt.
 public protocol PromptHandler: Sendable {
     func resolve(_ prompt: SessionPrompt) async -> PromptResponse

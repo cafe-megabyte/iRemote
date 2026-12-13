@@ -4,7 +4,7 @@
 import os
 
 /// What the server is asked for, and the throughput behind it.
-let qualityLog = Logger(subsystem: "llc.turing.Marionette", category: "vnc-quality")
+let qualityLog = Logger(subsystem: "de.cafe-megabyte.iRemote", category: "vnc-quality")
 
 /// How faithfully the server is asked to send the desktop.
 public enum VNCQuality: Sendable, Hashable {

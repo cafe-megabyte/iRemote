@@ -1,10 +1,10 @@
-# Marionette
+# iRemote
 
 <p align="center">
-  <img src="Docs/images/icon.png" width="128" alt="Marionette app icon">
+  <img src="Docs/images/icon.png" width="128" alt="iRemote app icon">
 </p>
 
-Marionette is a remote desktop app for iPhone, iPad and iPhone Duo. It is built first for the Screen
+iRemote is a remote desktop app for iPhone, iPad and iPhone Duo. It is built first for the Screen
 Sharing server that ships with every Mac, speaking Apple's own protocol, including High Performance
 mode, and works with any VNC server as a fallback.
 
@@ -58,12 +58,12 @@ or later.
 
 ```
 git clone <repository> && cd <repository>
-open Marionette.xcodeproj     # choose your team under Signing & Capabilities, then run the Marionette scheme
+open iRemote.xcodeproj     # choose your team under Signing & Capabilities, then run the iRemote scheme
 ```
 
-`App/Marionette` and `App/MarionetteUITests` are folders Xcode keeps in step with the disk: a file
+`App/iRemote` and `App/iRemoteUITests` are folders Xcode keeps in step with the disk: a file
 added there belongs to its target without further steps. To sign from the command line, pass
-`MARIONETTE_PROVISIONING_PROFILE=<uuid>` to `xcodebuild` in place of `PROVISIONING_PROFILE`.
+`IREMOTE_PROVISIONING_PROFILE=<uuid>` to `xcodebuild` in place of `PROVISIONING_PROFILE`.
 
 On the Mac you connect to, turn on **Screen Sharing** (System Settings › General › Sharing). Turn on
 **Remote Login** as well to use SSH tunnels and file browsing.
@@ -71,16 +71,17 @@ On the Mac you connect to, turn on **Screen Sharing** (System Settings › Gener
 ## Upstream
 
 This copy follows [Marionette](https://github.com/TuringSoftware/Marionette), the git remote
-`upstream`, and differs from it in what lets it build with Xcode alone: the C libraries and BigInt
-are in the repository rather than fetched, the Xcode project is kept in Xcode rather than generated
-from `project.yml`, and there is no continuous integration. `Scripts/sync-upstream.sh` merges
-upstream's changes, carries these differences through and says what is left to do by hand, such as
-a change to `project.yml` that the Xcode project needs too.
+`upstream`, and differs from it in its name and in what lets it build with Xcode alone: the C
+libraries and BigInt are in the repository rather than fetched, the Xcode project is kept in Xcode
+rather than generated from `project.yml`, and there is no continuous integration.
+`Scripts/sync-upstream.sh` merges upstream's changes, carries these differences through and says what
+is left to do by hand, such as a change to `project.yml` that the Xcode project needs too, or
+upstream's name in lines the merge brought in.
 
 ## Documentation
 
 - [Architecture](Docs/architecture.md): the layers, the packages and the decisions behind them.
-- [Testing](Docs/testing.md): unit, UI, screenshot and live tests, `marionettectl` and releases.
+- [Testing](Docs/testing.md): unit, UI, screenshot and live tests, `iremotectl` and releases.
 - [Test machines](Docs/test-machines.md): setting up the Macs and VNC servers the live tests use.
 - [App Store assets](Docs/app-store-assets.md): making the screenshots, promo images, product page
   header and search result image.
@@ -93,7 +94,7 @@ a change to `project.yml` that the Xcode project needs too.
 
 Copyright © 2026 Turing Software, LLC.
 
-Marionette as a whole is licensed under the [GNU General Public License, version 3 or later](LICENSE),
+iRemote as a whole is licensed under the [GNU General Public License, version 3 or later](LICENSE),
 because it links LibVNCClient (GPL-2.0-or-later). Source that contains no GPL code, which includes
 every package under `Packages/` except `SwiftVNCClient`, is licensed under the
 [Apache License 2.0](LICENSE-APACHE). Each source file states its licence in an SPDX header.

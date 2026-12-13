@@ -4,8 +4,8 @@
  *
  * The part of libsrtp that the Swift wrapper uses.
  */
-#ifndef MARIONETTE_CLIBSRTP_H
-#define MARIONETTE_CLIBSRTP_H
+#ifndef IREMOTE_CLIBSRTP_H
+#define IREMOTE_CLIBSRTP_H
 
 #include "../libsrtp/include/srtp.h"
 

@@ -6,7 +6,7 @@
 # its source, as Xcode does when it builds in the app: new strings are added, and strings no longer
 # in the source are removed unless they carry translations (those are listed instead).
 #
-#   xcodebuild build -project Marionette.xcodeproj -scheme Marionette \
+#   xcodebuild build -project iRemote.xcodeproj -scheme iRemote \
 #       -destination 'generic/platform=iOS Simulator' -derivedDataPath "$(Scripts/build-folder.sh simulator)"
 #   Scripts/sync-string-catalogs.py [derived data folder]
 import collections
@@ -27,8 +27,8 @@ catalogs = collections.defaultdict(dict)  # catalog path -> {key: comment}
 for extraction in extractions:
     data = json.load(open(extraction))
     parts = os.path.relpath(data["source"], root).split("/")
-    if parts[:2] == ["App", "Marionette"]:
-        catalog = "App/Marionette/Resources/Localizable.xcstrings"
+    if parts[:2] == ["App", "iRemote"]:
+        catalog = "App/iRemote/Resources/Localizable.xcstrings"
     elif parts[0] == "Packages" and len(parts) > 3 and parts[2] == "Sources":
         catalog = "/".join(parts[:4]) + "/Resources/Localizable.xcstrings"
     else:

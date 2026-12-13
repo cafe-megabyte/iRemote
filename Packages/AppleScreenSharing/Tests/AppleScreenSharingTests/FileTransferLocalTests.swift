@@ -11,7 +11,7 @@ import Testing
 /// The local halves of native file transfer: what an upload sends, and how a download is written.
 struct FileTransferLocalTests {
     static func makeTree() throws -> URL {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("marionette-tree-\(UUID().uuidString)/Project")
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("iremote-tree-\(UUID().uuidString)/Project")
         try FileManager.default.createDirectory(at: root.appendingPathComponent("b/c"), withIntermediateDirectories: true)
         try Data("alpha".utf8).write(to: root.appendingPathComponent("a.txt"))
         try Data(repeating: 7, count: 100_000).write(to: root.appendingPathComponent("b/big.bin"))
@@ -53,7 +53,7 @@ struct FileTransferLocalTests {
     }
 
     @Test func aDownloadAppearsOnlyWhenComplete() throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("marionette-dl-\(UUID().uuidString)")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("iremote-dl-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let destination = directory.appendingPathComponent("Fetched")
@@ -86,7 +86,7 @@ struct FileTransferLocalTests {
     }
 
     @Test func aFailedDownloadLeavesNothing() throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("marionette-dl-\(UUID().uuidString)")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("iremote-dl-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let writer = try DownloadWriter(destination: directory.appendingPathComponent("file.bin"))
@@ -97,7 +97,7 @@ struct FileTransferLocalTests {
     }
 
     @Test func linksInsideTheDownloadAreMade() throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("marionette-dl-\(UUID().uuidString)")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("iremote-dl-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let destination = directory.appendingPathComponent("App")

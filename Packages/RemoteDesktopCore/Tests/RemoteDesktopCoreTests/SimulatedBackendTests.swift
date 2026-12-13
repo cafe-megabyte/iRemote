@@ -389,7 +389,7 @@ private func pq10(_ value: UInt8) -> UInt32 {
         #expect(try await files.list(directory: "/Users/demo").map(\.name) == ["Documents", "Pictures"])
         #expect(try await files.list(directory: "/Users/demo/Documents").map(\.name) == ["Notes.txt", "Readme.txt"])
 
-        let folder = FileManager.default.temporaryDirectory.appending(path: "marionette-sim-\(UUID().uuidString)")
+        let folder = FileManager.default.temporaryDirectory.appending(path: "iremote-sim-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
 

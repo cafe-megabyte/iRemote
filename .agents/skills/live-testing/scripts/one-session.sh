@@ -9,4 +9,4 @@
 #   .agents/skills/live-testing/scripts/one-session.sh <command> [arguments…]
 set -euo pipefail
 (( $# > 0 )) || { print -u2 "usage: one-session.sh <command> [arguments…]"; exit 2; }
-exec lockf -t 3600 "${TMPDIR:-/tmp}/marionette-live-session.lock" "$@"
+exec lockf -t 3600 "${TMPDIR:-/tmp}/iremote-live-session.lock" "$@"

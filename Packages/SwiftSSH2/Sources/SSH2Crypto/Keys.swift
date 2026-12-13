@@ -121,7 +121,7 @@ enum Curve: Int32 {
 }
 
 /// A public or private key of libssh2's Apple back end. C holds it as an opaque pointer that owns
-/// one reference (see ``retained(_:)``) and gives it back with `marionette_ssh2_key_release`.
+/// one reference (see ``retained(_:)``) and gives it back with `iremote_ssh2_key_release`.
 final class SSHKey {
     enum Material {
         /// An RSA key; `key` is the private key when there is one.

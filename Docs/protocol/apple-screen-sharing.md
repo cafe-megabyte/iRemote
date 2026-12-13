@@ -5,7 +5,7 @@ that adds account logins, an encrypted record layer, a video mode ("High Perform
 SRTP, a shared clipboard, file transfer, drag and drop, trackpad gestures, session select and curtain
 mode. Apple's viewer is Screen Sharing.app.
 
-This document describes the protocol as far as Marionette depends on it. Everything in it was
+This document describes the protocol as far as iRemote depends on it. Everything in it was
 checked against real Macs, except where an item says otherwise.
 
 ## Sources and evidence
@@ -39,9 +39,9 @@ Where this document and a reference disagree, this document records what a Mac d
 Each statement rests on one or more of these. Unmarked statements were **observed**; the others are
 marked.
 
-- **Observed**: Marionette's own client (`marionettectl`) against a Mac, checked on the Mac's screen
+- **Observed**: iRemote's own client (`iremotectl`) against a Mac, checked on the Mac's screen
   or with the Mac's own tools (`pbpaste`, Finder, `system_profiler`, files on disk).
-- **Captured**: Screen Sharing.app recorded through `marionettectl proxy`, a decrypting man in the
+- **Captured**: Screen Sharing.app recorded through `iremotectl proxy`, a decrypting man in the
   middle (see [Tools](#tools)).
 - **Mac log**: the Mac's unified log, which names most protocol steps and every failure:
   `/usr/bin/log show --predicate 'process == "screensharingd" OR process == "ScreensharingAgent"'`;
@@ -419,7 +419,7 @@ another viewer's moves.
 
 - On the VM, positions came at about 50 a second whenever the host's pointer moved over the VM's
   window, and once at the start of each Standard session; none in High Performance.
-- Screen Sharing.app on the Mac mini got about 60 a second *(captured)*. Marionette's client got
+- Screen Sharing.app on the Mac mini got about 60 a second *(captured)*. iRemote's client got
   them only when the session started with the Mac asleep (1,064 positions in 30 s, across both
   displays); sessions started on an awake Mac got none. See [Open questions](#open-questions).
 
@@ -770,7 +770,7 @@ on a touch screen. Screen Sharing.app sends them only when the server's bitmap l
 
 ## File transfer
 
-Recorded between Screen Sharing.app and a Mac *(captured)*, then exercised with Marionette's client
+Recorded between Screen Sharing.app and a Mac *(captured)*, then exercised with iRemote's client
 alone. Four messages:
 
 | Type | Direction | Layout |
@@ -926,7 +926,7 @@ wayshare shares a Hyprland desktop on Linux with Screen Sharing.app. Run from so
 | Option and Command | Alt is Option; Meta and Super are both Command | Meta is Option |
 
 A server that offers neither type 30 nor 33 can be treated as not a Mac. Everything above was checked
-with Marionette's client: SRP login with and without the record layer, 140–190 pictures in 5 s, typed
+with iRemote's client: SRP login with and without the record layer, 140–190 pictures in 5 s, typed
 text and keys as listed, and a wrong password and an unknown name refused. The 3072-bit group was not
 seen on any server.
 
@@ -947,7 +947,7 @@ A viewer that answers the Mac's `003.889` with `003.008` (LibVNCClient does) get
 ## Open questions
 
 - **The Mac's pointer position on a Mac with a GPU.** Screen Sharing.app gets about 60 positions a
-  second on the Mac mini; Marionette's client gets none unless the session started with the Mac
+  second on the Mac mini; iRemote's client gets none unless the session started with the Mac
   asleep. What is known:
   - The Mac log shows the agent handing every position to the daemon for every viewer ("set curent
     mouse to …"), so the filter is in `screensharingd`'s per-viewer sending.
@@ -972,7 +972,7 @@ A viewer that answers the Mac's `003.889` with `003.008` (LibVNCClient does) get
 
 ## Tools
 
-`marionettectl proxy <mac> --output DIR [--listen 55900]` stands in for the Mac on 127.0.0.1. Screen
+`iremotectl proxy <mac> --output DIR [--listen 55900]` stands in for the Mac on 127.0.0.1. Screen
 Sharing.app logs in to it with type 30, which the proxy can read; the proxy logs in to the Mac with
 SRP under the same name and password, then relays everything, decrypting each direction with its own
 keys, re-encrypting for the other side and rewrapping `0x10` input events. Each connection gets
@@ -989,9 +989,9 @@ cannot verify the server, drops that first connection and connects again after C
 UniversalHID's report descriptor and reports come from Apple's own encoder: a small Swift program
 that declares `DigitizerReport`, `DigitizerContact` and `HIDReport` from the framework's exported
 symbols (each a `@frozen` struct around one `Data`) and calls them. The framework is private, so it
-links against a `.tbd` listing those symbols. `marionettectl session --script` has a `touch:` step
+links against a `.tbd` listing those symbols. `iremotectl session --script` has a `touch:` step
 for the Mac's side.
 
-Other `marionettectl` commands that help: `probe` (what a Mac says about itself), `session --trace
+Other `iremotectl` commands that help: `probe` (what a Mac says about itself), `session --trace
 --stats` (each set-up step and media event), `session --loss/--burst/--bandwidth/--delay` (seeded
 network impairment), `session --script` (scripted input, including raw messages) and `transfer`.

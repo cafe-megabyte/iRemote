@@ -5,7 +5,7 @@ import CryptoKit
 import Foundation
 
 /// The client's half of an ECDH key exchange (RFC 5656 4). C holds it as an opaque pointer, like
-/// ``SSHKey``, and gives it back with `marionette_ssh2_key_release`.
+/// ``SSHKey``, and gives it back with `iremote_ssh2_key_release`.
 final class ECDHKey {
     private enum Secret {
         case p256(P256.KeyAgreement.PrivateKey)

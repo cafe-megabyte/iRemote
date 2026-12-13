@@ -2,7 +2,7 @@
 # Copyright © 2026 Turing Software, LLC
 # SPDX-License-Identifier: Apache-2.0
 #
-# Checks that a provisioning profile can sign Marionette and installs it where Xcode looks for
+# Checks that a provisioning profile can sign iRemote and installs it where Xcode looks for
 # profiles. Prints "<profile uuid> <team id>" on standard output for the calling script, and
 # explains any problem on standard error without naming the profile, the team or a device.
 #
@@ -12,7 +12,7 @@
 # A development profile must allow debugging and, when a device is given, include it. An App Store
 # profile must list no devices.
 set -euo pipefail
-bundle_id="llc.turing.Marionette"
+bundle_id="de.cafe-megabyte.iRemote"
 
 kind="${1:-}"
 profile="${2:-}"

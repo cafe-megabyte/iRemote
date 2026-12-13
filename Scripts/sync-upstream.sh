@@ -2,11 +2,13 @@
 # Copyright © 2026 Turing Software, LLC
 # SPDX-License-Identifier: Apache-2.0
 #
-# Merges upstream Marionette into the current branch. This copy differs from upstream in what lets it
-# build with Xcode alone: the C libraries and BigInt are in the repository rather than fetched, and
-# Marionette.xcodeproj is kept in Xcode rather than generated from project.yml. The script carries
-# those differences through the merge:
+# Merges upstream Marionette into the current branch. This copy differs from upstream in its name and
+# in what lets it build with Xcode alone: the C libraries and BigInt are in the repository rather than
+# fetched, and iRemote.xcodeproj is kept in Xcode rather than generated from project.yml. The script
+# carries those differences through the merge:
 #
+# - a file upstream added to a folder renamed here goes to the renamed folder; upstream's name in
+#   lines the merge brought in is listed, to be changed by hand;
 # - a file deleted here and changed upstream (project.yml, the CI workflow, the bootstrap and OpenSSL
 #   scripts) stays deleted; upstream's change to it is saved in .git/sync-upstream/ for review;
 # - a C library whose submodule upstream moved to another commit gets the same change, applied to the
@@ -53,7 +55,7 @@ submodules="$(git config -f "$notes/gitmodules" --get-regexp '^submodule\..*\.pa
 done)"
 
 echo "==> Merging $upstream"
-git merge --no-commit --no-ff "$upstream" >"$notes/merge.log" 2>&1 || true
+git -c merge.directoryRenames=true merge --no-commit --no-ff "$upstream" >"$notes/merge.log" 2>&1 || true
 # With --no-commit a merge that went through, conflicts or not, leaves MERGE_HEAD behind.
 [[ -f .git/MERGE_HEAD ]] || { cat "$notes/merge.log" >&2; fail "git could not start the merge."; }
 
@@ -171,5 +173,11 @@ remaining="$(unmerged)"
 if [[ -n "$remaining" ]]; then
     echo "- conflicts to resolve:"
     sed 's/^/    /' <<< "$remaining"
+fi
+# NOTICE, the README, AGENTS.md and this script name upstream on purpose.
+named="$(git grep -Iil marionette -- . ':!NOTICE' ':!README.md' ':!AGENTS.md' ':!Scripts/sync-upstream.sh' || true)"
+if [[ -n "$named" ]]; then
+    echo "- upstream's name, to change to iRemote:"
+    sed 's/^/    /' <<< "$named"
 fi
 echo "Then build, run Scripts/test.sh, and commit the merge (git commit), or undo it: git merge --abort"

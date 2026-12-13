@@ -2,7 +2,7 @@
 # Copyright © 2026 Turing Software, LLC
 # SPDX-License-Identifier: Apache-2.0
 #
-# Reads one connection of a `marionettectl proxy` capture and prints the encodings the viewer asked
+# Reads one connection of an `iremotectl proxy` capture and prints the encodings the viewer asked
 # for and how many pointer-position rectangles (encoding 0x44c) the Mac sent in each second.
 #
 #   pointer-rate.py <capture dir>/<NN>

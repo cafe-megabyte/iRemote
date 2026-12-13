@@ -62,7 +62,7 @@ public final class DisplayRenderer: Sendable {
     }
 
     private let state = Mutex(State())
-    private let queue = DispatchQueue(label: "llc.turing.Marionette.render", qos: .userInteractive, autoreleaseFrequency: .workItem)
+    private let queue = DispatchQueue(label: "de.cafe-megabyte.iRemote.render", qos: .userInteractive, autoreleaseFrequency: .workItem)
     private let layerBox = LayerBox()
     private let coreBox: CoreBox?
 

@@ -30,7 +30,7 @@ public final class UDPDatagramChannel: DatagramChannel {
     private init(descriptor: Int32, localPort: UInt16, receiveBufferSize: Int) {
         self.localPort = localPort
         self.receiveBufferSize = receiveBufferSize
-        queue = DispatchQueue(label: "llc.turing.Marionette.udp.\(localPort)", qos: .userInteractive)
+        queue = DispatchQueue(label: "de.cafe-megabyte.iRemote.udp.\(localPort)", qos: .userInteractive)
         state = Mutex(State(descriptor: descriptor))
     }
 

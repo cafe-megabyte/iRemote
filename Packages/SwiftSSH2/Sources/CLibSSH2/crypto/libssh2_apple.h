@@ -11,8 +11,8 @@
  * Left out: AES-GCM, which libssh2 hands over a block at a time and CryptoKit only does whole;
  * DSA, Blowfish, RC4 and CAST, which OpenSSH no longer offers; security keys (sk-*).
  */
-#ifndef MARIONETTE_LIBSSH2_APPLE_H
-#define MARIONETTE_LIBSSH2_APPLE_H
+#ifndef IREMOTE_LIBSSH2_APPLE_H
+#define IREMOTE_LIBSSH2_APPLE_H
 
 #include <CommonCrypto/CommonCrypto.h>
 #include <stddef.h>
@@ -156,7 +156,7 @@ void _libssh2_apple_bn_free(_libssh2_bn *bn);
 #define LIBSSH2_DH_GEX_MINGROUP 2048
 #define LIBSSH2_DH_GEX_OPTGROUP 4096
 #define LIBSSH2_DH_GEX_MAXGROUP 8192
-/* What ModularArithmetic's marionette_modular_power takes. */
+/* What ModularArithmetic's iremote_modular_power takes. */
 #define LIBSSH2_DH_MAX_MODULUS_BITS 16384
 
 #define _libssh2_dh_ctx _libssh2_bn *
@@ -183,9 +183,9 @@ typedef struct _libssh2_apple_key _libssh2_apple_key;
 /* An ECDH key exchange's private half. */
 #define _libssh2_ec_key _libssh2_apple_key
 
-#define _libssh2_rsa_free(ctx) marionette_ssh2_key_release(ctx)
-#define _libssh2_ecdsa_free(ctx) marionette_ssh2_key_release(ctx)
-#define _libssh2_ed25519_free(ctx) marionette_ssh2_key_release(ctx)
+#define _libssh2_rsa_free(ctx) iremote_ssh2_key_release(ctx)
+#define _libssh2_ecdsa_free(ctx) iremote_ssh2_key_release(ctx)
+#define _libssh2_ed25519_free(ctx) iremote_ssh2_key_release(ctx)
 
 /* The values are SSH2Crypto's `Curve`. */
 typedef enum {
@@ -197,39 +197,39 @@ typedef enum {
 /* MARK: - SSH2Crypto */
 
 /* Implemented in Swift (Sources/SSH2Crypto/EntryPoints.swift). Keys returned hold a reference that
-   marionette_ssh2_key_release gives back; buffers returned are malloc'd. Checks return 0 for valid. */
-void marionette_ssh2_key_release(void *key);
-int marionette_ssh2_key_kind(void *key);
-unsigned char *marionette_ssh2_key_public_blob(void *key, size_t *length);
-void *marionette_ssh2_rsa_public(const unsigned char *e, size_t e_len, const unsigned char *n, size_t n_len);
-void *marionette_ssh2_rsa_private(const unsigned char *n, size_t n_len, const unsigned char *e, size_t e_len,
+   iremote_ssh2_key_release gives back; buffers returned are malloc'd. Checks return 0 for valid. */
+void iremote_ssh2_key_release(void *key);
+int iremote_ssh2_key_kind(void *key);
+unsigned char *iremote_ssh2_key_public_blob(void *key, size_t *length);
+void *iremote_ssh2_rsa_public(const unsigned char *e, size_t e_len, const unsigned char *n, size_t n_len);
+void *iremote_ssh2_rsa_private(const unsigned char *n, size_t n_len, const unsigned char *e, size_t e_len,
                                   const unsigned char *d, size_t d_len, const unsigned char *p, size_t p_len,
                                   const unsigned char *q, size_t q_len, const unsigned char *coeff, size_t coeff_len);
-void *marionette_ssh2_ecdsa_public(int curve, const unsigned char *point, size_t point_len);
-void *marionette_ssh2_ecdsa_private(int curve, const unsigned char *point, size_t point_len,
+void *iremote_ssh2_ecdsa_public(int curve, const unsigned char *point, size_t point_len);
+void *iremote_ssh2_ecdsa_private(int curve, const unsigned char *point, size_t point_len,
                                     const unsigned char *scalar, size_t scalar_len);
-void *marionette_ssh2_ed25519_public(const unsigned char *raw, size_t raw_len);
-void *marionette_ssh2_ed25519_private(const unsigned char *seed, size_t seed_len,
+void *iremote_ssh2_ed25519_public(const unsigned char *raw, size_t raw_len);
+void *iremote_ssh2_ed25519_private(const unsigned char *seed, size_t seed_len,
                                       const unsigned char *public_key, size_t public_len);
-void *marionette_ssh2_pem_key(const char *text, size_t text_len, const char *passphrase, int *failure);
-int marionette_ssh2_rsa_verify(void *key, size_t digest_len, const unsigned char *sig, size_t sig_len,
+void *iremote_ssh2_pem_key(const char *text, size_t text_len, const char *passphrase, int *failure);
+int iremote_ssh2_rsa_verify(void *key, size_t digest_len, const unsigned char *sig, size_t sig_len,
                                const unsigned char *m, size_t m_len);
-int marionette_ssh2_ecdsa_verify(void *key, const unsigned char *r, size_t r_len, const unsigned char *s,
+int iremote_ssh2_ecdsa_verify(void *key, const unsigned char *r, size_t r_len, const unsigned char *s,
                                  size_t s_len, const unsigned char *m, size_t m_len);
-int marionette_ssh2_ed25519_verify(void *key, const unsigned char *sig, size_t sig_len,
+int iremote_ssh2_ed25519_verify(void *key, const unsigned char *sig, size_t sig_len,
                                    const unsigned char *m, size_t m_len);
-unsigned char *marionette_ssh2_rsa_sign(void *key, const unsigned char *digest, size_t digest_len, size_t *length);
-unsigned char *marionette_ssh2_ecdsa_sign(void *key, const unsigned char *digest, size_t digest_len, size_t *length);
-unsigned char *marionette_ssh2_ed25519_sign(void *key, const unsigned char *m, size_t m_len, size_t *length);
-void *marionette_ssh2_ecdh_new(int curve, unsigned char *point, size_t *point_len);
-int marionette_ssh2_ecdh_shared(void *key, const unsigned char *point, size_t point_len,
+unsigned char *iremote_ssh2_rsa_sign(void *key, const unsigned char *digest, size_t digest_len, size_t *length);
+unsigned char *iremote_ssh2_ecdsa_sign(void *key, const unsigned char *digest, size_t digest_len, size_t *length);
+unsigned char *iremote_ssh2_ed25519_sign(void *key, const unsigned char *m, size_t m_len, size_t *length);
+void *iremote_ssh2_ecdh_new(int curve, unsigned char *point, size_t *point_len);
+int iremote_ssh2_ecdh_shared(void *key, const unsigned char *point, size_t point_len,
                                 unsigned char *shared, size_t *shared_len);
-int marionette_ssh2_x25519_new(unsigned char *private_key, unsigned char *public_key);
-int marionette_ssh2_x25519_shared(const unsigned char *private_key, const unsigned char *server_key,
+int iremote_ssh2_x25519_new(unsigned char *private_key, unsigned char *public_key);
+int iremote_ssh2_x25519_shared(const unsigned char *private_key, const unsigned char *server_key,
                                   unsigned char *shared);
 
 /* ModularArithmetic's: result = base ^ exponent mod modulus, big-endian, padded to modulus_len. */
-int marionette_modular_power(unsigned char *result, const unsigned char *base, size_t base_len,
+int iremote_modular_power(unsigned char *result, const unsigned char *base, size_t base_len,
                              const unsigned char *exponent, size_t exponent_len,
                              const unsigned char *modulus, size_t modulus_len);
 

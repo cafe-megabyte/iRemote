@@ -354,7 +354,7 @@ private func flatTile(_ data: BitWriter) {
     }
 }
 
-/// Rectangles a Mac running macOS 27.0 sent for its menu bar's clock, as captured by `marionettectl`.
+/// Rectangles a Mac running macOS 27.0 sent for its menu bar's clock, as captured by `iremotectl`.
 @Suite struct AdaptiveCaptureTests {
     private func capture() throws -> [(x: Int, y: Int, width: Int, height: Int, body: [UInt8])] {
         let directory = try #require(Bundle.module.url(forResource: "Fixtures/adaptive", withExtension: nil))

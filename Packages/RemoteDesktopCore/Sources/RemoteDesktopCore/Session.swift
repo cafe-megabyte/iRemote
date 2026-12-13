@@ -164,7 +164,7 @@ public struct SessionOptions: Sendable, Hashable {
         controlMode: ControlMode = .control,
         wantsAudio: Bool = true,
         wantsClipboard: Bool = true,
-        clientName: String = "Marionette",
+        clientName: String = "iRemote",
         requiresServerAuthentication: Bool = false,
         requiresEncryption: Bool = false,
         wantsHDR: Bool = false

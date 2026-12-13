@@ -47,7 +47,7 @@ public final class AudioPlayer: Sendable {
     }
 
     private let shared = Mutex(Shared())
-    private let queue = DispatchQueue(label: "llc.turing.Marionette.audio", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "de.cafe-megabyte.iRemote.audio", qos: .userInitiated)
     private let pipeline: Pipeline
 
     public init() {

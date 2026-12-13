@@ -6,9 +6,9 @@
 /// Kept as a string because SwiftPM's command-line build does not compile `.metal` files, and the
 /// package has to build and test with `swift test` on a clean checkout.
 enum Shaders {
-    static let vertexFunction = "marionette_quad_vertex"
-    static let frameFragmentFunction = "marionette_frame_fragment"
-    static let cursorFragmentFunction = "marionette_cursor_fragment"
+    static let vertexFunction = "iremote_quad_vertex"
+    static let frameFragmentFunction = "iremote_frame_fragment"
+    static let cursorFragmentFunction = "iremote_cursor_fragment"
 
     static let source = """
     #include <metal_stdlib>
@@ -67,7 +67,7 @@ enum Shaders {
         float2 uv;
     };
 
-    vertex QuadVaryings marionette_quad_vertex(uint vertexID [[vertex_id]],
+    vertex QuadVaryings iremote_quad_vertex(uint vertexID [[vertex_id]],
                                         constant QuadUniforms &uniforms [[buffer(0)]]) {
         float2 corner = float2(float(vertexID & 1), float((vertexID >> 1) & 1));
         QuadVaryings out;
@@ -79,7 +79,7 @@ enum Shaders {
     }
 
     // The remote display. Always opaque: the alpha byte of a framebuffer carries no meaning.
-    fragment float4 marionette_frame_fragment(QuadVaryings in [[stage_in]],
+    fragment float4 iremote_frame_fragment(QuadVaryings in [[stage_in]],
                                        constant QuadUniforms &uniforms [[buffer(0)]],
                                        texture2d<float> image [[texture(0)]],
                                        sampler imageSampler [[sampler(0)]]) {
@@ -101,7 +101,7 @@ enum Shaders {
     }
 
     // The pointer, sRGB-encoded. Premultiplied alpha in, premultiplied alpha out.
-    fragment float4 marionette_cursor_fragment(QuadVaryings in [[stage_in]],
+    fragment float4 iremote_cursor_fragment(QuadVaryings in [[stage_in]],
                                         constant QuadUniforms &uniforms [[buffer(0)]],
                                         texture2d<float> image [[texture(0)]],
                                         sampler imageSampler [[sampler(0)]]) {
