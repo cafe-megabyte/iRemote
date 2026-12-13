@@ -1,10 +1,29 @@
 // Copyright © 2026 Turing Software, LLC
 // SPDX-License-Identifier: Apache-2.0
 
-import Foundation
+public import Foundation
 
-/// The VPN server the app connects to, apart from its secrets (``SecretKey/vpnSharedSecret`` and
-/// ``SecretKey/vpnPassword``). iOS keeps one such configuration per app.
+/// A VPN the app can connect to: where it is, under the name the person gave it. Its secrets are in
+/// the keychain (``SecretKey/vpnSharedSecret(for:)`` and ``SecretKey/vpnPassword(for:)``).
+public struct VPN: Sendable, Hashable, Codable, Identifiable {
+    public let id: UUID
+    /// Empty means "use the server".
+    public var name: String
+    public var configuration: VPNConfiguration
+
+    /// The VPN of the versions that had only one, which gave it no identifier.
+    static let onlyID = UUID(uuidString: "00000000-0000-0000-0000-000000000001")!
+
+    public init(id: UUID = UUID(), name: String = "", configuration: VPNConfiguration = VPNConfiguration()) {
+        self.id = id
+        self.name = name
+        self.configuration = configuration
+    }
+
+    public var displayName: String { name.isEmpty ? configuration.server : name }
+}
+
+/// How a VPN server is connected to, apart from the secrets.
 public struct VPNConfiguration: Sendable, Hashable, Codable {
     /// The protocols iOS speaks on an app's behalf. It leaves L2TP to configuration profiles.
     public enum Kind: String, Sendable, Hashable, Codable, CaseIterable {

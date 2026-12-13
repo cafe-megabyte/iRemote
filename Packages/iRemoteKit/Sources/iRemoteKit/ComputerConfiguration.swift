@@ -38,13 +38,29 @@ public struct ComputerConfiguration: Sendable, Hashable, Codable, Identifiable {
         public init() {}
     }
 
-    /// When the computer is reached through the app's VPN (``VPNController``).
+    /// The VPN the computer is reached through, and where from (``VPNController``).
     public struct VPNUse: Sendable, Hashable, Codable {
-        public var isEnabled = false
+        /// The VPN (``VPN/id``). `nil` means the computer is reached without one.
+        public var vpnID: UUID?
         /// Names of the Wi-Fi networks the computer is reached from directly, without the VPN.
         public var directNetworks: [String] = []
 
+        public var isEnabled: Bool { vpnID != nil }
+
         public init() {}
+
+        public init(from decoder: any Decoder) throws {
+            let values = try decoder.container(keyedBy: CodingKeys.self)
+            vpnID = try values.decodeIfPresent(UUID.self, forKey: .vpnID)
+            directNetworks = try values.decodeIfPresent([String].self, forKey: .directNetworks) ?? []
+            // Saved by a version that had only one VPN.
+            let only = try decoder.container(keyedBy: OnlyVPNKeys.self)
+            if try only.decodeIfPresent(Bool.self, forKey: .isEnabled) == true { vpnID = VPN.onlyID }
+        }
+
+        private enum OnlyVPNKeys: String, CodingKey {
+            case isEnabled
+        }
     }
 
     public var id: UUID

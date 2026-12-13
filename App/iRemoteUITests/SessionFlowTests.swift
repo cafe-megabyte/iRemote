@@ -347,13 +347,15 @@ final class SessionFlowTests: XCTestCase {
         let app = XCUIApplication.iRemote()
         app.buttons["computer-Studio Mac"].waitToExist()
         openLibraryMenuItem(app, "Settings")
-        let edit = app.buttons["edit-vpn"]
-        for _ in 0..<5 where !edit.isHittable { app.swipeUp() }
+        let add = app.buttons["add-vpn"]
+        for _ in 0..<5 where !add.isHittable { app.swipeUp() }
         XCTAssertFalse(app.switches["vpn-in-background"].waitToExist().isEnabled, "there is no VPN yet")
-        edit.waitToExist().tap()
+        add.waitToExist().tap()
         let save = app.buttons["Save"].waitToExist()
         XCTAssertFalse(save.isEnabled)
-        app.textFields["vpn-server"].waitToExist().tap()
+        app.textFields["vpn-name"].waitToExist().tap()
+        app.typeText("Home")
+        app.textFields["vpn-server"].tap()
         app.typeText("vpn.example.com")
         app.secureTextFields["vpn-shared-secret"].tap()
         app.typeText("demo")
@@ -361,6 +363,7 @@ final class SessionFlowTests: XCTestCase {
         save.tap()
         app.answerSavePasswordPrompt()
         XCTAssertTrue(app.textFields["vpn-server"].waitForNonExistence(timeout: 5))
+        app.buttons["vpn-Home"].waitToExist()
         XCTAssertTrue(app.switches["vpn-in-background"].isEnabled)
         app.buttons["Done"].tap()
 
@@ -370,12 +373,14 @@ final class SessionFlowTests: XCTestCase {
         let section = app.staticTexts["VPN"]
         for _ in 0..<4 where !section.isHittable { app.swipeUp() }
         section.waitToExist().tap()
-        flip(app.switches["use-vpn"].waitToExist())
-        let add = app.buttons["add-current-network"]
-        for _ in 0..<4 where !add.isHittable { app.swipeUp() }
-        add.waitToExist().tap()
+        app.buttons["use-vpn"].waitToExist().tap()
+        app.buttons["Home"].firstMatch.waitToExist().tap()
+        app.buttons["edit-vpn"].waitToExist()
+        let current = app.buttons["add-current-network"]
+        for _ in 0..<4 where !current.isHittable { app.swipeUp() }
+        current.waitToExist().tap()
         XCTAssertEqual(app.textFields["direct-network-0"].waitToExist().value as? String, "Home")
-        XCTAssertFalse(add.isEnabled, "it is in the list now")
+        XCTAssertFalse(current.isEnabled, "it is in the list now")
     }
 
     @MainActor

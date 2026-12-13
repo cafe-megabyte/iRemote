@@ -166,6 +166,8 @@ at on a device whose development profile includes Personal VPN and Access Wi-Fi 
    Connected in Background is on.
 5. A VPN turned on in iOS's Settings beforehand stays on after disconnecting.
 6. With another VPN profile selected in iOS's Settings, steps 3 and 4 still hold.
+7. With two VPNs, disconnecting from a computer that uses one and connecting at once to a computer
+   that uses the other brings the second VPN up, without another question from iOS.
 
 ## Testing by hand
 

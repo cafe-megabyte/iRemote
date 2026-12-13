@@ -38,10 +38,12 @@ Each layer depends only on the ones below it.
 - **High Performance needs a direct path.** Its media is SRTP over UDP on ports 5900–5902, the same
   numbers at both ends. A device can therefore hold one High Performance session at a time, and a
   session through an SSH tunnel is Standard, without sound.
-- **The VPN is iOS's, and the app's one configuration.** `PersonalVPN` hands the settings to Personal
-  VPN, which speaks IKEv2 and IPSec for an app but not L2TP, and cannot touch a VPN another app or a
-  profile installed. Selecting the app's configuration deselects any other. `VPNController` counts
-  the sessions that need the VPN and stops it after the last one, only if the app started it.
+- **The VPN is iOS's, which has room for one configuration per app.** `PersonalVPN` hands the settings
+  to Personal VPN, which speaks IKEv2 and IPSec for an app but not L2TP, and cannot touch a VPN another
+  app or a profile installed. Selecting the app's configuration deselects any other. `VPNController`
+  keeps the app's VPNs and gives iOS the one a session needs. It counts the sessions that need it and
+  stops it after the last one, only if the app started it. A session that needs another VPN waits for
+  that: no session loses its VPN to another.
 - **Home is recognised by the Wi-Fi network's name.** iOS gives it, without asking for the location,
   to an app whose VPN configuration is active, so `VPNController` selects the configuration before it
   concludes from a missing name that the device is elsewhere. A network that stays unnamed gets the

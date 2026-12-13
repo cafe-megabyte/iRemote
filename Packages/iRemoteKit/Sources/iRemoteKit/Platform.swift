@@ -65,9 +65,9 @@ public struct SecretKey: Sendable, Hashable {
         /// Not a secret: the mark that the computer at an address encrypted its sessions. From then
         /// on its sessions there must be encrypted. Filed and removed like ``provenIdentity``.
         case encryptedBefore = "enc"
-        /// The shared secret of the app's VPN. App-wide.
+        /// The shared secret of a VPN. App-wide, named by the VPN.
         case vpnSharedSecret = "vpns"
-        /// The password of the VPN's account, where it has one. App-wide.
+        /// The password of a VPN's account, where it has one. App-wide, named by the VPN.
         case vpnPassword = "vpnp"
     }
 
@@ -123,10 +123,20 @@ public struct SecretKey: Sendable, Hashable {
         SecretKey(computerID: computer.id, kind: .encryptedBefore, route: computer.remoteDesktopRoute)
     }
 
-    /// The shared secret of the app's one VPN configuration.
-    public static let vpnSharedSecret = SecretKey(appWide: .vpnSharedSecret, name: "vpn")
-    /// The password of the VPN's account.
-    public static let vpnPassword = SecretKey(appWide: .vpnPassword, name: "vpn")
+    /// The shared secret of a VPN (``VPN/id``).
+    public static func vpnSharedSecret(for vpn: UUID) -> SecretKey {
+        SecretKey(appWide: .vpnSharedSecret, name: vpnName(vpn))
+    }
+
+    /// The password of a VPN's account.
+    public static func vpnPassword(for vpn: UUID) -> SecretKey {
+        SecretKey(appWide: .vpnPassword, name: vpnName(vpn))
+    }
+
+    /// The secrets of the versions that had only one VPN stay where those put them.
+    private static func vpnName(_ vpn: UUID) -> String {
+        vpn == VPN.onlyID ? "vpn" : vpn.uuidString
+    }
 
     /// The `computerID` of app-wide secrets.
     public static let appWideID = UUID(uuidString: "00000000-0000-0000-0000-000000000000")!

@@ -38,7 +38,7 @@ public final class ComputerEditorModel: Identifiable {
     private let clock: any AppClock
     /// Confirms the owner before a protected password is read.
     public let owner: OwnerAuthentication
-    /// The app's VPN, for its settings and the network this device is on.
+    /// The app's VPNs, and the network this device is on.
     public let vpn: VPNController?
     private let onSave: () -> Void
 
@@ -58,6 +58,8 @@ public final class ComputerEditorModel: Identifiable {
         if let keyName = configuration.tunnel.keyName, Self.isAbsent(SecretKey(appWide: .sshKeyInfo, name: keyName), from: secrets) {
             configuration.tunnel.keyName = nil
         }
+        // So is a VPN that was removed.
+        if let vpn, vpn.vpn(configuration.vpn.vpnID) == nil { configuration.vpn.vpnID = nil }
         self.configuration = configuration
         self.original = configuration
         self.repository = repository
@@ -135,8 +137,18 @@ public final class ComputerEditorModel: Identifiable {
 
     public var isTunnelEnabled: Bool { configuration.tunnel.isEnabled }
 
-    /// Whether Use VPN can be changed: a computer that uses a VPN removed since can still be told not to.
-    public var canChangeVPNUse: Bool { vpn?.configuration != nil || configuration.vpn.isEnabled }
+    /// The VPN the computer is reached through.
+    public var chosenVPN: VPN? { vpn?.vpn(configuration.vpn.vpnID) }
+
+    /// The form for a VPN closed: one added there is meant for this computer, and one removed there
+    /// is no longer its VPN.
+    public func vpnFormClosed(_ id: UUID) {
+        if vpn?.vpn(id) != nil {
+            configuration.vpn.vpnID = id
+        } else if configuration.vpn.vpnID == id {
+            configuration.vpn.vpnID = nil
+        }
+    }
 
     /// The mode the picker shows: forced to Standard while the tunnel is on, without losing the
     /// user's own choice for when it is turned off again.

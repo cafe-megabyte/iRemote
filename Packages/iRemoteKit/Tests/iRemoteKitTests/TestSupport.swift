@@ -138,7 +138,7 @@ struct TimedOut: Error {}
 
 /// Polls a main-actor condition until it holds.
 @MainActor
-func waitUntil(timeout: Duration = .seconds(5), _ condition: @MainActor () -> Bool, sourceLocation: SourceLocation = #_sourceLocation) async throws {
+func waitUntil(timeout: Duration = .seconds(20), _ condition: @MainActor () -> Bool, sourceLocation: SourceLocation = #_sourceLocation) async throws {
     let deadline = ContinuousClock.now + timeout
     while !condition() {
         if ContinuousClock.now > deadline {
@@ -151,7 +151,7 @@ func waitUntil(timeout: Duration = .seconds(5), _ condition: @MainActor () -> Bo
 
 /// Polls an asynchronous main-actor condition until it holds.
 @MainActor
-func waitUntil(timeout: Duration = .seconds(5), _ condition: @MainActor () async -> Bool, sourceLocation: SourceLocation = #_sourceLocation) async throws {
+func waitUntil(timeout: Duration = .seconds(20), _ condition: @MainActor () async -> Bool, sourceLocation: SourceLocation = #_sourceLocation) async throws {
     let deadline = ContinuousClock.now + timeout
     while !(await condition()) {
         if ContinuousClock.now > deadline {

@@ -342,7 +342,8 @@ extension VPNConfiguration.Kind {
 extension VPNFailure {
     var message: String {
         switch self {
-        case .notConfigured: String(localized: "No VPN is set up. Set one up in iRemote’s settings.", bundle: #bundle)
+        case .notConfigured: String(localized: "This computer’s VPN isn’t set up. Edit the computer to set it up or choose another.", bundle: #bundle)
+        case .otherInUse: String(localized: "Another session is using another VPN. Disconnect it first.", bundle: #bundle)
         case .notAllowed: String(localized: "iOS didn’t save the VPN configuration. Try again, and choose Allow when iOS asks.", bundle: #bundle)
         case .invalidConfiguration: String(localized: "The VPN server and the VPN’s settings don’t match. Check the type, the IDs and the shared secret.", bundle: #bundle)
         case .signInFailed: String(localized: "The VPN server didn’t accept the sign-in.", bundle: #bundle)

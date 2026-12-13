@@ -101,7 +101,7 @@ public final class AppEnvironment {
     public let repository: ComputerRepository
     public let sessions: SessionStore
     public let library: LibraryModel
-    /// The VPN that computers away from this network are reached through.
+    /// The VPNs that computers away from this network are reached through.
     public let vpn: VPNController
     /// When to ask for a review.
     public let support: SupportPrompts
@@ -271,10 +271,8 @@ public final class AppEnvironment {
             defaults: defaults,
             repository: repository
         )
-        if let vpn = setup.vpn {
-            try? await environment.vpn.save(vpn, sharedSecret: "demo", password: "")
-            vpnService.connectFailure = setup.vpnFailure
-        }
+        for vpn in setup.vpns { try? await environment.vpn.save(vpn, sharedSecret: "demo", password: "") }
+        vpnService.connectFailure = setup.vpnFailure
         return environment
     }
 

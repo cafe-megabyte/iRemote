@@ -4,11 +4,13 @@
 public import Foundation
 import Observation
 
-/// The form for the app's VPN. Nothing is stored until ``save()``.
+/// The form for one of the app's VPNs. Nothing is stored until ``save()``.
 @MainActor
 @Observable
 public final class VPNFormModel: Identifiable {
-    public let id = UUID()
+    /// The VPN's own (``VPN/id``).
+    public let id: UUID
+    public var name: String
     public var configuration: VPNConfiguration
     public var sharedSecret: String
     /// The password of the IPSec account.
@@ -16,27 +18,34 @@ public final class VPNFormModel: Identifiable {
     /// Why the last import or ``save()`` failed.
     public var problem: String?
     public private(set) var isSaving = false
-    /// There is a saved VPN, which can be removed.
+    /// The VPN is an existing one, which can be removed.
     public let isSaved: Bool
 
     private let controller: VPNController
-    private let original: VPNConfiguration
+    private let original: VPN
     private let originalSharedSecret: String
     private let originalPassword: String
 
-    public init(controller: VPNController) {
+    /// The form for `vpn`, or for a new one.
+    public init(controller: VPNController, vpn: VPN? = nil) {
         self.controller = controller
-        isSaved = controller.configuration != nil
-        original = controller.configuration ?? VPNConfiguration()
-        originalSharedSecret = controller.savedSharedSecret
-        originalPassword = controller.savedPassword
-        configuration = original
+        isSaved = vpn != nil
+        original = vpn ?? VPN()
+        id = original.id
+        originalSharedSecret = isSaved ? controller.savedSharedSecret(for: original.id) : ""
+        originalPassword = isSaved ? controller.savedPassword(for: original.id) : ""
+        name = original.name
+        configuration = original.configuration
         sharedSecret = originalSharedSecret
         password = originalPassword
     }
 
+    private var result: VPN {
+        VPN(id: id, name: name.trimmingCharacters(in: .whitespacesAndNewlines), configuration: configuration.trimmed)
+    }
+
     public var hasChanges: Bool {
-        configuration.trimmed != original || sharedSecret != originalSharedSecret || password != originalPassword
+        result != original || sharedSecret != originalSharedSecret || password != originalPassword
     }
 
     public var canSave: Bool {
@@ -53,6 +62,7 @@ public final class VPNFormModel: Identifiable {
             let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
             guard size <= VPNProfile.maximumSize else { throw VPNProfileError.notAProfile }
             let profile = try VPNProfile(data: Data(contentsOf: url))
+            if name.isEmpty { name = profile.name }
             configuration = profile.configuration
             sharedSecret = profile.sharedSecret ?? ""
             password = profile.password ?? ""
@@ -69,19 +79,19 @@ public final class VPNFormModel: Identifiable {
         guard canSave else { return false }
         isSaving = true
         defer { isSaving = false }
-        var result = configuration.trimmed
+        var result = result
         // What the form does not show for the type is not kept.
-        switch result.kind {
+        switch result.configuration.kind {
         case .ikev2:
-            result.username = ""
+            result.configuration.username = ""
         case .ipsec:
-            result.remoteIdentifier = ""
-            result.keyExchangeSecurity = nil
-            result.tunnelSecurity = nil
-            result.usesPerfectForwardSecrecy = false
+            result.configuration.remoteIdentifier = ""
+            result.configuration.keyExchangeSecurity = nil
+            result.configuration.tunnelSecurity = nil
+            result.configuration.usesPerfectForwardSecrecy = false
         }
         do throws(VPNFailure) {
-            try await controller.save(result, sharedSecret: sharedSecret, password: result.username.isEmpty ? "" : password)
+            try await controller.save(result, sharedSecret: sharedSecret, password: result.configuration.username.isEmpty ? "" : password)
             problem = nil
             return true
         } catch {
@@ -91,6 +101,6 @@ public final class VPNFormModel: Identifiable {
     }
 
     public func remove() async {
-        await controller.remove()
+        await controller.remove(id)
     }
 }

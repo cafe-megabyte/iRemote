@@ -6,13 +6,13 @@ import UIKit
 import iRemoteKit
 
 /// App-wide settings: the connection at launch, input, the clipboard, looking for computers nearby,
-/// the VPN, and the licences of what it is built from.
+/// the VPNs, and the licences of what it is built from.
 struct SettingsView: View {
     let environment: AppEnvironment
     @Environment(\.dismiss) private var dismiss
 
     @State private var preferences = SessionPreferences()
-    @State private var showsVPN = false
+    @State private var vpnForm: VPNFormModel?
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -103,7 +103,7 @@ struct SettingsView: View {
                     Button("Done") { dismiss() }
                 }
             }
-            .sheet(isPresented: $showsVPN) { VPNFormView(controller: environment.vpn) }
+            .sheet(item: $vpnForm) { VPNFormView(model: $0) }
             .onAppear { preferences = SessionPreferences(defaults: environment.defaults) }
             .onChange(of: preferences) { _, new in
                 // Only the input settings are this screen's; the rest is written by sessions.
@@ -121,10 +121,17 @@ struct SettingsView: View {
     private var vpn: some View {
         @Bindable var vpn = environment.vpn
         return Section {
-            Button(vpn.configuration == nil ? "Set Up VPN" : "Edit VPN") { showsVPN = true }
-                .accessibilityIdentifier("edit-vpn")
+            ForEach(vpn.vpns) { item in
+                Button { vpnForm = VPNFormModel(controller: vpn, vpn: item) } label: {
+                    LabeledContent(item.displayName, value: item.configuration.kind.title)
+                }
+                .tint(.primary)
+                .accessibilityIdentifier("vpn-\(item.displayName)")
+            }
+            Button("Add VPN", systemImage: "plus") { vpnForm = VPNFormModel(controller: vpn) }
+                .accessibilityIdentifier("add-vpn")
             Toggle("Stay Connected in Background", isOn: $vpn.staysConnectedInBackground)
-                .disabled(vpn.configuration == nil)
+                .disabled(vpn.vpns.isEmpty)
                 .accessibilityIdentifier("vpn-in-background")
         } header: {
             Text("VPN")

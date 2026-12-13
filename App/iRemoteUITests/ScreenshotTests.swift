@@ -143,18 +143,13 @@ final class ScreenshotTests: XCTestCase {
             for _ in 0..<5 where !toggle.isHittable { app.swipeUp() }
             toggle.waitToExist()
         }
-        for (name, type) in [("04f-vpn-ikev2", "IKEv2"), ("04g-vpn-ipsec", "IPSec")] {
+        for (name, vpn) in [("04f-vpn-ikev2", "vpn-Home"), ("04g-vpn-ipsec", "vpn-Office")] {
             capture(name, scenario: "vpn") { app in
                 libraryAction(app, "Settings")
-                let edit = app.buttons["edit-vpn"]
+                let edit = app.buttons[vpn]
                 for _ in 0..<5 where !edit.isHittable { app.swipeUp() }
                 edit.waitToExist().tap()
                 app.textFields["vpn-server"].waitToExist()
-                if type == "IPSec" {
-                    app.buttons["vpn-type"].waitToExist().tap()
-                    app.buttons[type].firstMatch.waitToExist().tap()
-                    app.textFields["vpn-group"].waitToExist()
-                }
             }
         }
         capture("04h-vpn-failed", scenario: "vpn-failed", autoConnect: true) { app in

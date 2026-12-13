@@ -18,7 +18,9 @@ struct ComputerEditorView: View {
     @State private var showsConnection = false
     @State private var showsTunnel = false
     @State private var showsVPN = false
-    @State private var showsVPNForm = false
+    @State private var vpnForm: VPNFormModel?
+    /// The VPN whose form is open, or was last.
+    @State private var vpnInForm: UUID?
     @State private var showsDisplay = false
     @State private var showsAudio = false
     @State private var showsPasswordSecurity = false
@@ -82,10 +84,11 @@ struct ComputerEditorView: View {
             .sheet(isPresented: $showsSSHKeys, onDismiss: reloadKeys) {
                 SSHKeysView(store: sshKeys, hostKeys: hostKeys, owner: model.owner)
             }
-            .sheet(isPresented: $showsVPNForm) {
+            .sheet(item: $vpnForm) {
+                if let vpnInForm { model.vpnFormClosed(vpnInForm) }
                 Task { await model.findCurrentNetwork() }
-            } content: {
-                if let controller = model.vpn { VPNFormView(controller: controller) }
+            } content: { form in
+                VPNFormView(model: form).onAppear { vpnInForm = form.id }
             }
             .task { await model.findCurrentNetwork() }
             .onChange(of: focus) { _, field in
@@ -235,11 +238,19 @@ struct ComputerEditorView: View {
     private func vpn(_ controller: VPNController) -> some View {
         Section {
             DisclosureGroup("VPN", isExpanded: $showsVPN) {
-                Toggle("Use VPN", isOn: $model.configuration.vpn.isEnabled)
-                    .disabled(!model.canChangeVPNUse)
-                    .accessibilityIdentifier("use-vpn")
-                Button(controller.configuration == nil ? "Set Up VPN" : "Edit VPN") { showsVPNForm = true }
-                    .accessibilityIdentifier("edit-vpn")
+                Picker("Use VPN", selection: $model.configuration.vpn.vpnID) {
+                    Text("None").tag(UUID?.none)
+                    ForEach(controller.vpns) { vpn in
+                        Text(vpn.displayName).tag(Optional(vpn.id))
+                    }
+                }
+                .accessibilityIdentifier("use-vpn")
+                if let vpn = model.chosenVPN {
+                    Button("Edit VPN") { vpnForm = VPNFormModel(controller: controller, vpn: vpn) }
+                        .accessibilityIdentifier("edit-vpn")
+                }
+                Button("Add VPN") { vpnForm = VPNFormModel(controller: controller) }
+                    .accessibilityIdentifier("add-vpn")
                 if model.configuration.vpn.isEnabled {
                     Text("Except on These Wi-Fi Networks")
                         .font(.subheadline)

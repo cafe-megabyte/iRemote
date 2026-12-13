@@ -842,7 +842,7 @@ public final class SessionModel: Identifiable {
             prompts.computer = computer
             reconnect()
         case .connectWithoutVPN:
-            computer.vpn.isEnabled = false
+            computer.vpn.vpnID = nil
             prompts.computer = computer
             reconnect()
         case .connectWithoutVerifying:

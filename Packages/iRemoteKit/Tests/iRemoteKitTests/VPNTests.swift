@@ -10,7 +10,7 @@ import Testing
 
 @Suite struct VPNProfileTests {
     private func profile(type: String = "IKEv2", _ settings: [String: Any], key: String? = nil) throws -> Data {
-        try data([["PayloadType": "com.apple.vpn.managed", "VPNType": type, key ?? type: settings]])
+        try data([["PayloadType": "com.apple.vpn.managed", "UserDefinedName": "Home", "VPNType": type, key ?? type: settings]])
     }
 
     private func data(_ payloads: [[String: Any]]) throws -> Data {
@@ -23,7 +23,7 @@ import Testing
             "AuthenticationMethod": "SharedSecret", "SharedSecret": "demo", "ExtendedAuthEnabled": 0, "EnablePFS": 1,
             "IKESecurityAssociationParameters": ["EncryptionAlgorithm": "AES-256-GCM", "IntegrityAlgorithm": "SHA2-384", "DiffieHellmanGroup": 20, "LifeTimeInMinutes": 5],
         ]))
-        #expect(profile.configuration.kind == .ikev2)
+        #expect(profile.name == "Home" && profile.configuration.kind == .ikev2)
         #expect(profile.configuration.server == "vpn.example.com")
         #expect(profile.configuration.remoteIdentifier == "gate")
         #expect(profile.configuration.localIdentifier == "phone")
@@ -139,19 +139,23 @@ private struct SeededGenerator: RandomNumberGenerator {
         var timing = VPNTiming()
         timing.polling = .milliseconds(1)
         timing.settling = .milliseconds(50)
-        timing.connecting = .milliseconds(300)
         return VPNController(service: service, secrets: secrets, clock: SystemClock(), defaults: defaults, timing: timing)
     }
 
+    private let home = VPN(name: "Home", configuration: VPNConfiguration(server: "vpn.example.com"))
+    private let office = VPN(name: "Office", configuration: VPNConfiguration(kind: .ipsec, server: "office.example.com"))
+
+    /// With two VPNs, of which ``home`` is the one the system has.
     private func configured() async throws -> VPNController {
         let controller = makeController()
-        try await controller.save(VPNConfiguration(server: "vpn.example.com"), sharedSecret: "demo", password: "")
+        try await controller.save(office, sharedSecret: "demo", password: "")
+        try await controller.save(home, sharedSecret: "demo", password: "")
         return controller
     }
 
-    private func use(except networks: [String] = ["Home"]) -> ComputerConfiguration.VPNUse {
+    private func use(_ vpn: VPN? = nil, except networks: [String] = ["Home"]) -> ComputerConfiguration.VPNUse {
         var use = ComputerConfiguration.VPNUse()
-        use.isEnabled = true
+        use.vpnID = (vpn ?? home).id
         use.directNetworks = networks
         return use
     }
@@ -249,7 +253,7 @@ private struct SeededGenerator: RandomNumberGenerator {
         let earlier = try await configured()
         try await earlier.prepare(UUID(), use: use()) {}
         let next = makeController()
-        #expect(next.configuration?.server == "vpn.example.com")
+        #expect(next.vpns == [office, home])
         await next.stopLeftover()
         #expect(service.stops == 1)
         await next.stopLeftover()
@@ -259,11 +263,12 @@ private struct SeededGenerator: RandomNumberGenerator {
     @Test func failuresAreReportedAndLeaveNothingRunning() async throws {
         let controller = makeController()
         await #expect(throws: VPNFailure.notConfigured) { try await controller.prepare(UUID(), use: use()) {} }
-        try await controller.save(VPNConfiguration(server: "vpn.example.com"), sharedSecret: "demo", password: "")
+        try await controller.save(home, sharedSecret: "demo", password: "")
         service.connectFailure = .signInFailed
         await #expect(throws: VPNFailure.signInFailed) { try await controller.prepare(UUID(), use: use()) {} }
         service.connectFailure = nil
         service.readsPerChange = nil
+        controller.timing.connecting = .milliseconds(100)
         await #expect(throws: VPNFailure.notResponding) { try await controller.prepare(UUID(), use: use()) {} }
         #expect(service.stops == 1, "a server that never answers is not waited for in the background")
     }
@@ -286,12 +291,85 @@ private struct SeededGenerator: RandomNumberGenerator {
         #expect(service.stops == 1)
     }
 
-    @Test func removingTheVPNForgetsItsSecrets() async throws {
+    @Test func removingAVPNForgetsItsSecretsAndLeavesTheOthers() async throws {
         let controller = try await configured()
-        await controller.remove()
-        #expect(controller.configuration == nil && service.installed == nil)
-        #expect(!secrets.hasSecret(for: .vpnSharedSecret))
-        #expect(makeController().configuration == nil)
+        await controller.remove(office.id)
+        #expect(service.installed == home.configuration, "it was not the one the system has")
+        await #expect(throws: VPNFailure.notConfigured) { try await controller.prepare(UUID(), use: use(office)) {} }
+        #expect(!secrets.hasSecret(for: .vpnSharedSecret(for: office.id)) && secrets.hasSecret(for: .vpnSharedSecret(for: home.id)))
+        await controller.remove(home.id)
+        #expect(service.installed == nil && !secrets.hasSecret(for: .vpnSharedSecret(for: home.id)))
+        #expect(makeController().vpns.isEmpty)
+    }
+
+    // MARK: Several VPNs
+
+    @Test func eachSessionGetsItsOwnVPN() async throws {
+        let controller = try await configured()
+        let (first, second) = (UUID(), UUID())
+        try await controller.prepare(first, use: use(office)) {}
+        #expect(service.installed == office.configuration && service.status == .connected)
+        controller.release(first)
+        // The first is still closing.
+        try await controller.prepare(second, use: use(home)) {}
+        #expect(service.installed == home.configuration && service.status == .connected && service.starts == 2)
+        controller.release(second)
+        #expect(service.stops == 2)
+    }
+
+    @Test func aVPNInUseIsWaitedForAndNeverCutOff() async throws {
+        let controller = try await configured()
+        let (first, second) = (UUID(), UUID())
+        try await controller.prepare(first, use: use(office)) {}
+        let connecting = controller.timing.connecting
+        controller.timing.connecting = .milliseconds(20)
+        await #expect(throws: VPNFailure.otherInUse) { try await controller.prepare(second, use: use(home)) {} }
+        #expect(service.installed == office.configuration && service.stops == 0)
+        controller.timing.connecting = connecting
+        let attempt = Task { try await controller.prepare(second, use: use(home)) {} }
+        try await Task.sleep(for: .milliseconds(20))
+        #expect(service.stops == 0)
+        controller.release(first)
+        try await attempt.value
+        #expect(service.installed == home.configuration && service.status == .connected)
+        controller.release(second)
+        #expect(service.status != .connected, "the app started it")
+    }
+
+    @Test func anotherVPNLeftOnGivesWay() async throws {
+        let controller = try await configured()
+        service.changeFromOutside(to: .connected)
+        try await controller.prepare(UUID(), use: use(office)) {}
+        #expect(service.stops == 1 && service.starts == 1 && service.installed == office.configuration)
+    }
+
+    @Test func savingAVPNLeavesAnotherRunning() async throws {
+        let controller = try await configured()
+        try await controller.prepare(UUID(), use: use(home)) {}
+        var changed = office
+        changed.configuration.server = "new.example.com"
+        try await controller.save(changed, sharedSecret: "demo", password: "")
+        #expect(service.installed == home.configuration && controller.vpns == [changed, home])
+    }
+
+    /// Versions with only one VPN gave it no name, and filed its secret as "vpn".
+    @Test func theOnlyVPNOfEarlierVersionsIsKept() async throws {
+        defaults.set(try JSONEncoder().encode(home.configuration), forKey: "vpn.configuration")
+        try secrets.setSecret("old", for: SecretKey(appWide: .vpnSharedSecret, name: "vpn"), protection: .standard)
+        let computer = try JSONDecoder().decode(ComputerConfiguration.VPNUse.self, from: Data(#"{"isEnabled":true,"directNetworks":["Home"]}"#.utf8))
+        #expect(computer.directNetworks == ["Home"])
+        let unused = try JSONDecoder().decode(ComputerConfiguration.VPNUse.self, from: Data(#"{"isEnabled":false,"directNetworks":["Home"]}"#.utf8))
+        #expect(!unused.isEnabled)
+        for controller in [makeController(), makeController()] {
+            let vpn = try #require(controller.vpn(computer.vpnID))
+            #expect(controller.vpns.count == 1 && vpn.displayName == "vpn.example.com")
+            #expect(controller.savedSharedSecret(for: vpn.id) == "old")
+            let session = UUID()
+            try await controller.prepare(session, use: computer) {}
+            #expect(service.installed == home.configuration)
+            controller.release(session)
+        }
+        #expect(try JSONDecoder().decode(ComputerConfiguration.VPNUse.self, from: JSONEncoder().encode(computer)) == computer)
     }
 
     // MARK: The form
@@ -307,9 +385,15 @@ private struct SeededGenerator: RandomNumberGenerator {
         #expect(!form.canSave, "no shared secret")
         form.sharedSecret = "demo"
         #expect(await form.save())
-        #expect(controller.configuration == VPNConfiguration(server: "vpn.example.com"))
-        #expect(!secrets.hasSecret(for: .vpnPassword))
-        #expect(!VPNFormModel(controller: controller).hasChanges)
+        let vpn = try #require(controller.vpn(form.id))
+        #expect(vpn.configuration == VPNConfiguration(server: "vpn.example.com") && vpn.displayName == "vpn.example.com")
+        #expect(!secrets.hasSecret(for: .vpnPassword(for: vpn.id)))
+        let again = VPNFormModel(controller: controller, vpn: vpn)
+        #expect(!again.hasChanges && again.isSaved && again.sharedSecret == "demo")
+        again.name = " Home "
+        #expect(again.hasChanges)
+        #expect(await again.save())
+        #expect(controller.vpns.map(\.name) == ["Home"])
     }
 
     @Test func whatIOSRefusesToSaveIsKeptForAnotherTry() async throws {
@@ -319,7 +403,7 @@ private struct SeededGenerator: RandomNumberGenerator {
         form.configuration.server = "vpn.example.com"
         form.sharedSecret = "demo"
         #expect(await !form.save())
-        #expect(form.problem != nil && controller.configuration != nil)
+        #expect(form.problem != nil && controller.vpns.count == 1)
     }
 }
 
@@ -327,12 +411,14 @@ private struct SeededGenerator: RandomNumberGenerator {
 
 @MainActor
 @Suite struct VPNSessionTests {
+    private static let vpnID = UUID()
+
     private func model(_ fixture: Fixture, service: SimulatedVPN, configured: Bool = true) async throws -> (SessionModel, VPNController) {
         var timing = VPNTiming()
         timing.polling = .milliseconds(1)
         timing.settling = .milliseconds(50)
         let vpn = VPNController(service: service, secrets: fixture.secrets, clock: SystemClock(), defaults: fixture.defaults, timing: timing)
-        if configured { try await vpn.save(VPNConfiguration(server: "vpn.example.com"), sharedSecret: "demo", password: "") }
+        if configured { try await vpn.save(VPN(id: Self.vpnID, configuration: VPNConfiguration(server: "vpn.example.com")), sharedSecret: "demo", password: "") }
         var dependencies = SessionModel.Dependencies(
             ladder: fixture.ladder, secrets: fixture.secrets, pasteboard: fixture.pasteboard, clock: SystemClock(),
             repository: fixture.repository, defaults: fixture.defaults
@@ -346,7 +432,7 @@ private struct SeededGenerator: RandomNumberGenerator {
 
     private func fixture() throws -> Fixture {
         var fixture = try Fixture()
-        fixture.computer.vpn.isEnabled = true
+        fixture.computer.vpn.vpnID = Self.vpnID
         return fixture
     }
 
@@ -446,6 +532,26 @@ private struct SeededGenerator: RandomNumberGenerator {
         #expect(editor.configuration.vpn.directNetworks == ["Home", "Café"] && !editor.canAddCurrentNetwork)
         editor.configuration.vpn.directNetworks += ["", "Home"]
         #expect(editor.resolved().vpn.directNetworks == ["Home", "Café"])
+    }
+
+    @Test func theEditorFollowsWhatItsVPNFormDid() async throws {
+        let environment = await environment()
+        let editor = try #require(environment.library.editor(for: SeedData.studioMacID))
+        #expect(editor.chosenVPN?.name == "Home")
+        let form = VPNFormModel(controller: environment.vpn)
+        editor.vpnFormClosed(form.id)
+        #expect(editor.chosenVPN?.name == "Home", "the form was cancelled")
+        (form.name, form.configuration.server, form.sharedSecret) = ("New", "new.example.com", "demo")
+        #expect(await form.save())
+        editor.vpnFormClosed(form.id)
+        #expect(editor.chosenVPN?.name == "New")
+        await form.remove()
+        editor.vpnFormClosed(form.id)
+        #expect(!editor.configuration.vpn.isEnabled)
+        let home = try #require(environment.repository.record(id: SeedData.studioMacID)?.configuration.vpn.vpnID)
+        await environment.vpn.remove(home)
+        let later = try #require(environment.library.editor(for: SeedData.studioMacID))
+        #expect(!later.configuration.vpn.isEnabled && later.configuration.vpn.directNetworks == ["Home"])
     }
 
     @Test func theVPNScenariosConnectAndFail() async throws {

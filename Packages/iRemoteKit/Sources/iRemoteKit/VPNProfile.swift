@@ -19,6 +19,8 @@ public enum VPNProfileError: Error, Sendable, Hashable {
 
 /// The VPN in a configuration profile (`.mobileconfig`), with the secrets the profile carries.
 public struct VPNProfile: Sendable, Hashable {
+    /// What iOS's settings would call the VPN.
+    public var name: String
     public var configuration: VPNConfiguration
     public var sharedSecret: String?
     public var password: String?
@@ -48,6 +50,7 @@ public struct VPNProfile: Sendable, Hashable {
     }
 
     private init(payload: [String: Any]) throws(VPNProfileError) {
+        name = payload["UserDefinedName"] as? String ?? ""
         var configuration = VPNConfiguration()
         let settings: [String: Any]
         switch payload["VPNType"] as? String {

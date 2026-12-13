@@ -15,8 +15,10 @@ public enum VPNStatus: Sendable, Hashable {
 
 /// Why the VPN did not come up.
 public enum VPNFailure: Error, Sendable, Hashable {
-    /// No VPN has been set up in the app.
+    /// The VPN is not set up in the app, not any more, or without its shared secret.
     case notConfigured
+    /// Another session is using another VPN, and the system runs only one.
+    case otherInUse
     /// The system did not save the configuration: the user declined it, or a restriction forbids it.
     case notAllowed
     /// The system finds the configuration unusable, or the server does.

@@ -4,9 +4,10 @@
 public import Foundation
 import Observation
 
-/// How long bringing the VPN up may take.
+/// How long bringing a VPN up may take.
 public struct VPNTiming: Sendable, Hashable {
-    /// How long to wait for the tunnel before giving up on the server.
+    /// How long to wait for the tunnel before giving up on the server, and for another VPN to be
+    /// given back.
     public var connecting: Duration = .seconds(30)
     /// How long after starting the system may still report the VPN as disconnected.
     public var settling: Duration = .seconds(3)
@@ -16,16 +17,17 @@ public struct VPNTiming: Sendable, Hashable {
     public init() {}
 }
 
-/// The app's VPN: its settings, and the sessions that need it.
+/// The app's VPNs: their settings, and the sessions that need them.
 ///
-/// A session asks for the VPN before it connects and gives it back when it ends. The VPN stops with
-/// the last session that needed it, if the app started it; one that was already running is the
-/// person's, and is left alone.
+/// The system has room for one VPN of the app, so it is given the one a session needs. A session
+/// asks for its VPN before it connects and gives it back when it ends. The VPN stops with the last
+/// session that needed it, if the app started it; one that was already running is the person's, and
+/// is left alone unless a session needs another.
 @MainActor
 @Observable
 public final class VPNController {
-    /// `nil` until a VPN has been set up.
-    public private(set) var configuration: VPNConfiguration?
+    /// In the order they were added.
+    public private(set) var vpns: [VPN]
     /// The VPN stays up when a session ends because the app went to the background.
     public var staysConnectedInBackground: Bool {
         didSet { defaults.set(staysConnectedInBackground, forKey: Self.backgroundKey) }
@@ -35,11 +37,16 @@ public final class VPNController {
     @ObservationIgnored private let secrets: any SecretStore
     @ObservationIgnored private let clock: any AppClock
     @ObservationIgnored private let defaults: UserDefaults
-    @ObservationIgnored private let timing: VPNTiming
-    /// The sessions that need the VPN, or are finding out.
+    @ObservationIgnored var timing: VPNTiming
+    /// The sessions that need a VPN, or are finding out.
     @ObservationIgnored private var sessions: Set<UUID> = []
+    /// Which VPN the sessions that need one need. All the same: the rest wait.
+    @ObservationIgnored private var needs: [UUID: UUID] = [:]
 
-    private static let configurationKey = "vpn.configuration"
+    private static let vpnsKey = "vpn.list"
+    private static let installedKey = "vpn.installed"
+    /// Where the versions that had only one VPN kept it.
+    private static let onlyVPNKey = "vpn.configuration"
     private static let backgroundKey = "vpn.staysConnectedInBackground"
     private static let startedKey = "vpn.startedByApp"
 
@@ -49,8 +56,23 @@ public final class VPNController {
         self.clock = clock
         self.defaults = defaults
         self.timing = timing
-        configuration = defaults.data(forKey: Self.configurationKey).flatMap { try? JSONDecoder().decode(VPNConfiguration.self, from: $0) }
+        vpns = defaults.data(forKey: Self.vpnsKey).flatMap { try? JSONDecoder().decode([VPN].self, from: $0) } ?? []
         staysConnectedInBackground = defaults.bool(forKey: Self.backgroundKey)
+        if let data = defaults.data(forKey: Self.onlyVPNKey), let only = try? JSONDecoder().decode(VPNConfiguration.self, from: data) {
+            vpns.append(VPN(id: VPN.onlyID, configuration: only))
+            installedID = VPN.onlyID
+            if (try? storeVPNs()) != nil { defaults.removeObject(forKey: Self.onlyVPNKey) }
+        }
+    }
+
+    public func vpn(_ id: UUID?) -> VPN? {
+        vpns.first { $0.id == id }
+    }
+
+    /// The VPN the system was last given. Kept across launches, like the system keeps it.
+    private var installedID: UUID? {
+        get { defaults.string(forKey: Self.installedKey).flatMap(UUID.init(uuidString:)) }
+        set { defaults.set(newValue?.uuidString, forKey: Self.installedKey) }
     }
 
     /// The running VPN was started by the app. Kept across launches: the system may end the app
@@ -62,35 +84,46 @@ public final class VPNController {
 
     // MARK: Settings
 
-    var savedSharedSecret: String { ((try? secrets.secret(for: .vpnSharedSecret)) ?? nil) ?? "" }
-    var savedPassword: String { ((try? secrets.secret(for: .vpnPassword)) ?? nil) ?? "" }
+    func savedSharedSecret(for vpn: UUID) -> String { ((try? secrets.secret(for: .vpnSharedSecret(for: vpn))) ?? nil) ?? "" }
+    func savedPassword(for vpn: UUID) -> String { ((try? secrets.secret(for: .vpnPassword(for: vpn))) ?? nil) ?? "" }
 
-    /// Keeps the settings and hands them to the system, which asks the user the first time. When
-    /// the system refuses them they are kept all the same, and offered to it again on connecting.
-    func save(_ configuration: VPNConfiguration, sharedSecret: String, password: String) async throws(VPNFailure) {
+    /// Keeps a new or changed VPN and hands it to the system, which asks the user the first time.
+    /// When the system refuses it, it is kept all the same, and offered again on connecting.
+    func save(_ vpn: VPN, sharedSecret: String, password: String) async throws(VPNFailure) {
+        let before = vpns
         do {
-            try secrets.setSecret(sharedSecret, for: .vpnSharedSecret, protection: .standard)
+            try secrets.setSecret(sharedSecret, for: .vpnSharedSecret(for: vpn.id), protection: .standard)
             if password.isEmpty {
-                try secrets.removeSecret(for: .vpnPassword)
+                try secrets.removeSecret(for: .vpnPassword(for: vpn.id))
             } else {
-                try secrets.setSecret(password, for: .vpnPassword, protection: .standard)
+                try secrets.setSecret(password, for: .vpnPassword(for: vpn.id), protection: .standard)
             }
-            defaults.set(try JSONEncoder().encode(configuration), forKey: Self.configurationKey)
+            if let index = vpns.firstIndex(where: { $0.id == vpn.id }) { vpns[index] = vpn } else { vpns.append(vpn) }
+            try storeVPNs()
         } catch {
+            vpns = before
             throw .other(detail: String(localized: "The VPN’s secrets couldn’t be saved in the keychain.", bundle: #bundle))
         }
-        self.configuration = configuration
-        try await install(configuration)
+        await service.refresh()
+        // Another VPN that is running would end; this one is installed when a session needs it.
+        if installedID != vpn.id, [.connecting, .connected].contains(service.status) { return }
+        try await install(vpn)
     }
 
-    /// Forgets the VPN and takes it out of the system's settings.
-    public func remove() async {
+    /// Forgets a VPN, and takes it out of the system's settings if it is the one there.
+    public func remove(_ id: UUID) async {
+        vpns.removeAll { $0.id == id }
+        try? storeVPNs()
+        try? secrets.removeSecret(for: .vpnSharedSecret(for: id))
+        try? secrets.removeSecret(for: .vpnPassword(for: id))
+        guard installedID == id else { return }
         stopIfStartedByApp()
-        configuration = nil
-        defaults.removeObject(forKey: Self.configurationKey)
-        try? secrets.removeSecret(for: .vpnSharedSecret)
-        try? secrets.removeSecret(for: .vpnPassword)
+        installedID = nil
         await service.uninstall()
+    }
+
+    private func storeVPNs() throws {
+        defaults.set(try JSONEncoder().encode(vpns), forKey: Self.vpnsKey)
     }
 
     /// The name of the Wi-Fi network the device is on, where the system tells it.
@@ -98,15 +131,16 @@ public final class VPNController {
         await service.wiFiName()
     }
 
-    private func install(_ configuration: VPNConfiguration) async throws(VPNFailure) {
-        guard let sharedSecret = (try? secrets.persistentReference(for: .vpnSharedSecret)) ?? nil else { throw .notConfigured }
-        let password = (try? secrets.persistentReference(for: .vpnPassword)) ?? nil
-        try await service.install(configuration, sharedSecret: sharedSecret, password: password)
+    private func install(_ vpn: VPN) async throws(VPNFailure) {
+        guard let sharedSecret = (try? secrets.persistentReference(for: .vpnSharedSecret(for: vpn.id))) ?? nil else { throw .notConfigured }
+        let password = (try? secrets.persistentReference(for: .vpnPassword(for: vpn.id))) ?? nil
+        try await service.install(vpn.configuration, sharedSecret: sharedSecret, password: password)
+        installedID = vpn.id
     }
 
     // MARK: Sessions
 
-    /// Brings the VPN up if `use` asks for it where the device is now, and returns once it stands.
+    /// Brings the VPN up if `use` asks for one where the device is now, and returns once it stands.
     /// `onWaiting` is called when that takes a while. Whatever the outcome, the session gives the
     /// VPN back with ``release(_:)``.
     func prepare(_ session: UUID, use: ComputerConfiguration.VPNUse, onWaiting: () -> Void) async throws(VPNFailure) {
@@ -114,7 +148,7 @@ public final class VPNController {
             release(session)
             return
         }
-        guard let configuration else { throw .notConfigured }
+        guard let vpn = vpn(use.vpnID) else { throw .notConfigured }
         sessions.insert(session)
         await service.refresh()
         try checkStillNeeded(session)
@@ -126,7 +160,7 @@ public final class VPNController {
                 // Either there is no Wi-Fi, or the system does not tell because another VPN
                 // configuration is the selected one. While the app's own is in use it is selected,
                 // and saving it again could end the connection.
-                try await install(configuration)
+                try await install(vpn)
                 isInstalled = true
                 network = await service.wiFiName()
                 try checkStillNeeded(session)
@@ -141,27 +175,53 @@ public final class VPNController {
                 return
             }
         }
-        try await connect(session, configuration: configuration, isInstalled: isInstalled, onWaiting: onWaiting)
+        try await waitForTurn(session, vpn: vpn, onWaiting: onWaiting)
+        try await connect(session, vpn: vpn, isInstalled: isInstalled, onWaiting: onWaiting)
     }
 
-    private func connect(_ session: UUID, configuration: VPNConfiguration, isInstalled: Bool, onWaiting: () -> Void) async throws(VPNFailure) {
+    /// Waits until no session needs another VPN. One that was just disconnected still does, until
+    /// its goodbyes are said.
+    private func waitForTurn(_ session: UUID, vpn: VPN, onWaiting: () -> Void) async throws(VPNFailure) {
+        let since = clock.uptime
+        var isWaiting = false
+        while needs.contains(where: { $0.key != session && $0.value != vpn.id }) {
+            if !isWaiting { onWaiting() }
+            isWaiting = true
+            guard clock.uptime - since < timing.connecting.seconds else { throw .otherInUse }
+            try? await clock.sleep(for: timing.polling)
+            try checkStillNeeded(session)
+        }
+        needs[session] = vpn.id
+    }
+
+    private func connect(_ session: UUID, vpn: VPN, isInstalled: Bool, onWaiting: () -> Void) async throws(VPNFailure) {
+        // Told to wait for another VPN, the system may have been given that one since.
+        let isInstalled = isInstalled && installedID == vpn.id
         var startedAt: Double?
         var hasBegunConnecting = false
+        var hasStoppedOther = false
         let firstLook = clock.uptime
         var isWaiting = false
         while true {
             switch service.status {
-            case .connected:
+            case .connected where installedID == vpn.id:
                 return
-            case .connecting:
+            case .connecting where installedID == vpn.id:
                 hasBegunConnecting = true
+            case .connected, .connecting:
+                // No session needs the VPN that is running: the app or the person left it on.
+                if !hasStoppedOther {
+                    isStartedByApp = false
+                    service.stop()
+                }
+                hasStoppedOther = true
             case .disconnecting:
                 break
             case .disconnected, .notInstalled:
                 guard let startedAt else {
                     if !isWaiting { onWaiting() }
                     isWaiting = true
-                    if !isInstalled { try await install(configuration) }
+                    if !isInstalled { try await install(vpn) }
                     try checkStillNeeded(session)
                     try service.start()
                     isStartedByApp = true
@@ -189,8 +249,9 @@ public final class VPNController {
         guard !Task.isCancelled, sessions.contains(session) else { throw .cancelled }
     }
 
-    /// The session no longer needs the VPN.
+    /// The session no longer needs a VPN.
     func release(_ session: UUID) {
+        needs[session] = nil
         guard sessions.remove(session) != nil, sessions.isEmpty else { return }
         stopIfStartedByApp()
     }
@@ -203,6 +264,7 @@ public final class VPNController {
     /// The app is ending, and every session with it.
     public func applicationWillTerminate() {
         sessions.removeAll()
+        needs.removeAll()
         stopIfStartedByApp()
     }
 

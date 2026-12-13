@@ -5,17 +5,13 @@ import SwiftUI
 import UniformTypeIdentifiers
 import iRemoteKit
 
-/// Sets up the app's VPN, by hand or from a configuration profile.
+/// Sets up one of the app's VPNs, by hand or from a configuration profile.
 struct VPNFormView: View {
-    @State private var model: VPNFormModel
+    @Bindable var model: VPNFormModel
     @State private var choosesProfile = false
     @State private var confirmsDiscard = false
     @State private var confirmsRemoval = false
     @Environment(\.dismiss) private var dismiss
-
-    init(controller: VPNController) {
-        _model = State(initialValue: VPNFormModel(controller: controller))
-    }
 
     var body: some View {
         NavigationStack {
@@ -87,6 +83,10 @@ struct VPNFormView: View {
                 }
             }
             .accessibilityIdentifier("vpn-type")
+            FieldRow("Name") {
+                TextField("Name", text: $model.name, prompt: Text("Same as Server"))
+                    .accessibilityIdentifier("vpn-name")
+            }
             FieldRow("Server") {
                 TextField("Server", text: $model.configuration.server, prompt: Text("Host name or IP Address"))
                     .textContentType(.URL)
