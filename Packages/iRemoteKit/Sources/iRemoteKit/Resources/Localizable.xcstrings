@@ -1,210 +1,1997 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@ Copy" : {},
-    "%@ Isn’t Available" : {},
-    "%@ isn’t available. %@" : {},
-    "%@ isn’t available. %@ %@" : {},
-    "%@ Key" : {},
-    "%@ sees a request and can let you view and control what’s on screen." : {},
-    "%lld Items Couldn’t Be Read" : {},
-    "1 Item Couldn’t Be Read" : {},
-    "A %@-bit RSA key can be broken. Use one only for a server that accepts nothing stronger." : {},
-    "About Dragging Files" : {},
-    "About High Performance Mode" : {},
-    "About Local Network Access" : {},
-    "Above" : {},
-    "Another session is using another VPN. Disconnect it first." : {},
-    "App Exposé" : {},
-    "Ask to Share the Display" : {},
-    "Automatic" : {},
-    "Automatically" : {},
-    "Backed Up" : {},
-    "Below" : {},
-    "Both devices need to reach each other directly, on the same network or over a VPN." : {},
-    "Both Displays" : {},
-    "Cancelled" : {},
-    "Can’t Reach Computer" : {},
-    "Choose Privacy & Security, then Local Network." : {},
-    "Computer Is Busy" : {},
-    "Computer’s Identity Can’t Be Checked" : {},
-    "Computer’s Identity Not Verified" : {},
-    "Connect Anyway" : {},
-    "Connect in Standard Mode" : {},
-    "Connect Without SSH Tunnel" : {},
-    "Connect Without VPN" : {},
-    "Connected" : {},
-    "Connected in %@ Mode" : {},
-    "Connected Without Encryption" : {},
-    "Connecting to VPN…" : {},
-    "Connecting…" : {},
-    "Connection Lost" : {},
-    "Connection Timed Out" : {},
-    "Connection Wouldn’t Be Encrypted" : {},
-    "Contacting computer…" : {},
-    "Demo Mac" : {},
-    "Disconnected" : {},
-    "Download" : {},
-    "Drop files on a folder or the desktop." : {},
-    "Edit Computer" : {},
-    "Enter a host name or IP address." : {},
-    "Enter Password Again" : {},
-    "External Display Only" : {},
-    "Face ID" : {},
-    "File transfer is not available." : {},
-    "File transfer isn’t available with this computer." : {},
-    "Hidden" : {},
-    "High Performance" : {},
-    "Host Key Not Trusted" : {},
-    "How to Turn On Remote Login" : {},
-    "How to Turn On Screen Sharing" : {},
-    "iCloud Keychain" : {},
-    "Imported Key" : {},
-    "iOS didn’t save the VPN configuration. Try again, and choose Allow when iOS asks." : {},
-    "iRemote can use IKEv2 and IPSec. This profile’s VPN is of another type." : {},
-    "iRemote can’t use %@ keys. Use an Ed25519, ECDSA or RSA key." : {},
-    "iRemote needs local network access. You can turn it on in Settings." : {},
-    "iRemote signs in to a VPN with a shared secret. This profile’s VPN uses another method." : {},
-    "It can’t run through an SSH tunnel." : {},
-    "Launchpad" : {},
-    "Left" : {},
-    "Local Network Access Is Off" : {},
-    "Lock Screen" : {},
-    "Log In as Yourself" : {},
-    "Mac Keyboard" : {},
-    "Make sure your account is allowed to sign in." : {},
-    "Mirror This Device" : {},
-    "Mission Control" : {},
-    "Negotiating…" : {},
-    "New Computer" : {},
-    "No back end is available." : {},
-    "Not Allowed" : {},
-    "Not available through an SSH tunnel." : {},
-    "Not Connected" : {},
-    "Not connected." : {},
-    "Not Copied" : {},
-    "Not Secure" : {},
-    "Not supported for this kind of connection." : {},
-    "Off" : {},
-    "On the Mac, open System Settings and choose General, then Sharing." : {},
-    "Only available in %@ mode." : {},
-    "Only one viewer can use it at a time." : {},
-    "Open Settings" : {},
-    "Open the Settings app on this device." : {},
-    "Opening SSH tunnel…" : {},
-    "Optic ID" : {},
-    "Optional" : {},
-    "Passcode" : {},
-    "Password Security can’t change without unlocking the saved passwords." : {},
-    "Paste" : {},
-    "Paste the password for “%@”." : {},
-    "Preparing displays…" : {},
-    "Received files are saved to iRemote’s folder in the Files app." : {},
-    "Reconnected in Standard Mode" : {},
-    "Reconnecting…" : {},
-    "Require Face ID" : {},
-    "Require Optic ID" : {},
-    "Require Passcode" : {},
-    "Require Touch ID" : {},
-    "Right" : {},
-    "Secure Enclave" : {},
-    "Secure Enclave Key" : {},
-    "Select the info button next to it to choose who may connect." : {},
-    "Show Desktop" : {},
-    "Show the saved passwords of “%@”." : {},
-    "Sign in to “%@” with the key “%@”." : {},
-    "Sign in to “%@”." : {},
-    "Sign-In Failed" : {},
-    "Sign-in was cancelled." : {},
-    "Sign-in was stopped because the identity of “%@” wasn’t trusted." : {},
-    "Signing in…" : {},
-    "Someone at the computer ended screen sharing, or it logged out or shut down." : {},
-    "SSH Key" : {},
-    "SSH Tunnel" : {},
-    "SSH Tunnel Failed" : {},
-    "Standard" : {},
-    "Starting video…" : {},
-    "System Keyboard" : {},
-    "The computer didn’t respond. Check that it’s awake, on the network, and has Screen Sharing turned on.%@" : {},
-    "The computer sent something iRemote didn’t expect." : {},
-    "The computer sent something iRemote didn’t expect. %@" : {},
-    "The computer stopped responding while being contacted." : {},
-    "The computer stopped responding while negotiating." : {},
-    "The computer stopped responding while opening the SSH tunnel." : {},
-    "The computer stopped responding while preparing its displays." : {},
-    "The computer stopped responding while signing in." : {},
-    "The computer stopped responding while starting video." : {},
-    "The computer stopped responding while waiting for permission." : {},
-    "The connection is metered or too slow for it." : {},
-    "The connection to the remote computer closed." : {},
-    "The connection to the remote computer was lost." : {},
-    "The connection was stopped because the identity of “%@” wasn’t trusted." : {},
-    "The file couldn’t be read." : {},
-    "The item no longer exists on the remote computer." : {},
-    "The key couldn’t be saved in the Keychain (error %d)." : {},
-    "The Mac needs Apple Silicon and a recent version of macOS." : {},
-    "The network connection to the computer was interrupted." : {},
-    "The network is losing too much data for it." : {},
-    "The network was losing too much data for High Performance." : {},
-    "The password is incorrect." : {},
-    "The remote computer doesn’t offer this." : {},
-    "The Remote Computer Ended the Session" : {},
-    "The remote computer’s screen is locked." : {},
-    "The Secure Enclave couldn’t make a key." : {},
-    "The session ended." : {},
-    "The session would not be encrypted." : {},
-    "The SSH server at %@ couldn’t be reached (%@)." : {},
-    "The SSH server at %@ couldn’t be reached." : {},
-    "The SSH server at %@ couldn’t be reached. %@" : {},
-    "The SSH server at %@ didn’t answer." : {},
-    "The SSH server at “%@” didn’t accept the sign-in." : {},
-    "The SSH tunnel couldn’t be set up." : {},
-    "The SSH tunnel couldn’t be set up. %@" : {},
-    "The user name or password is incorrect." : {},
-    "The video never arrived. A firewall, router or VPN between the two computers may be blocking it." : {},
-    "The VPN server and the VPN’s settings don’t match. Check the type, the IDs and the shared secret." : {},
-    "The VPN server didn’t accept the sign-in." : {},
-    "The VPN server didn’t respond." : {},
-    "The VPN’s secrets couldn’t be saved in the keychain." : {},
-    "There is already a key named “%@”." : {},
-    "This account isn’t allowed to share the computer’s screen." : {},
-    "This computer is being used remotely." : {},
-    "This computer’s VPN isn’t set up. Edit the computer to set it up or choose another." : {},
-    "This connection isn’t encrypted. What you see and type can be read on the network." : {},
-    "This connection wouldn’t be encrypted, so iRemote stopped before anything was sent.%@" : {},
-    "This device doesn’t support it." : {},
-    "This file isn’t a configuration profile." : {},
-    "This folder no longer exists." : {},
-    "This isn’t an SSH private key. Paste the whole private key file, from “-----BEGIN” to the “-----END” line." : {},
-    "This profile contains no VPN." : {},
-    "This profile is encrypted." : {},
-    "This profile’s VPN uses encryption that iOS no longer supports." : {},
-    "This version of iRemote can’t connect to this kind of computer." : {},
-    "To receive files, start dragging them on the Mac and drop them onto the box that appears on the top of the screen." : {},
-    "To send files, drag them from another app and drop them into a folder, a Finder window or the desktop in the remote session." : {},
-    "Touch ID" : {},
-    "Trackpad" : {},
-    "Try Again" : {},
-    "Turn on iRemote." : {},
-    "Turn on Remote Login." : {},
-    "Turn on Screen Sharing." : {},
-    "typed “%@”, %lld key presses, %lld clicks, %lld secondary clicks, %lld scrolls, %lld touches, %lld passwords" : {},
-    "Unexpected Response" : {},
-    "Unsupported Computer" : {},
-    "Untitled" : {},
-    "Use the computer in your own session." : {},
-    "Use the Mac’s name or address shown there when you add it in iRemote." : {},
-    "Video from the computer stopped arriving and couldn’t be restarted." : {},
-    "Video Stopped" : {},
-    "VPN Connection Failed" : {},
-    "Waiting for permission…" : {},
-    "When You Paste" : {},
-    "You don’t have permission to do this on the remote computer." : {},
-    "Your account on the remote computer isn’t allowed to do this." : {},
-    "“%@” didn’t accept the sign-in." : {},
-    "“%@” didn’t answer over SSH. Check that Remote Login is turned on." : {},
-    "“%@” didn’t respond. Check that it’s awake, on the network, and has Screen Sharing turned on.%@" : {},
-    "“%@” proved its identity before, but what answered now can’t. It may not be your computer. Your password wasn’t sent." : {}
+    "%@ Copy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Kopie"
+          }
+        }
+      }
+    },
+    "%@ Isn’t Available" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modus „%@“ nicht verfügbar"
+          }
+        }
+      }
+    },
+    "%@ isn’t available. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Modus „%@“ ist nicht verfügbar. %@"
+          }
+        }
+      }
+    },
+    "%@ isn’t available. %@ %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Modus „%@“ ist nicht verfügbar. %@ %@"
+          }
+        }
+      }
+    },
+    "%@ Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@-Schlüssel"
+          }
+        }
+      }
+    },
+    "%@ sees a request and can let you view and control what’s on screen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sieht eine Anfrage und kann dir erlauben, den Bildschirm zu sehen und zu steuern."
+          }
+        }
+      }
+    },
+    "%lld Items Couldn’t Be Read" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Objekte konnten nicht gelesen werden"
+          }
+        }
+      }
+    },
+    "1 Item Couldn’t Be Read" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Objekt konnte nicht gelesen werden"
+          }
+        }
+      }
+    },
+    "A %@-bit RSA key can be broken. Use one only for a server that accepts nothing stronger." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein RSA-Schlüssel mit %@ Bit kann geknackt werden. Verwende ihn nur für einen Server, der nichts Stärkeres akzeptiert."
+          }
+        }
+      }
+    },
+    "About Dragging Files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über das Bewegen von Dateien"
+          }
+        }
+      }
+    },
+    "About High Performance Mode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über den Modus „Hochleistung“"
+          }
+        }
+      }
+    },
+    "About Local Network Access" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über den Zugriff auf das lokale Netzwerk"
+          }
+        }
+      }
+    },
+    "Above" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oben"
+          }
+        }
+      }
+    },
+    "Another session is using another VPN. Disconnect it first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine andere Sitzung verwendet ein anderes VPN. Trenne sie zuerst."
+          }
+        }
+      }
+    },
+    "App Exposé" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Exposé"
+          }
+        }
+      }
+    },
+    "Ask to Share the Display" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um Freigabe des Bildschirms bitten"
+          }
+        }
+      }
+    },
+    "Automatic" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
+          }
+        }
+      }
+    },
+    "Automatically" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
+          }
+        }
+      }
+    },
+    "Backed Up" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Backups"
+          }
+        }
+      }
+    },
+    "Below" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unten"
+          }
+        }
+      }
+    },
+    "Both devices need to reach each other directly, on the same network or over a VPN." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beide Geräte müssen sich direkt erreichen können, im selben Netzwerk oder über ein VPN."
+          }
+        }
+      }
+    },
+    "Both Displays" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beide Displays"
+          }
+        }
+      }
+    },
+    "Cancelled" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgebrochen"
+          }
+        }
+      }
+    },
+    "Can’t Reach Computer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computer nicht erreichbar"
+          }
+        }
+      }
+    },
+    "Choose Privacy & Security, then Local Network." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle „Datenschutz & Sicherheit“ und dann „Lokales Netzwerk“."
+          }
+        }
+      }
+    },
+    "Computer Is Busy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computer ist belegt"
+          }
+        }
+      }
+    },
+    "Computer’s Identity Can’t Be Checked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identität des Computers kann nicht überprüft werden"
+          }
+        }
+      }
+    },
+    "Computer’s Identity Not Verified" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identität des Computers nicht bestätigt"
+          }
+        }
+      }
+    },
+    "Connect Anyway" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trotzdem verbinden"
+          }
+        }
+      }
+    },
+    "Connect in Standard Mode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Modus „Standard“ verbinden"
+          }
+        }
+      }
+    },
+    "Connect Without SSH Tunnel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne SSH-Tunnel verbinden"
+          }
+        }
+      }
+    },
+    "Connect Without VPN" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne VPN verbinden"
+          }
+        }
+      }
+    },
+    "Connected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbunden"
+          }
+        }
+      }
+    },
+    "Connected in %@ Mode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Modus „%@“ verbunden"
+          }
+        }
+      }
+    },
+    "Connected Without Encryption" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Verschlüsselung verbunden"
+          }
+        }
+      }
+    },
+    "Connecting to VPN…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit VPN verbinden …"
+          }
+        }
+      }
+    },
+    "Connecting…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinden …"
+          }
+        }
+      }
+    },
+    "Connection Lost" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung unterbrochen"
+          }
+        }
+      }
+    },
+    "Connection Timed Out" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitüberschreitung bei der Verbindung"
+          }
+        }
+      }
+    },
+    "Connection Wouldn’t Be Encrypted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung wäre nicht verschlüsselt"
+          }
+        }
+      }
+    },
+    "Contacting computer…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computer kontaktieren …"
+          }
+        }
+      }
+    },
+    "Demo Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo-Mac"
+          }
+        }
+      }
+    },
+    "Disconnected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getrennt"
+          }
+        }
+      }
+    },
+    "Download" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download"
+          }
+        }
+      }
+    },
+    "Drop files on a folder or the desktop." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lege Dateien auf einem Ordner oder dem Schreibtisch ab."
+          }
+        }
+      }
+    },
+    "Edit Computer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeiten"
+          }
+        }
+      }
+    },
+    "Enter a host name or IP address." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib einen Hostnamen oder eine IP-Adresse ein."
+          }
+        }
+      }
+    },
+    "Enter Password Again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort erneut eingeben"
+          }
+        }
+      }
+    },
+    "External Display Only" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur externes Display"
+          }
+        }
+      }
+    },
+    "Face ID" : {
+      "shouldTranslate" : false
+    },
+    "File transfer is not available." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Dateiübertragung ist nicht verfügbar."
+          }
+        }
+      }
+    },
+    "File transfer isn’t available with this computer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Dateiübertragung ist mit diesem Computer nicht verfügbar."
+          }
+        }
+      }
+    },
+    "Hidden" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgeblendet"
+          }
+        }
+      }
+    },
+    "High Performance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hochleistung"
+          }
+        }
+      }
+    },
+    "Host Key Not Trusted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Host-Schlüssel nicht vertrauenswürdig"
+          }
+        }
+      }
+    },
+    "How to Turn On Remote Login" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfe zu „Entfernte Anmeldung“"
+          }
+        }
+      }
+    },
+    "How to Turn On Screen Sharing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfe zur Bildschirmfreigabe"
+          }
+        }
+      }
+    },
+    "iCloud Keychain" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud-Schlüsselbund"
+          }
+        }
+      }
+    },
+    "Imported Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importierter Schlüssel"
+          }
+        }
+      }
+    },
+    "iOS didn’t save the VPN configuration. Try again, and choose Allow when iOS asks." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS hat die VPN-Konfiguration nicht gesichert. Versuche es erneut und wähle „Erlauben“, wenn iOS fragt."
+          }
+        }
+      }
+    },
+    "iRemote can use IKEv2 and IPSec. This profile’s VPN is of another type." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iRemote kann IKEv2 und IPSec verwenden. Das VPN in diesem Profil hat einen anderen Typ."
+          }
+        }
+      }
+    },
+    "iRemote can’t use %@ keys. Use an Ed25519, ECDSA or RSA key." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iRemote kann Schlüssel vom Typ %@ nicht verwenden. Verwende einen Ed25519-, ECDSA- oder RSA-Schlüssel."
+          }
+        }
+      }
+    },
+    "iRemote needs local network access. You can turn it on in Settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iRemote benötigt Zugriff auf das lokale Netzwerk. Du kannst ihn in den Einstellungen aktivieren."
+          }
+        }
+      }
+    },
+    "iRemote signs in to a VPN with a shared secret. This profile’s VPN uses another method." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iRemote meldet sich mit einem Shared Secret bei einem VPN an. Das VPN in diesem Profil verwendet eine andere Methode."
+          }
+        }
+      }
+    },
+    "It can’t run through an SSH tunnel." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er funktioniert nicht über einen SSH-Tunnel."
+          }
+        }
+      }
+    },
+    "Launchpad" : {
+      "shouldTranslate" : false
+    },
+    "Left" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Links"
+          }
+        }
+      }
+    },
+    "Local Network Access Is Off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugriff auf lokales Netzwerk ist aus"
+          }
+        }
+      }
+    },
+    "Lock Screen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirm sperren"
+          }
+        }
+      }
+    },
+    "Log In as Yourself" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als du selbst anmelden"
+          }
+        }
+      }
+    },
+    "Mac Keyboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac-Tastatur"
+          }
+        }
+      }
+    },
+    "Make sure your account is allowed to sign in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergewissere dich, dass dein Account sich anmelden darf."
+          }
+        }
+      }
+    },
+    "Mirror This Device" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät spiegeln"
+          }
+        }
+      }
+    },
+    "Mission Control" : {
+      "shouldTranslate" : false
+    },
+    "Negotiating…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung aushandeln …"
+          }
+        }
+      }
+    },
+    "New Computer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu"
+          }
+        }
+      }
+    },
+    "No back end is available." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es ist kein passendes Verbindungsprotokoll verfügbar."
+          }
+        }
+      }
+    },
+    "Not Allowed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht erlaubt"
+          }
+        }
+      }
+    },
+    "Not available through an SSH tunnel." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über einen SSH-Tunnel nicht verfügbar."
+          }
+        }
+      }
+    },
+    "Not Connected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verbunden"
+          }
+        }
+      }
+    },
+    "Not connected." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verbunden."
+          }
+        }
+      }
+    },
+    "Not Copied" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht kopiert"
+          }
+        }
+      }
+    },
+    "Not Secure" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht sicher"
+          }
+        }
+      }
+    },
+    "Not supported for this kind of connection." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird für diese Art von Verbindung nicht unterstützt."
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        }
+      }
+    },
+    "On the Mac, open System Settings and choose General, then Sharing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne auf dem Mac die Systemeinstellungen und wähle „Allgemein“ und dann „Teilen“."
+          }
+        }
+      }
+    },
+    "Only available in %@ mode." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur im Modus „%@“ verfügbar."
+          }
+        }
+      }
+    },
+    "Only one viewer can use it at a time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er kann immer nur von einem Gerät gleichzeitig verwendet werden."
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen öffnen"
+          }
+        }
+      }
+    },
+    "Open the Settings app on this device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne auf diesem Gerät die App „Einstellungen“."
+          }
+        }
+      }
+    },
+    "Opening SSH tunnel…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Tunnel öffnen …"
+          }
+        }
+      }
+    },
+    "Optic ID" : {
+      "shouldTranslate" : false
+    },
+    "Optional" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional"
+          }
+        }
+      }
+    },
+    "Passcode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code"
+          }
+        }
+      }
+    },
+    "Password Security can’t change without unlocking the saved passwords." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Passwortsicherheit kann nur geändert werden, wenn die gesicherten Passwörter entsperrt werden."
+          }
+        }
+      }
+    },
+    "Paste" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einsetzen"
+          }
+        }
+      }
+    },
+    "Paste the password for “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort für „%@“ einsetzen."
+          }
+        }
+      }
+    },
+    "Preparing displays…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Displays vorbereiten …"
+          }
+        }
+      }
+    },
+    "Received files are saved to iRemote’s folder in the Files app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empfangene Dateien werden in der App „Dateien“ im Ordner von iRemote gesichert."
+          }
+        }
+      }
+    },
+    "Reconnected in Standard Mode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Modus „Standard“ erneut verbunden"
+          }
+        }
+      }
+    },
+    "Reconnecting…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut verbinden …"
+          }
+        }
+      }
+    },
+    "Require Face ID" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face ID anfordern"
+          }
+        }
+      }
+    },
+    "Require Optic ID" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optic ID anfordern"
+          }
+        }
+      }
+    },
+    "Require Passcode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code anfordern"
+          }
+        }
+      }
+    },
+    "Require Touch ID" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touch ID anfordern"
+          }
+        }
+      }
+    },
+    "Right" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechts"
+          }
+        }
+      }
+    },
+    "Secure Enclave" : {
+      "shouldTranslate" : false
+    },
+    "Secure Enclave Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secure Enclave-Schlüssel"
+          }
+        }
+      }
+    },
+    "Select the info button next to it to choose who may connect." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle die Infotaste daneben, um festzulegen, wer sich verbinden darf."
+          }
+        }
+      }
+    },
+    "Show Desktop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreibtisch"
+          }
+        }
+      }
+    },
+    "Show the saved passwords of “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesicherte Passwörter von „%@“ anzeigen."
+          }
+        }
+      }
+    },
+    "Sign in to “%@” with the key “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit dem Schlüssel „%2$@“ bei „%1$@“ anmelden."
+          }
+        }
+      }
+    },
+    "Sign in to “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei „%@“ anmelden."
+          }
+        }
+      }
+    },
+    "Sign-In Failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmeldung fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Sign-in was cancelled." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Anmeldung wurde abgebrochen."
+          }
+        }
+      }
+    },
+    "Sign-in was stopped because the identity of “%@” wasn’t trusted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Anmeldung wurde gestoppt, weil der Identität von „%@“ nicht vertraut wurde."
+          }
+        }
+      }
+    },
+    "Signing in…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmelden …"
+          }
+        }
+      }
+    },
+    "Someone at the computer ended screen sharing, or it logged out or shut down." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Bildschirmfreigabe wurde am Computer beendet, oder er wurde abgemeldet oder ausgeschaltet."
+          }
+        }
+      }
+    },
+    "SSH Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Schlüssel"
+          }
+        }
+      }
+    },
+    "SSH Tunnel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Tunnel"
+          }
+        }
+      }
+    },
+    "SSH Tunnel Failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Tunnel fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Standard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        }
+      }
+    },
+    "Starting video…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video starten …"
+          }
+        }
+      }
+    },
+    "System Keyboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemtastatur"
+          }
+        }
+      }
+    },
+    "The computer didn’t respond. Check that it’s awake, on the network, and has Screen Sharing turned on.%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Computer hat nicht geantwortet. Überprüfe, ob er eingeschaltet und mit dem Netzwerk verbunden ist und ob die Bildschirmfreigabe aktiviert ist.%@"
+          }
+        }
+      }
+    },
+    "The computer sent something iRemote didn’t expect." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Computer hat etwas gesendet, das iRemote nicht erwartet hat."
+          }
+        }
+      }
+    },
+    "The computer sent something iRemote didn’t expect. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Computer hat etwas gesendet, das iRemote nicht erwartet hat. %@"
+          }
+        }
+      }
+    },
+    "The computer stopped responding while being contacted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Computer hat beim Kontaktieren nicht mehr reagiert."
+          }
+        }
+      }
+    },
+    "The computer stopped responding while negotiating." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Computer hat beim Aushandeln der Verbindung nicht mehr reagiert."
+          }
+        }
+      }
+    },
+    "The computer stopped responding while opening the SSH tunnel." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Computer hat beim Öffnen des SSH-Tunnels nicht mehr reagiert."
+          }
+        }
+      }
+    },
+    "The computer stopped responding while preparing its displays." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Computer hat beim Vorbereiten seiner Displays nicht mehr reagiert."
+          }
+        }
+      }
+    },
+    "The computer stopped responding while signing in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Computer hat bei der Anmeldung nicht mehr reagiert."
+          }
+        }
+      }
+    },
+    "The computer stopped responding while starting video." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Computer hat beim Starten des Videos nicht mehr reagiert."
+          }
+        }
+      }
+    },
+    "The computer stopped responding while waiting for permission." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Computer hat beim Warten auf die Erlaubnis nicht mehr reagiert."
+          }
+        }
+      }
+    },
+    "The connection is metered or too slow for it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindung ist dafür zu langsam oder hat ein begrenztes Datenvolumen."
+          }
+        }
+      }
+    },
+    "The connection to the remote computer closed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindung zum entfernten Computer wurde geschlossen."
+          }
+        }
+      }
+    },
+    "The connection to the remote computer was lost." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindung zum entfernten Computer wurde unterbrochen."
+          }
+        }
+      }
+    },
+    "The connection was stopped because the identity of “%@” wasn’t trusted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindung wurde gestoppt, weil der Identität von „%@“ nicht vertraut wurde."
+          }
+        }
+      }
+    },
+    "The file couldn’t be read." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei konnte nicht gelesen werden."
+          }
+        }
+      }
+    },
+    "The item no longer exists on the remote computer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Objekt existiert auf dem entfernten Computer nicht mehr."
+          }
+        }
+      }
+    },
+    "The key couldn’t be saved in the Keychain (error %d)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Schlüssel konnte nicht im Schlüsselbund gesichert werden (Fehler %d)."
+          }
+        }
+      }
+    },
+    "The Mac needs Apple Silicon and a recent version of macOS." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Mac benötigt Apple Chips und eine aktuelle Version von macOS."
+          }
+        }
+      }
+    },
+    "The network connection to the computer was interrupted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Netzwerkverbindung zum Computer wurde unterbrochen."
+          }
+        }
+      }
+    },
+    "The network is losing too much data for it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dafür gehen im Netzwerk zu viele Daten verloren."
+          }
+        }
+      }
+    },
+    "The network was losing too much data for High Performance." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für den Modus „Hochleistung“ gingen im Netzwerk zu viele Daten verloren."
+          }
+        }
+      }
+    },
+    "The password is incorrect." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Passwort ist falsch."
+          }
+        }
+      }
+    },
+    "The remote computer doesn’t offer this." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der entfernte Computer bietet dies nicht an."
+          }
+        }
+      }
+    },
+    "The Remote Computer Ended the Session" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der entfernte Computer hat die Sitzung beendet"
+          }
+        }
+      }
+    },
+    "The remote computer’s screen is locked." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Bildschirm des entfernten Computers ist gesperrt."
+          }
+        }
+      }
+    },
+    "The Secure Enclave couldn’t make a key." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Secure Enclave konnte keinen Schlüssel erstellen."
+          }
+        }
+      }
+    },
+    "The session ended." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sitzung wurde beendet."
+          }
+        }
+      }
+    },
+    "The session would not be encrypted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sitzung wäre nicht verschlüsselt."
+          }
+        }
+      }
+    },
+    "The SSH server at %@ couldn’t be reached (%@)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der SSH-Server unter %@ konnte nicht erreicht werden (%@)."
+          }
+        }
+      }
+    },
+    "The SSH server at %@ couldn’t be reached." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der SSH-Server unter %@ konnte nicht erreicht werden."
+          }
+        }
+      }
+    },
+    "The SSH server at %@ couldn’t be reached. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der SSH-Server unter %@ konnte nicht erreicht werden. %@"
+          }
+        }
+      }
+    },
+    "The SSH server at %@ didn’t answer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der SSH-Server unter %@ hat nicht geantwortet."
+          }
+        }
+      }
+    },
+    "The SSH server at “%@” didn’t accept the sign-in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der SSH-Server unter „%@“ hat die Anmeldung nicht akzeptiert."
+          }
+        }
+      }
+    },
+    "The SSH tunnel couldn’t be set up." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der SSH-Tunnel konnte nicht eingerichtet werden."
+          }
+        }
+      }
+    },
+    "The SSH tunnel couldn’t be set up. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der SSH-Tunnel konnte nicht eingerichtet werden. %@"
+          }
+        }
+      }
+    },
+    "The user name or password is incorrect." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzername oder Passwort ist falsch."
+          }
+        }
+      }
+    },
+    "The video never arrived. A firewall, router or VPN between the two computers may be blocking it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Video ist nie angekommen. Möglicherweise wird es von einer Firewall, einem Router oder einem VPN zwischen den beiden Computern blockiert."
+          }
+        }
+      }
+    },
+    "The VPN server and the VPN’s settings don’t match. Check the type, the IDs and the shared secret." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der VPN-Server und die VPN-Einstellungen passen nicht zusammen. Überprüfe den Typ, die IDs und das Shared Secret."
+          }
+        }
+      }
+    },
+    "The VPN server didn’t accept the sign-in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der VPN-Server hat die Anmeldung nicht akzeptiert."
+          }
+        }
+      }
+    },
+    "The VPN server didn’t respond." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der VPN-Server hat nicht geantwortet."
+          }
+        }
+      }
+    },
+    "The VPN’s secrets couldn’t be saved in the keychain." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Zugangsdaten des VPN konnten nicht im Schlüsselbund gesichert werden."
+          }
+        }
+      }
+    },
+    "There is already a key named “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt bereits einen Schlüssel mit dem Namen „%@“."
+          }
+        }
+      }
+    },
+    "This account isn’t allowed to share the computer’s screen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Account ist nicht zur Bildschirmfreigabe dieses Computers berechtigt."
+          }
+        }
+      }
+    },
+    "This computer is being used remotely." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Computer wird aus der Ferne verwendet."
+          }
+        }
+      }
+    },
+    "This computer’s VPN isn’t set up. Edit the computer to set it up or choose another." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das VPN dieses Computers ist nicht eingerichtet. Bearbeite den Computer, um es einzurichten oder ein anderes auszuwählen."
+          }
+        }
+      }
+    },
+    "This connection isn’t encrypted. What you see and type can be read on the network." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Verbindung ist nicht verschlüsselt. Was du siehst und eingibst, kann im Netzwerk mitgelesen werden."
+          }
+        }
+      }
+    },
+    "This connection wouldn’t be encrypted, so iRemote stopped before anything was sent.%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Verbindung wäre nicht verschlüsselt, deshalb hat iRemote sie gestoppt, bevor etwas gesendet wurde.%@"
+          }
+        }
+      }
+    },
+    "This device doesn’t support it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät unterstützt dies nicht."
+          }
+        }
+      }
+    },
+    "This file isn’t a configuration profile." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei ist kein Konfigurationsprofil."
+          }
+        }
+      }
+    },
+    "This folder no longer exists." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Ordner existiert nicht mehr."
+          }
+        }
+      }
+    },
+    "This isn’t an SSH private key. Paste the whole private key file, from “-----BEGIN” to the “-----END” line." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist kein privater SSH-Schlüssel. Setze die gesamte Datei mit dem privaten Schlüssel ein, von „-----BEGIN“ bis zur Zeile „-----END“."
+          }
+        }
+      }
+    },
+    "This profile contains no VPN." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Profil enthält kein VPN."
+          }
+        }
+      }
+    },
+    "This profile is encrypted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Profil ist verschlüsselt."
+          }
+        }
+      }
+    },
+    "This profile’s VPN uses encryption that iOS no longer supports." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das VPN in diesem Profil verwendet eine Verschlüsselung, die iOS nicht mehr unterstützt."
+          }
+        }
+      }
+    },
+    "This version of iRemote can’t connect to this kind of computer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Version von iRemote kann sich nicht mit dieser Art von Computer verbinden."
+          }
+        }
+      }
+    },
+    "To receive files, start dragging them on the Mac and drop them onto the box that appears on the top of the screen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um Dateien zu empfangen, bewege sie auf dem Mac und lege sie auf dem Feld ab, das oben auf dem Bildschirm erscheint."
+          }
+        }
+      }
+    },
+    "To send files, drag them from another app and drop them into a folder, a Finder window or the desktop in the remote session." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um Dateien zu senden, bewege sie aus einer anderen App in einen Ordner, ein Finder-Fenster oder auf den Schreibtisch in der entfernten Sitzung."
+          }
+        }
+      }
+    },
+    "Touch ID" : {
+      "shouldTranslate" : false
+    },
+    "Trackpad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trackpad"
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        }
+      }
+    },
+    "Turn on iRemote." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviere iRemote."
+          }
+        }
+      }
+    },
+    "Turn on Remote Login." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviere „Entfernte Anmeldung“."
+          }
+        }
+      }
+    },
+    "Turn on Screen Sharing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviere „Bildschirmfreigabe“."
+          }
+        }
+      }
+    },
+    "typed “%@”, %lld key presses, %lld clicks, %lld secondary clicks, %lld scrolls, %lld touches, %lld passwords" : {
+      "shouldTranslate" : false
+    },
+    "Unexpected Response" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unerwartete Antwort"
+          }
+        }
+      }
+    },
+    "Unsupported Computer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computer nicht unterstützt"
+          }
+        }
+      }
+    },
+    "Untitled" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Titel"
+          }
+        }
+      }
+    },
+    "Use the computer in your own session." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende den Computer in deiner eigenen Sitzung."
+          }
+        }
+      }
+    },
+    "Use the Mac’s name or address shown there when you add it in iRemote." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende den dort angezeigten Namen oder die Adresse des Mac, wenn du ihn in iRemote hinzufügst."
+          }
+        }
+      }
+    },
+    "Video from the computer stopped arriving and couldn’t be restarted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vom Computer kam kein Video mehr an, und es konnte nicht neu gestartet werden."
+          }
+        }
+      }
+    },
+    "Video Stopped" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video gestoppt"
+          }
+        }
+      }
+    },
+    "VPN Connection Failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VPN-Verbindung fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Waiting for permission…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf Erlaubnis warten …"
+          }
+        }
+      }
+    },
+    "When You Paste" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Einsetzen"
+          }
+        }
+      }
+    },
+    "You don’t have permission to do this on the remote computer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bist auf dem entfernten Computer nicht dazu berechtigt."
+          }
+        }
+      }
+    },
+    "Your account on the remote computer isn’t allowed to do this." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Account auf dem entfernten Computer ist nicht dazu berechtigt."
+          }
+        }
+      }
+    },
+    "“%@” didn’t accept the sign-in." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ hat die Anmeldung nicht akzeptiert."
+          }
+        }
+      }
+    },
+    "“%@” didn’t answer over SSH. Check that Remote Login is turned on." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ hat nicht über SSH geantwortet. Überprüfe, ob „Entfernte Anmeldung“ aktiviert ist."
+          }
+        }
+      }
+    },
+    "“%@” didn’t respond. Check that it’s awake, on the network, and has Screen Sharing turned on.%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ hat nicht geantwortet. Überprüfe, ob der Computer eingeschaltet und mit dem Netzwerk verbunden ist und ob die Bildschirmfreigabe aktiviert ist.%@"
+          }
+        }
+      }
+    },
+    "“%@” proved its identity before, but what answered now can’t. It may not be your computer. Your password wasn’t sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ hat seine Identität bereits nachgewiesen, aber was jetzt geantwortet hat, kann das nicht. Möglicherweise ist es nicht dein Computer. Dein Passwort wurde nicht gesendet."
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }

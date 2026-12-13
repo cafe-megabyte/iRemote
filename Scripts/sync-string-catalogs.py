@@ -4,7 +4,8 @@
 #
 # Brings each target's Localizable.xcstrings in line with the strings the compiler extracted from
 # its source, as Xcode does when it builds in the app: new strings are added, and strings no longer
-# in the source are removed unless they carry translations (those are listed instead).
+# in the source are removed unless they carry translations (those are listed instead). Strings
+# without a translation in one of the app's languages are listed too.
 #
 #   xcodebuild build -project iRemote.xcodeproj -scheme iRemote \
 #       -destination 'generic/platform=iOS Simulator' -derivedDataPath "$(Scripts/build-folder.sh simulator)"
@@ -22,6 +23,8 @@ derived = sys.argv[1] if len(sys.argv) > 1 else subprocess.check_output(
 extractions = glob.glob(os.path.join(derived, "Build/Intermediates.noindex/**/*.stringsdata"), recursive=True)
 if not extractions:
     sys.exit("No extracted strings under %s: build the app into it first." % derived)
+
+languages = ["de"]
 
 catalogs = collections.defaultdict(dict)  # catalog path -> {key: comment}
 for extraction in extractions:
@@ -59,6 +62,10 @@ for catalog, extracted in sorted(catalogs.items()):
         else:
             del strings[key]
             removed += 1
+    for key, entry in strings.items():
+        for language in languages:
+            if entry.get("shouldTranslate", True) and language not in entry.get("localizations", {}):
+                print("  no %s translation: %r" % (language, key))
     contents["strings"] = dict(sorted(strings.items(), key=lambda item: item[0].lower()))
     with open(path, "w") as output:
         json.dump(contents, output, indent=2, ensure_ascii=False, separators=(",", " : "))

@@ -1,10 +1,46 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "could not create local sockets: %@" : {},
-    "LibVNCClient could not create a client" : {},
-    "the server ended the handshake" : {},
-    "the server sent something the client could not read" : {}
+    "could not create local sockets: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lokale Sockets konnten nicht erstellt werden: %@"
+          }
+        }
+      }
+    },
+    "LibVNCClient could not create a client" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LibVNCClient konnte keinen Client erstellen"
+          }
+        }
+      }
+    },
+    "the server ended the handshake" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "der Server hat den Handshake beendet"
+          }
+        }
+      }
+    },
+    "the server sent something the client could not read" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "der Server hat etwas gesendet, das nicht gelesen werden konnte"
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }

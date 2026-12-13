@@ -11,7 +11,8 @@
             "value" : "iRemote"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
     "CFBundleName" : {
       "comment" : "Bundle name",
@@ -23,12 +24,19 @@
             "value" : "iRemote"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
     "NSFaceIDUsageDescription" : {
       "comment" : "Privacy - Face ID Usage Description",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iRemote verwendet Face ID, um die damit geschützten Passwörter und SSH-Schlüssel zu entsperren."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -47,12 +55,19 @@
             "value" : "Copyright © 2026 Turing Software, LLC"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
     "NSLocalNetworkUsageDescription" : {
       "comment" : "Shown by the system when it asks whether the app may use the local network.",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iRemote verwendet das lokale Netzwerk, um Computer in deiner Nähe zu finden und sich mit ihnen zu verbinden."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",

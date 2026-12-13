@@ -1,38 +1,319 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@ is using this Mac, and it offers no way to share it with this account." : {},
-    "Another High Performance session from this device to this Mac is using its media ports." : {},
-    "Another viewer is using this Mac's High Performance stream." : {},
-    "Browsing the Mac's files needs Remote Login." : {},
-    "Clipboard sharing is switched off for this computer." : {},
-    "Display %lld" : {},
-    "iRemote" : {},
-    "Mac Screen Sharing" : {},
-    "Port %u is in use on this device." : {},
-    "The computer accepted the password but could not prove it is the Mac it claims to be. It may not be the computer you meant to reach." : {},
-    "The computer isn’t a Mac with Screen Sharing (it speaks RFB %@)." : {},
-    "the Mac closed the connection" : {},
-    "The Mac closed the connection after its picture stopped, as it does after a logout." : {},
-    "The Mac closed the connection." : {},
-    "the Mac could not start the media stream (%@)" : {},
-    "The Mac couldn't save to “%@”. This account may not be allowed to write there." : {},
-    "the Mac named %lld picture ports for %lld displays" : {},
-    "the Mac named media ports this viewer cannot use (sound %u, pictures %@)" : {},
-    "The Mac sent something unexpected (%@)." : {},
-    "The Mac stopped responding to the transfer." : {},
-    "The Mac stopped responding." : {},
-    "The Mac stopped sending part way (error %d)." : {},
-    "the Mac's screens (%lld × %lld pixels) are too large for this device; choose one display" : {},
-    "The person at the Mac ended screen sharing." : {},
-    "The session ended before the transfer finished." : {},
-    "The user name and password must each be shorter than 64 bytes." : {},
-    "The user name or password is incorrect, or this account is not allowed to share the screen." : {},
-    "Turn on Remote Management in the Mac’s Sharing settings to use curtain mode." : {},
-    "Virtual Display" : {},
-    "“%@” changed while it was being sent." : {},
-    "“%@” isn't a file or folder that can be sent." : {},
-    "“%@” isn't on the Mac, or this account can't read it." : {}
+    "%@ is using this Mac, and it offers no way to share it with this account." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ verwendet diesen Mac, und er bietet keine Möglichkeit, ihn mit diesem Account zu teilen."
+          }
+        }
+      }
+    },
+    "Another High Performance session from this device to this Mac is using its media ports." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine andere Hochleistungssitzung von diesem Gerät zu diesem Mac verwendet dessen Medienports."
+          }
+        }
+      }
+    },
+    "Another viewer is using this Mac's High Performance stream." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Hochleistungsstream dieses Mac wird bereits von einem anderen Gerät verwendet."
+          }
+        }
+      }
+    },
+    "Browsing the Mac's files needs Remote Login." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Durchsuchen der Dateien auf dem Mac muss „Entfernte Anmeldung“ aktiviert sein."
+          }
+        }
+      }
+    },
+    "Clipboard sharing is switched off for this computer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die geteilte Zwischenablage ist für diesen Computer deaktiviert."
+          }
+        }
+      }
+    },
+    "Display %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display %lld"
+          }
+        }
+      }
+    },
+    "iRemote" : {
+      "shouldTranslate" : false
+    },
+    "Mac Screen Sharing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac-Bildschirmfreigabe"
+          }
+        }
+      }
+    },
+    "Port %u is in use on this device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Port %u wird auf diesem Gerät bereits verwendet."
+          }
+        }
+      }
+    },
+    "The computer accepted the password but could not prove it is the Mac it claims to be. It may not be the computer you meant to reach." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Computer hat das Passwort akzeptiert, konnte aber nicht nachweisen, dass er der Mac ist, für den er sich ausgibt. Möglicherweise ist es nicht der Computer, den du erreichen wolltest."
+          }
+        }
+      }
+    },
+    "The computer isn’t a Mac with Screen Sharing (it speaks RFB %@)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Computer ist kein Mac mit Bildschirmfreigabe (er verwendet RFB %@)."
+          }
+        }
+      }
+    },
+    "the Mac closed the connection" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "der Mac hat die Verbindung geschlossen"
+          }
+        }
+      }
+    },
+    "The Mac closed the connection after its picture stopped, as it does after a logout." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Mac hat die Verbindung geschlossen, nachdem die Bildübertragung gestoppt wurde, wie es nach einer Abmeldung geschieht."
+          }
+        }
+      }
+    },
+    "The Mac closed the connection." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Mac hat die Verbindung geschlossen."
+          }
+        }
+      }
+    },
+    "the Mac could not start the media stream (%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "der Mac konnte den Medienstream nicht starten (%@)"
+          }
+        }
+      }
+    },
+    "The Mac couldn't save to “%@”. This account may not be allowed to write there." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Mac konnte nicht in „%@“ sichern. Möglicherweise hat dieser Account dort keine Schreibrechte."
+          }
+        }
+      }
+    },
+    "the Mac named %lld picture ports for %lld displays" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "der Mac hat %lld Bildports für %lld Displays angegeben"
+          }
+        }
+      }
+    },
+    "the Mac named media ports this viewer cannot use (sound %u, pictures %@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "der Mac hat Medienports angegeben, die hier nicht verwendet werden können (Ton %u, Bild %@)"
+          }
+        }
+      }
+    },
+    "The Mac sent something unexpected (%@)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Mac hat etwas Unerwartetes gesendet (%@)."
+          }
+        }
+      }
+    },
+    "The Mac stopped responding to the transfer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Mac reagiert nicht mehr auf die Übertragung."
+          }
+        }
+      }
+    },
+    "The Mac stopped responding." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Mac reagiert nicht mehr."
+          }
+        }
+      }
+    },
+    "The Mac stopped sending part way (error %d)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Mac hat das Senden vorzeitig abgebrochen (Fehler %d)."
+          }
+        }
+      }
+    },
+    "the Mac's screens (%lld × %lld pixels) are too large for this device; choose one display" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "die Bildschirme des Mac (%lld × %lld Pixel) sind zu groß für dieses Gerät; wähle ein einzelnes Display aus"
+          }
+        }
+      }
+    },
+    "The person at the Mac ended screen sharing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Bildschirmfreigabe wurde am Mac beendet."
+          }
+        }
+      }
+    },
+    "The session ended before the transfer finished." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sitzung wurde beendet, bevor die Übertragung abgeschlossen war."
+          }
+        }
+      }
+    },
+    "The user name and password must each be shorter than 64 bytes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzername und Passwort müssen jeweils kürzer als 64 Byte sein."
+          }
+        }
+      }
+    },
+    "The user name or password is incorrect, or this account is not allowed to share the screen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzername oder Passwort ist falsch, oder dieser Account ist nicht zur Bildschirmfreigabe berechtigt."
+          }
+        }
+      }
+    },
+    "Turn on Remote Management in the Mac’s Sharing settings to use curtain mode." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviere auf dem Mac in den Einstellungen unter „Teilen“ die Option „Entfernte Verwaltung“, um den Modus „Vorhang“ zu verwenden."
+          }
+        }
+      }
+    },
+    "Virtual Display" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virtuelles Display"
+          }
+        }
+      }
+    },
+    "“%@” changed while it was being sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ wurde während des Sendens geändert."
+          }
+        }
+      }
+    },
+    "“%@” isn't a file or folder that can be sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ ist keine Datei und kein Ordner, die gesendet werden können."
+          }
+        }
+      }
+    },
+    "“%@” isn't on the Mac, or this account can't read it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ befindet sich nicht auf dem Mac, oder dieser Account hat keine Leserechte."
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }

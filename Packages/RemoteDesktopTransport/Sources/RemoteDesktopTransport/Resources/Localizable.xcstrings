@@ -1,27 +1,209 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "An SSH tunnel carries streams only." : {},
-    "An unexpected error occurred." : {},
-    "Could not reach %@: %@" : {},
-    "invalid port %u" : {},
-    "libssh2 error %d" : {},
-    "name lookup failed (%d)" : {},
-    "name lookup failed: %@" : {},
-    "no usable address for %@" : {},
-    "SSH key" : {},
-    "SSH key login failed: %@" : {},
-    "SSH password login failed: %@" : {},
-    "The connection was closed." : {},
-    "the default" : {},
-    "The password is incorrect." : {},
-    "The SSH handshake with %@ failed: %@" : {},
-    "The SSH server closed the connection: %@" : {},
-    "the SSH server could not connect to %@:%u (%@)" : {},
-    "The SSH server did not accept the login." : {},
-    "The SSH server didn’t answer in time." : {},
-    "The SSH server presented no host key." : {},
-    "The SSH server refused the file request." : {}
+    "An SSH tunnel carries streams only." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein SSH-Tunnel überträgt nur Datenströme."
+          }
+        }
+      }
+    },
+    "An unexpected error occurred." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein unerwarteter Fehler ist aufgetreten."
+          }
+        }
+      }
+    },
+    "Could not reach %@: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ konnte nicht erreicht werden: %@"
+          }
+        }
+      }
+    },
+    "invalid port %u" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ungültiger Port %u"
+          }
+        }
+      }
+    },
+    "libssh2 error %d" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "libssh2-Fehler %d"
+          }
+        }
+      }
+    },
+    "name lookup failed (%d)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namensauflösung fehlgeschlagen (%d)"
+          }
+        }
+      }
+    },
+    "name lookup failed: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namensauflösung fehlgeschlagen: %@"
+          }
+        }
+      }
+    },
+    "no usable address for %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "keine verwendbare Adresse für %@"
+          }
+        }
+      }
+    },
+    "SSH key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Schlüssel"
+          }
+        }
+      }
+    },
+    "SSH key login failed: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmeldung mit SSH-Schlüssel fehlgeschlagen: %@"
+          }
+        }
+      }
+    },
+    "SSH password login failed: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmeldung mit SSH-Passwort fehlgeschlagen: %@"
+          }
+        }
+      }
+    },
+    "The connection was closed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindung wurde geschlossen."
+          }
+        }
+      }
+    },
+    "the default" : {
+      "shouldTranslate" : false
+    },
+    "The password is incorrect." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Passwort ist falsch."
+          }
+        }
+      }
+    },
+    "The SSH handshake with %@ failed: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der SSH-Handshake mit %@ ist fehlgeschlagen: %@"
+          }
+        }
+      }
+    },
+    "The SSH server closed the connection: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der SSH-Server hat die Verbindung geschlossen: %@"
+          }
+        }
+      }
+    },
+    "the SSH server could not connect to %@:%u (%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "der SSH-Server konnte keine Verbindung zu %@:%u herstellen (%@)"
+          }
+        }
+      }
+    },
+    "The SSH server did not accept the login." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der SSH-Server hat die Anmeldung nicht akzeptiert."
+          }
+        }
+      }
+    },
+    "The SSH server didn’t answer in time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der SSH-Server hat nicht rechtzeitig geantwortet."
+          }
+        }
+      }
+    },
+    "The SSH server presented no host key." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der SSH-Server hat keinen Host-Schlüssel vorgelegt."
+          }
+        }
+      }
+    },
+    "The SSH server refused the file request." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der SSH-Server hat die Dateianfrage abgelehnt."
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }

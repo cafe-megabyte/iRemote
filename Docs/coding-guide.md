@@ -114,15 +114,34 @@ people something the screen does not already show them.
   otherwise. Test-support targets use `package` access.
 - **Logging.** One `os.Logger` per module, subsystem `de.cafe-megabyte.iRemote`, with addresses and user
   data marked `.private`. Queue labels are `de.cafe-megabyte.iRemote.*`.
-- **Localization.** Every string the user sees is `String(localized: "…", bundle: #bundle)` (or a
-  `LocalizedStringKey` literal in a view), with a String Catalog per target. Write whole sentences per
-  variant and use the catalog's plural variations; never build a sentence from fragments. Identifiers,
-  file names and diagnostics are not localized. Use typographic quotes and apostrophes.
-  - Interpolate text. A value that is not text, such as an `Error`, compiles with a warning and
-    puts its debug description in front of the user; convert it first.
-  - `#bundle` cannot be a public default argument; take an optional and resolve it in the body.
-  - Xcode updates the catalogs when it builds. After a build from the command line, run
-    `Scripts/sync-string-catalogs.py`.
+
+## Localization
+
+The app is written in English and translated into German. There is one way to do it: String Catalogs
+(`.xcstrings`), one per target, whose keys are the English text in the code. Do not add `.strings`
+files, hand-written keys or the symbols Xcode can generate from a catalog.
+
+- Every string the user sees is `String(localized: "…", bundle: #bundle)` (without the bundle in the
+  app target) or a `LocalizedStringKey` literal in a view. Identifiers, file names and diagnostics
+  are not localized.
+- Write whole sentences per variant and use the catalog's plural variations; never build a sentence
+  from fragments. Use typographic quotes and apostrophes.
+- Interpolate text. A value that is not text, such as an `Error`, compiles with a warning and puts
+  its debug description in front of the user; convert it first.
+- `#bundle` cannot be a public default argument; take an optional and resolve it in the body.
+- Xcode updates the catalogs when it builds. After a build from the command line, run
+  `Scripts/sync-string-catalogs.py`. It also lists the strings that have no translation: a change
+  that adds or rewords a string brings its German with it. A string that reads the same in every
+  language is marked `"shouldTranslate" : false`.
+
+German follows Apple's own German:
+
+- Take terms from the Screen Sharing app and System Settings on a German Mac: "Entfernte
+  Anmeldung", "Modus „Vorhang“", "Hochleistung", "Einsetzen", "Sichern".
+- Address the person as "du", and avoid words that assume a gender.
+- Quote with „ and “, quote names of modes and settings within a sentence, and put a no-break space
+  before an ellipsis.
+- Reorder placeholders with positions (`%2$@`) where the German sentence needs it.
 
 ## Dependencies
 

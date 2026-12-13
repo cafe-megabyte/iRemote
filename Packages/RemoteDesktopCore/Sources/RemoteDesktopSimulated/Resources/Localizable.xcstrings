@@ -1,19 +1,136 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Built-in Display" : {},
-    "Clipboard sharing is switched off for this computer." : {},
-    "Demo" : {},
-    "External Display" : {},
-    "Screen 0" : {},
-    "Simulated" : {},
-    "simulated transport carries no data" : {},
-    "The server offers no login that proves its identity." : {},
-    "The server offers no mode usable on this connection." : {},
-    "The server would not encrypt the session." : {},
-    "The user name or password is incorrect." : {},
-    "Virtual Display" : {},
-    "Virtual Display #%lld" : {}
+    "Built-in Display" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Integriertes Display"
+          }
+        }
+      }
+    },
+    "Clipboard sharing is switched off for this computer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die geteilte Zwischenablage ist für diesen Computer deaktiviert."
+          }
+        }
+      }
+    },
+    "Demo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo"
+          }
+        }
+      }
+    },
+    "External Display" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Externes Display"
+          }
+        }
+      }
+    },
+    "Screen 0" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirm 0"
+          }
+        }
+      }
+    },
+    "Simulated" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simuliert"
+          }
+        }
+      }
+    },
+    "simulated transport carries no data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "die simulierte Verbindung überträgt keine Daten"
+          }
+        }
+      }
+    },
+    "The server offers no login that proves its identity." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server bietet keine Anmeldung an, die seine Identität nachweist."
+          }
+        }
+      }
+    },
+    "The server offers no mode usable on this connection." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server bietet keinen Modus an, der mit dieser Verbindung verwendet werden kann."
+          }
+        }
+      }
+    },
+    "The server would not encrypt the session." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server würde die Sitzung nicht verschlüsseln."
+          }
+        }
+      }
+    },
+    "The user name or password is incorrect." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzername oder Passwort ist falsch."
+          }
+        }
+      }
+    },
+    "Virtual Display" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virtuelles Display"
+          }
+        }
+      }
+    },
+    "Virtual Display #%lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virtuelles Display Nr. %lld"
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }

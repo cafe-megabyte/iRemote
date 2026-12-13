@@ -5,10 +5,14 @@ import UIKit
 import XCTest
 
 extension XCUIApplication {
+    /// Launch arguments that set the app's language, whatever the simulator's. The tests find some
+    /// elements by their English titles.
+    static func language(_ code: String) -> [String] { ["-AppleLanguages", "(\(code))"] }
+
     /// Launches iRemote in UI-test mode (seeded in-memory library, simulated back end, no animations).
-    static func iRemote(scenario: String? = nil, autoConnect: Bool = false, extra: [String] = []) -> XCUIApplication {
+    static func iRemote(scenario: String? = nil, autoConnect: Bool = false, language: String = "en", extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        var arguments = ["-iRemoteUITestMode"]
+        var arguments = ["-iRemoteUITestMode"] + Self.language(language)
         if let scenario { arguments += ["-iRemoteScenario", scenario] }
         if autoConnect { arguments.append("-iRemoteAutoConnect") }
         if let appearance = ProcessInfo.processInfo.environment["IREMOTE_SCREENSHOT_APPEARANCE"] {

@@ -1,18 +1,126 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Clipboard sharing is switched off for this computer." : {},
-    "Plain VNC cannot prove that this is the computer it says it is." : {},
-    "Plain VNC does not encrypt the session." : {},
-    "Port %u is in use on this device." : {},
-    "Screen" : {},
-    "The connection couldn’t be set up." : {},
-    "The connection did not survive the app being in the background." : {},
-    "The password was not accepted." : {},
-    "The server closed the connection." : {},
-    "The server takes no more attempts for now." : {},
-    "VNC through a tunnel" : {},
-    "VNC, not encrypted" : {}
+    "Clipboard sharing is switched off for this computer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die geteilte Zwischenablage ist für diesen Computer deaktiviert."
+          }
+        }
+      }
+    },
+    "Plain VNC cannot prove that this is the computer it says it is." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einfaches VNC kann nicht nachweisen, dass dies der Computer ist, für den er sich ausgibt."
+          }
+        }
+      }
+    },
+    "Plain VNC does not encrypt the session." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einfaches VNC verschlüsselt die Sitzung nicht."
+          }
+        }
+      }
+    },
+    "Port %u is in use on this device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Port %u wird auf diesem Gerät bereits verwendet."
+          }
+        }
+      }
+    },
+    "Screen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirm"
+          }
+        }
+      }
+    },
+    "The connection couldn’t be set up." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindung konnte nicht hergestellt werden."
+          }
+        }
+      }
+    },
+    "The connection did not survive the app being in the background." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindung wurde unterbrochen, während die App im Hintergrund war."
+          }
+        }
+      }
+    },
+    "The password was not accepted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Passwort wurde nicht akzeptiert."
+          }
+        }
+      }
+    },
+    "The server closed the connection." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server hat die Verbindung geschlossen."
+          }
+        }
+      }
+    },
+    "The server takes no more attempts for now." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server lässt vorerst keine weiteren Versuche zu."
+          }
+        }
+      }
+    },
+    "VNC through a tunnel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VNC über einen Tunnel"
+          }
+        }
+      }
+    },
+    "VNC, not encrypted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VNC, nicht verschlüsselt"
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }

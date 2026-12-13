@@ -25,6 +25,7 @@ final class ManualTestSetup: XCTestCase {
         let vnc = environment["IREMOTE_SETUP_VNC_ADDRESS"]
         guard mac != nil || vnc != nil else { throw XCTSkip("nothing to add") }
         let app = XCUIApplication()
+        app.launchArguments = XCUIApplication.language("en")
         app.launch()
         if let mac {
             add(app, name: "Mac VM", address: mac,

@@ -145,7 +145,7 @@ final class LiveConnectionTests: XCTestCase {
         }
         let name = "Live VNC Server"
         let app = XCUIApplication()
-        app.launchArguments = ["-iRemoteDiagnostics"]
+        app.launchArguments = ["-iRemoteDiagnostics"] + XCUIApplication.language("en")
         app.launch()
         let card = app.buttons["computer-\(name)"]
         if card.waitForExistence(timeout: 5) { delete(app, card: card) }
@@ -183,7 +183,7 @@ final class LiveConnectionTests: XCTestCase {
     func testBonjourDiscovery() throws {
         _ = try host()
         let app = XCUIApplication()
-        app.launchArguments = ["-iRemoteDiagnostics"]
+        app.launchArguments = ["-iRemoteDiagnostics"] + XCUIApplication.language("en")
         app.launch()
         app.staticTexts["On This Network"].waitToExist(30)
         let found = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", ".local"))
@@ -583,7 +583,7 @@ final class LiveConnectionTests: XCTestCase {
     func testFreshInstallAsksAboutTheLocalNetworkAtLaunch() throws {
         let host = try host()
         let app = XCUIApplication()
-        app.launchArguments = ["-iRemoteDiagnostics"]
+        app.launchArguments = ["-iRemoteDiagnostics"] + XCUIApplication.language("en")
         app.launch()
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         // iOS 27 asks in a card of its own, not an alert.
@@ -658,7 +658,7 @@ final class LiveConnectionTests: XCTestCase {
     @MainActor
     private func launchAndAdd(_ host: Host, configure: (XCUIApplication) -> Void) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-iRemoteDiagnostics"]
+        app.launchArguments = ["-iRemoteDiagnostics"] + XCUIApplication.language("en")
         app.launch()
         let card = app.buttons["computer-\(host.address)"]
         if card.waitForExistence(timeout: 5) { delete(app, host) }

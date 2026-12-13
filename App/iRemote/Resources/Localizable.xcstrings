@@ -1,360 +1,3518 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {},
-    "%@  %@" : {},
-    "%@ declined your request to share the display." : {},
-    "%@ is using this computer" : {},
-    "%@, Invalid" : {},
-    "%@, let go to copy" : {},
-    "%lld Items" : {},
-    "%lld transfers failed" : {},
-    "%lld transfers finished" : {},
-    "%lld transfers, %@ done" : {},
-    "1 transfer failed" : {},
-    "1 transfer, %@ done" : {},
-    "22" : {},
-    "5900" : {},
-    "About" : {},
-    "About Dragging Files" : {},
-    "Accepted %@" : {},
-    "Actual Size" : {},
-    "Adaptive" : {},
-    "Adaptive Quality" : {},
-    "Add" : {},
-    "Add a Computer" : {},
-    "Add Computer" : {},
-    "Add Current Network" : {},
-    "Add Key" : {},
-    "Add Other Network" : {},
-    "Add VPN" : {},
-    "Address" : {},
-    "Add…" : {},
-    "Ask Every Time" : {},
-    "Audio and Clipboard" : {},
-    "Browse the Mac’s Files" : {},
-    "Cancel" : {},
-    "Cancel Connection" : {},
-    "Cancel Transfer" : {},
-    "Cancelled" : {},
-    "caps" : {},
-    "Caps Lock" : {},
-    "Carry the files here and let go to copy them to this %@." : {},
-    "Check that the fingerprint matches the one shown on the computer." : {},
-    "Choose a display under View in the session." : {},
-    "Choose File…" : {},
-    "Choose How to Connect" : {},
-    "clear" : {},
-    "Clear" : {},
-    "Clipboard Sharing" : {},
-    "Close" : {},
-    "Command" : {},
-    "Computers" : {},
-    "Computers on This Network" : {},
-    "Computer’s Displays" : {},
-    "Connect" : {},
-    "Connect Anyway" : {},
-    "Connect at Launch" : {},
-    "Connected" : {},
-    "Connected %@" : {},
-    "Connecting" : {},
-    "Connecting to “%@”" : {},
-    "Connecting…" : {},
-    "Connection" : {},
-    "Connection Progress" : {},
-    "Connects to this computer" : {},
-    "Continue" : {},
-    "Control" : {},
-    "Copied" : {},
-    "Copy Public Key" : {},
-    "Copy to %@" : {},
-    "Couldn’t Delete File" : {},
-    "Couldn’t Reach Files" : {},
-    "Couldn’t Send File" : {},
-    "Create" : {},
-    "Curtain Mode" : {},
-    "Default Input" : {},
-    "del" : {},
-    "Delete" : {},
-    "Delete Computer" : {},
-    "Delete this computer?" : {},
-    "Delete “%@”?" : {},
-    "Direct Connection, Encrypted" : {},
-    "Direct Input" : {},
-    "Discard Changes" : {},
-    "Discard your changes?" : {},
-    "Disconnect" : {},
-    "Dismiss" : {},
-    "Display" : {},
-    "Done" : {},
-    "Down Arrow" : {},
-    "Download" : {},
-    "Downloads this file" : {},
-    "Duplicate" : {},
-    "Edit" : {},
-    "Edit VPN" : {},
-    "Enclosing Folder" : {},
-    "end" : {},
-    "End" : {},
-    "enter" : {},
-    "Enter the passphrase for the key “%@”." : {},
-    "esc" : {},
-    "Escape" : {},
-    "Except on These Wi-Fi Networks" : {},
-    "Exit Full Screen" : {},
-    "External Display" : {},
-    "F1–F12" : {},
-    "Fast" : {},
-    "File Transfers" : {},
-    "Files" : {},
-    "Files are being dragged on the remote computer." : {},
-    "Files Aren’t Available" : {},
-    "Files go to the Downloads folder on “%@”." : {},
-    "Files…" : {},
-    "Fingerprint" : {},
-    "Fingerprint You Trusted Before" : {},
-    "First Connection to This Server" : {},
-    "Fit This Device" : {},
-    "Fit This Device makes a display the size of this screen in High Performance mode." : {},
-    "Folder" : {},
-    "Forward Delete" : {},
-    "From Clipboard" : {},
-    "Full" : {},
-    "Full Quality" : {},
-    "Full Screen" : {},
-    "Function" : {},
-    "Function Keys" : {},
-    "Group Name" : {},
-    "HDR" : {},
-    "Hide Controls" : {},
-    "Hide Keyboard" : {},
-    "High Dynamic Range" : {},
-    "home" : {},
-    "Home" : {},
-    "Host name or IP Address" : {},
-    "How to Turn On Screen Sharing" : {},
-    "If iOS quits iRemote in the background, the VPN stays on." : {},
-    "Import" : {},
-    "Import Existing Key" : {},
-    "Import Profile…" : {},
-    "Import SSH Key" : {},
-    "Include in Encrypted Backups" : {},
-    "Include in iCloud Keychain" : {},
-    "Input" : {},
-    "ins" : {},
-    "Insert (Help on a Mac)" : {},
-    "iRemote is free software under the GNU General Public License, version 3 or later. It comes with no warranty." : {},
-    "iRemote needs it to find computers near you." : {},
-    "Keep Editing" : {},
-    "Key Passphrase" : {},
-    "Key Type" : {},
-    "Keyboard Shortcuts" : {},
-    "keypad" : {},
-    "Keypad 0" : {},
-    "Keypad 1" : {},
-    "Keypad 2" : {},
-    "Keypad 3" : {},
-    "Keypad 4" : {},
-    "Keypad 5" : {},
-    "Keypad 6" : {},
-    "Keypad 7" : {},
-    "Keypad 8" : {},
-    "Keypad 9" : {},
-    "Keypad Clear (Num Lock)" : {},
-    "Keypad Decimal Point" : {},
-    "Keypad Divide" : {},
-    "Keypad Enter" : {},
-    "Keypad Equals" : {},
-    "Keypad Minus" : {},
-    "Keypad Multiply" : {},
-    "Keypad Plus" : {},
-    "Keys" : {},
-    "Known Hosts" : {},
-    "Left Arrow" : {},
-    "Licences" : {},
-    "Local ID" : {},
-    "Local Network Access Is Off" : {},
-    "Locked" : {},
-    "Login Password" : {},
-    "Mac" : {},
-    "Manage SSH Keys" : {},
-    "menu" : {},
-    "Menu" : {},
-    "Mode" : {},
-    "Modifier Keys" : {},
-    "more" : {},
-    "More" : {},
-    "More Keys" : {},
-    "Mute Sound" : {},
-    "Name" : {},
-    "Natural Scrolling" : {},
-    "Network Name" : {},
-    "Never connected" : {},
-    "New Clipboard Contents" : {},
-    "New Computer…" : {},
-    "New Contents" : {},
-    "New Fingerprint" : {},
-    "New Key" : {},
-    "New SSH Key" : {},
-    "No Computers" : {},
-    "No Display to Show" : {},
-    "No Known Hosts" : {},
-    "No Macs discovered on the network. To add one manually, tap +." : {},
-    "No Sound" : {},
-    "No SSH Keys" : {},
-    "None" : {},
-    "Not Secure" : {},
-    "Off" : {},
-    "OK" : {},
-    "On for the next key" : {},
-    "On the Computer" : {},
-    "On this network" : {},
-    "On This Network" : {},
-    "On-Screen Input" : {},
-    "Open Settings" : {},
-    "Open Without Connecting" : {},
-    "Opens Files" : {},
-    "Opens this folder" : {},
-    "Option" : {},
-    "Optional" : {},
-    "Other Window" : {},
-    "Page Down" : {},
-    "Page Up" : {},
-    "Passphrase" : {},
-    "Password" : {},
-    "Password Security" : {},
-    "Password…" : {},
-    "Paste" : {},
-    "Paste Passwords" : {},
-    "Pastes the clipboard. Press and hold to paste a password" : {},
-    "pause" : {},
-    "Pause" : {},
-    "pg dn" : {},
-    "pg up" : {},
-    "Play Sound" : {},
-    "Plays the computer’s sound on this device in High Performance mode." : {},
-    "Port" : {},
-    "Press and hold for more ways to paste." : {},
-    "Print Screen" : {},
-    "Private Key" : {},
-    "Progress" : {},
-    "Protected by a passphrase" : {},
-    "prt sc" : {},
-    "Quality" : {},
-    "Reconnect" : {},
-    "Reconnecting…" : {},
-    "Redraw" : {},
-    "Refresh" : {},
-    "Remember Password" : {},
-    "Remember This Server" : {},
-    "Remote Display" : {},
-    "Remote Display, %@" : {},
-    "Remote ID" : {},
-    "Remote Login must be turned on at “%@”." : {},
-    "Remove the VPN?" : {},
-    "Remove VPN" : {},
-    "Required" : {},
-    "Resizing the display" : {},
-    "Retina" : {},
-    "Right Arrow" : {},
-    "Same as Address" : {},
-    "Same as Server" : {},
-    "Same as Sign In" : {},
-    "Save" : {},
-    "Save This Computer" : {},
-    "Saved" : {},
-    "Saved to Files" : {},
-    "Scale to Fit" : {},
-    "scr lk" : {},
-    "Screen Sharing failed. This password is for a VNC connection and isn’t saved." : {},
-    "Screen sharing travels inside an encrypted SSH connection. High Performance mode and audio are turned off." : {},
-    "Scroll Lock" : {},
-    "Secondary Display" : {},
-    "Secondary Display Position" : {},
-    "Send File" : {},
-    "Send Files…" : {},
-    "Sent" : {},
-    "Server" : {},
-    "Session" : {},
-    "Session Ended" : {},
-    "Setting Up a Mac" : {},
-    "Settings" : {},
-    "Settings…" : {},
-    "Share" : {},
-    "Share Clipboard" : {},
-    "Shared Secret" : {},
-    "Shift" : {},
-    "Show" : {},
-    "Show Controls" : {},
-    "Show Other Display in New Window" : {},
-    "Showing on External Display" : {},
-    "Shows or hides the on-screen input. Press and hold to choose input type" : {},
-    "Sign In" : {},
-    "Sign In over SSH" : {},
-    "Sign in to files on “%@” over SSH" : {},
-    "Sign in to the SSH server “%@”" : {},
-    "Sign In to Use Files" : {},
-    "Sign in to “%@”" : {},
-    "Sign Out" : {},
-    "Signing in over SSH…" : {},
-    "Simulated fold" : {},
-    "Slow" : {},
-    "Someone could be intercepting the connection. Don’t continue unless you know why the key changed." : {},
-    "SSH Key" : {},
-    "SSH Keys" : {},
-    "SSH Keys…" : {},
-    "SSH Password" : {},
-    "SSH Port" : {},
-    "SSH Server" : {},
-    "SSH servers you choose to remember appear here." : {},
-    "SSH Tunnel" : {},
-    "SSH User Name" : {},
-    "Stay Connected in Background" : {},
-    "Step %lld: %@" : {},
-    "Storage" : {},
-    "Store in Secure Enclave" : {},
-    "Strength" : {},
-    "Switches between touching the screen directly and using it as a trackpad" : {},
-    "Switches the lower screen between the trackpad and the Mac keyboard" : {},
-    "tab" : {},
-    "Tab" : {},
-    "Tap + to add a new remote connection." : {},
-    "Tap for the next key, tap again to lock" : {},
-    "That passphrase didn’t unlock the key." : {},
-    "The connection to “%@” was interrupted." : {},
-    "The key couldn’t be changed." : {},
-    "The key is stored in the Secure Enclave. It can’t be backed up, moved or restored in any way: if this device is lost, erased or replaced, the key is gone." : {},
-    "The user name or password is incorrect." : {},
-    "This folder is empty." : {},
-    "This Server’s Identity Has Changed" : {},
-    "This session is no longer open." : {},
-    "Through an SSH Tunnel" : {},
-    "To sign in with a key, add its public key to ~/.ssh/authorized_keys on the computer." : {},
-    "Touch Mode" : {},
-    "Trackpad" : {},
-    "Trackpad Speed" : {},
-    "Transfer finished" : {},
-    "Transfers" : {},
-    "Trust" : {},
-    "Try Again" : {},
-    "Type" : {},
-    "Up Arrow" : {},
-    "Upload" : {},
-    "Use SSH Tunnel" : {},
-    "Use this screen as a trackpad." : {},
-    "Use VPN" : {},
-    "User Name" : {},
-    "Verify Server" : {},
-    "Version" : {},
-    "View" : {},
-    "View Only" : {},
-    "VPN" : {},
-    "Waiting for the first picture" : {},
-    "Waiting…" : {},
-    "Warning" : {},
-    "Wi-Fi Network" : {},
-    "Works like a Mac trackpad." : {},
-    "“%@” couldn’t be read." : {}
+    "" : {
+      "shouldTranslate" : false
+    },
+    "%@  %@" : {
+      "shouldTranslate" : false
+    },
+    "%@ declined your request to share the display." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hat deine Anfrage zur Freigabe des Bildschirms abgelehnt."
+          }
+        }
+      }
+    },
+    "%@ is using this computer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ verwendet diesen Computer"
+          }
+        }
+      }
+    },
+    "%@, Invalid" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, ungültig"
+          }
+        }
+      }
+    },
+    "%@, let go to copy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, zum Kopieren loslassen"
+          }
+        }
+      }
+    },
+    "%lld Items" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Objekte"
+          }
+        }
+      }
+    },
+    "%lld transfers failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Übertragungen fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "%lld transfers finished" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Übertragungen abgeschlossen"
+          }
+        }
+      }
+    },
+    "%lld transfers, %@ done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Übertragungen, %@ fertig"
+          }
+        }
+      }
+    },
+    "1 transfer failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Übertragung fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "1 transfer, %@ done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Übertragung, %@ fertig"
+          }
+        }
+      }
+    },
+    "22" : {
+      "shouldTranslate" : false
+    },
+    "5900" : {
+      "shouldTranslate" : false
+    },
+    "About" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info"
+          }
+        }
+      }
+    },
+    "About Dragging Files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über das Bewegen von Dateien"
+          }
+        }
+      }
+    },
+    "Accepted %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akzeptiert am %@"
+          }
+        }
+      }
+    },
+    "Actual Size" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Originalgröße"
+          }
+        }
+      }
+    },
+    "Adaptive" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angepasst"
+          }
+        }
+      }
+    },
+    "Adaptive Quality" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angepasste Qualität"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzufügen"
+          }
+        }
+      }
+    },
+    "Add a Computer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computer hinzufügen"
+          }
+        }
+      }
+    },
+    "Add Computer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computer hinzufügen"
+          }
+        }
+      }
+    },
+    "Add Current Network" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuelles Netzwerk hinzufügen"
+          }
+        }
+      }
+    },
+    "Add Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel hinzufügen"
+          }
+        }
+      }
+    },
+    "Add Other Network" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anderes Netzwerk hinzufügen"
+          }
+        }
+      }
+    },
+    "Add VPN" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VPN hinzufügen"
+          }
+        }
+      }
+    },
+    "Address" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse"
+          }
+        }
+      }
+    },
+    "Add…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzufügen …"
+          }
+        }
+      }
+    },
+    "Ask Every Time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedes Mal fragen"
+          }
+        }
+      }
+    },
+    "Audio and Clipboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio und Zwischenablage"
+          }
+        }
+      }
+    },
+    "Browse the Mac’s Files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien auf dem Mac durchsuchen"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        }
+      }
+    },
+    "Cancel Connection" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung abbrechen"
+          }
+        }
+      }
+    },
+    "Cancel Transfer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übertragung abbrechen"
+          }
+        }
+      }
+    },
+    "Cancelled" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgebrochen"
+          }
+        }
+      }
+    },
+    "caps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⇪"
+          }
+        }
+      }
+    },
+    "Caps Lock" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feststelltaste"
+          }
+        }
+      }
+    },
+    "Carry the files here and let go to copy them to this %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewege die Dateien hierher und lasse sie los, um sie auf dieses %@ zu kopieren."
+          }
+        }
+      }
+    },
+    "Check that the fingerprint matches the one shown on the computer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überprüfe, ob der Fingerabdruck mit dem übereinstimmt, der auf dem Computer angezeigt wird."
+          }
+        }
+      }
+    },
+    "Choose a display under View in the session." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle in der Sitzung unter „Darstellung“ ein Display aus."
+          }
+        }
+      }
+    },
+    "Choose File…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei auswählen …"
+          }
+        }
+      }
+    },
+    "Choose How to Connect" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindungsart auswählen"
+          }
+        }
+      }
+    },
+    "clear" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "clear"
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen"
+          }
+        }
+      }
+    },
+    "Clipboard Sharing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geteilte Zwischenablage"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        }
+      }
+    },
+    "Command" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Command-Taste"
+          }
+        }
+      }
+    },
+    "Computers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computer"
+          }
+        }
+      }
+    },
+    "Computers on This Network" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computer in diesem Netzwerk"
+          }
+        }
+      }
+    },
+    "Computer’s Displays" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Displays des Computers"
+          }
+        }
+      }
+    },
+    "Connect" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinden"
+          }
+        }
+      }
+    },
+    "Connect Anyway" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trotzdem verbinden"
+          }
+        }
+      }
+    },
+    "Connect at Launch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Öffnen verbinden"
+          }
+        }
+      }
+    },
+    "Connected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbunden"
+          }
+        }
+      }
+    },
+    "Connected %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt verbunden: %@"
+          }
+        }
+      }
+    },
+    "Connecting" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinden"
+          }
+        }
+      }
+    },
+    "Connecting to “%@”" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung mit „%@“ wird hergestellt"
+          }
+        }
+      }
+    },
+    "Connecting…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinden …"
+          }
+        }
+      }
+    },
+    "Connection" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung"
+          }
+        }
+      }
+    },
+    "Connection Progress" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindungsfortschritt"
+          }
+        }
+      }
+    },
+    "Connects to this computer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stellt eine Verbindung zu diesem Computer her"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortfahren"
+          }
+        }
+      }
+    },
+    "Control" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Control-Taste"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiert"
+          }
+        }
+      }
+    },
+    "Copy Public Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffentlichen Schlüssel kopieren"
+          }
+        }
+      }
+    },
+    "Copy to %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf %@ kopieren"
+          }
+        }
+      }
+    },
+    "Couldn’t Delete File" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei konnte nicht gelöscht werden"
+          }
+        }
+      }
+    },
+    "Couldn’t Reach Files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien konnten nicht erreicht werden"
+          }
+        }
+      }
+    },
+    "Couldn’t Send File" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei konnte nicht gesendet werden"
+          }
+        }
+      }
+    },
+    "Create" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erstellen"
+          }
+        }
+      }
+    },
+    "Curtain Mode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modus „Vorhang“"
+          }
+        }
+      }
+    },
+    "Default Input" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standardeingabe"
+          }
+        }
+      }
+    },
+    "del" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "entf"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen"
+          }
+        }
+      }
+    },
+    "Delete Computer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computer löschen"
+          }
+        }
+      }
+    },
+    "Delete this computer?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Computer löschen?"
+          }
+        }
+      }
+    },
+    "Delete “%@”?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ löschen?"
+          }
+        }
+      }
+    },
+    "Direct Connection, Encrypted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direkte Verbindung, verschlüsselt"
+          }
+        }
+      }
+    },
+    "Direct Input" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direkte Eingabe"
+          }
+        }
+      }
+    },
+    "Discard Changes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderungen verwerfen"
+          }
+        }
+      }
+    },
+    "Discard your changes?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderungen verwerfen?"
+          }
+        }
+      }
+    },
+    "Disconnect" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trennen"
+          }
+        }
+      }
+    },
+    "Dismiss" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        }
+      }
+    },
+    "Display" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        }
+      }
+    },
+    "Down Arrow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfeil nach unten"
+          }
+        }
+      }
+    },
+    "Download" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download"
+          }
+        }
+      }
+    },
+    "Downloads this file" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lädt diese Datei"
+          }
+        }
+      }
+    },
+    "Duplicate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplizieren"
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeiten"
+          }
+        }
+      }
+    },
+    "Edit VPN" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VPN bearbeiten"
+          }
+        }
+      }
+    },
+    "Enclosing Folder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übergeordneter Ordner"
+          }
+        }
+      }
+    },
+    "end" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ende"
+          }
+        }
+      }
+    },
+    "End" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ende"
+          }
+        }
+      }
+    },
+    "enter" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "enter"
+          }
+        }
+      }
+    },
+    "Enter the passphrase for the key “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib die Passphrase für den Schlüssel „%@“ ein."
+          }
+        }
+      }
+    },
+    "esc" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "esc"
+          }
+        }
+      }
+    },
+    "Escape" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escape"
+          }
+        }
+      }
+    },
+    "Except on These Wi-Fi Networks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Außer in diesen WLANs"
+          }
+        }
+      }
+    },
+    "Exit Full Screen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vollbildmodus aus"
+          }
+        }
+      }
+    },
+    "External Display" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Externes Display"
+          }
+        }
+      }
+    },
+    "F1–F12" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "F1–F12"
+          }
+        }
+      }
+    },
+    "Fast" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnell"
+          }
+        }
+      }
+    },
+    "File Transfers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateiübertragungen"
+          }
+        }
+      }
+    },
+    "Files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien"
+          }
+        }
+      }
+    },
+    "Files are being dragged on the remote computer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf dem entfernten Computer werden Dateien bewegt."
+          }
+        }
+      }
+    },
+    "Files Aren’t Available" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien nicht verfügbar"
+          }
+        }
+      }
+    },
+    "Files go to the Downloads folder on “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien werden im Ordner „Downloads“ auf „%@“ abgelegt."
+          }
+        }
+      }
+    },
+    "Files…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien …"
+          }
+        }
+      }
+    },
+    "Fingerprint" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fingerabdruck"
+          }
+        }
+      }
+    },
+    "Fingerprint You Trusted Before" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bisheriger Fingerabdruck"
+          }
+        }
+      }
+    },
+    "First Connection to This Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erste Verbindung zu diesem Server"
+          }
+        }
+      }
+    },
+    "Fit This Device" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An dieses Gerät anpassen"
+          }
+        }
+      }
+    },
+    "Fit This Device makes a display the size of this screen in High Performance mode." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„An dieses Gerät anpassen“ erstellt im Modus „Hochleistung“ ein Display in der Größe dieses Bildschirms."
+          }
+        }
+      }
+    },
+    "Folder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner"
+          }
+        }
+      }
+    },
+    "Forward Delete" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorwärts löschen"
+          }
+        }
+      }
+    },
+    "From Clipboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus Zwischenablage"
+          }
+        }
+      }
+    },
+    "Full" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoch"
+          }
+        }
+      }
+    },
+    "Full Quality" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hohe Qualität"
+          }
+        }
+      }
+    },
+    "Full Screen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vollbild"
+          }
+        }
+      }
+    },
+    "Function" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fn-Taste"
+          }
+        }
+      }
+    },
+    "Function Keys" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funktionstasten"
+          }
+        }
+      }
+    },
+    "Group Name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppenname"
+          }
+        }
+      }
+    },
+    "HDR" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HDR"
+          }
+        }
+      }
+    },
+    "Hide Controls" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuerelemente ausblenden"
+          }
+        }
+      }
+    },
+    "Hide Keyboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tastatur ausblenden"
+          }
+        }
+      }
+    },
+    "High Dynamic Range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hochkontrastbild"
+          }
+        }
+      }
+    },
+    "home" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pos1"
+          }
+        }
+      }
+    },
+    "Home" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pos1"
+          }
+        }
+      }
+    },
+    "Host name or IP Address" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hostname oder IP-Adresse"
+          }
+        }
+      }
+    },
+    "How to Turn On Screen Sharing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfe zur Bildschirmfreigabe"
+          }
+        }
+      }
+    },
+    "If iOS quits iRemote in the background, the VPN stays on." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn iOS iRemote im Hintergrund beendet, bleibt das VPN aktiv."
+          }
+        }
+      }
+    },
+    "Import" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importieren"
+          }
+        }
+      }
+    },
+    "Import Existing Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorhandenen Schlüssel importieren"
+          }
+        }
+      }
+    },
+    "Import Profile…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil importieren …"
+          }
+        }
+      }
+    },
+    "Import SSH Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import"
+          }
+        }
+      }
+    },
+    "Include in Encrypted Backups" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In verschlüsselte Backups aufnehmen"
+          }
+        }
+      }
+    },
+    "Include in iCloud Keychain" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In iCloud-Schlüsselbund aufnehmen"
+          }
+        }
+      }
+    },
+    "Input" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingabe"
+          }
+        }
+      }
+    },
+    "ins" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "einfg"
+          }
+        }
+      }
+    },
+    "Insert (Help on a Mac)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einfügen („Hilfe“ auf einem Mac)"
+          }
+        }
+      }
+    },
+    "iRemote is free software under the GNU General Public License, version 3 or later. It comes with no warranty." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iRemote ist freie Software unter der GNU General Public License, Version 3 oder neuer. Es wird keine Gewährleistung übernommen."
+          }
+        }
+      }
+    },
+    "iRemote needs it to find computers near you." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iRemote benötigt ihn, um Computer in deiner Nähe zu finden."
+          }
+        }
+      }
+    },
+    "Keep Editing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter bearbeiten"
+          }
+        }
+      }
+    },
+    "Key Passphrase" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passphrase des Schlüssels"
+          }
+        }
+      }
+    },
+    "Key Type" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüsseltyp"
+          }
+        }
+      }
+    },
+    "Keyboard Shortcuts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tastenkürzel"
+          }
+        }
+      }
+    },
+    "keypad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock"
+          }
+        }
+      }
+    },
+    "Keypad 0" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock 0"
+          }
+        }
+      }
+    },
+    "Keypad 1" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock 1"
+          }
+        }
+      }
+    },
+    "Keypad 2" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock 2"
+          }
+        }
+      }
+    },
+    "Keypad 3" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock 3"
+          }
+        }
+      }
+    },
+    "Keypad 4" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock 4"
+          }
+        }
+      }
+    },
+    "Keypad 5" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock 5"
+          }
+        }
+      }
+    },
+    "Keypad 6" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock 6"
+          }
+        }
+      }
+    },
+    "Keypad 7" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock 7"
+          }
+        }
+      }
+    },
+    "Keypad 8" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock 8"
+          }
+        }
+      }
+    },
+    "Keypad 9" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock 9"
+          }
+        }
+      }
+    },
+    "Keypad Clear (Num Lock)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock Löschen (Num Lock)"
+          }
+        }
+      }
+    },
+    "Keypad Decimal Point" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock Dezimaltrennzeichen"
+          }
+        }
+      }
+    },
+    "Keypad Divide" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock Geteilt"
+          }
+        }
+      }
+    },
+    "Keypad Enter" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock Eingabe"
+          }
+        }
+      }
+    },
+    "Keypad Equals" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock Gleich"
+          }
+        }
+      }
+    },
+    "Keypad Minus" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock Minus"
+          }
+        }
+      }
+    },
+    "Keypad Multiply" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock Mal"
+          }
+        }
+      }
+    },
+    "Keypad Plus" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziffernblock Plus"
+          }
+        }
+      }
+    },
+    "Keys" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel"
+          }
+        }
+      }
+    },
+    "Known Hosts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekannte Hosts"
+          }
+        }
+      }
+    },
+    "Left Arrow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfeil nach links"
+          }
+        }
+      }
+    },
+    "Licences" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lizenzen"
+          }
+        }
+      }
+    },
+    "Local ID" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokale ID"
+          }
+        }
+      }
+    },
+    "Local Network Access Is Off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugriff auf lokales Netzwerk ist aus"
+          }
+        }
+      }
+    },
+    "Locked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesperrt"
+          }
+        }
+      }
+    },
+    "Login Password" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmeldepasswort"
+          }
+        }
+      }
+    },
+    "Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac"
+          }
+        }
+      }
+    },
+    "Manage SSH Keys" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Schlüssel verwalten"
+          }
+        }
+      }
+    },
+    "menu" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "menü"
+          }
+        }
+      }
+    },
+    "Menu" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menü"
+          }
+        }
+      }
+    },
+    "Mode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modus"
+          }
+        }
+      }
+    },
+    "Modifier Keys" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sondertasten"
+          }
+        }
+      }
+    },
+    "more" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mehr"
+          }
+        }
+      }
+    },
+    "More" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr"
+          }
+        }
+      }
+    },
+    "More Keys" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere Tasten"
+          }
+        }
+      }
+    },
+    "Mute Sound" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton stummschalten"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Natural Scrolling" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natürliches Scrollen"
+          }
+        }
+      }
+    },
+    "Network Name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netzwerkname"
+          }
+        }
+      }
+    },
+    "Never connected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nie verbunden"
+          }
+        }
+      }
+    },
+    "New Clipboard Contents" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Inhalt der Zwischenablage"
+          }
+        }
+      }
+    },
+    "New Computer…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Computer …"
+          }
+        }
+      }
+    },
+    "New Contents" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Inhalt"
+          }
+        }
+      }
+    },
+    "New Fingerprint" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Fingerabdruck"
+          }
+        }
+      }
+    },
+    "New Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Schlüssel"
+          }
+        }
+      }
+    },
+    "New SSH Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu"
+          }
+        }
+      }
+    },
+    "No Computers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Computer"
+          }
+        }
+      }
+    },
+    "No Display to Show" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Display zum Anzeigen"
+          }
+        }
+      }
+    },
+    "No Known Hosts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine bekannten Hosts"
+          }
+        }
+      }
+    },
+    "No Macs discovered on the network. To add one manually, tap +." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Netzwerk wurden keine Macs gefunden. Tippe auf „+“, um einen manuell hinzuzufügen."
+          }
+        }
+      }
+    },
+    "No Sound" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Ton"
+          }
+        }
+      }
+    },
+    "No SSH Keys" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine SSH-Schlüssel"
+          }
+        }
+      }
+    },
+    "None" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne"
+          }
+        }
+      }
+    },
+    "Not Secure" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht sicher"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "On for the next key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein für die nächste Taste"
+          }
+        }
+      }
+    },
+    "On the Computer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf dem Computer"
+          }
+        }
+      }
+    },
+    "On this network" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In diesem Netzwerk"
+          }
+        }
+      }
+    },
+    "On This Network" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In diesem Netzwerk"
+          }
+        }
+      }
+    },
+    "On-Screen Input" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirmeingabe"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen öffnen"
+          }
+        }
+      }
+    },
+    "Open Without Connecting" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnen, ohne zu verbinden"
+          }
+        }
+      }
+    },
+    "Opens Files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet „Dateien“"
+          }
+        }
+      }
+    },
+    "Opens this folder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet diesen Ordner"
+          }
+        }
+      }
+    },
+    "Option" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Option-Taste"
+          }
+        }
+      }
+    },
+    "Optional" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional"
+          }
+        }
+      }
+    },
+    "Other Window" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anderes Fenster"
+          }
+        }
+      }
+    },
+    "Page Down" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite nach unten"
+          }
+        }
+      }
+    },
+    "Page Up" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite nach oben"
+          }
+        }
+      }
+    },
+    "Passphrase" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passphrase"
+          }
+        }
+      }
+    },
+    "Password" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort"
+          }
+        }
+      }
+    },
+    "Password Security" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwortsicherheit"
+          }
+        }
+      }
+    },
+    "Password…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort …"
+          }
+        }
+      }
+    },
+    "Paste" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einsetzen"
+          }
+        }
+      }
+    },
+    "Paste Passwords" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwörter einsetzen"
+          }
+        }
+      }
+    },
+    "Pastes the clipboard. Press and hold to paste a password" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setzt die Zwischenablage ein. Lege den Finger darauf, um ein Passwort einzusetzen."
+          }
+        }
+      }
+    },
+    "pause" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pause"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        }
+      }
+    },
+    "pg dn" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bild↓"
+          }
+        }
+      }
+    },
+    "pg up" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bild↑"
+          }
+        }
+      }
+    },
+    "Play Sound" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton wiedergeben"
+          }
+        }
+      }
+    },
+    "Plays the computer’s sound on this device in High Performance mode." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gibt den Ton des Computers im Modus „Hochleistung“ auf diesem Gerät wieder."
+          }
+        }
+      }
+    },
+    "Port" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Port"
+          }
+        }
+      }
+    },
+    "Press and hold for more ways to paste." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lege den Finger darauf, um weitere Möglichkeiten zum Einsetzen anzuzeigen."
+          }
+        }
+      }
+    },
+    "Print Screen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drucken"
+          }
+        }
+      }
+    },
+    "Private Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privater Schlüssel"
+          }
+        }
+      }
+    },
+    "Progress" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortschritt"
+          }
+        }
+      }
+    },
+    "Protected by a passphrase" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durch eine Passphrase geschützt"
+          }
+        }
+      }
+    },
+    "prt sc" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "druck"
+          }
+        }
+      }
+    },
+    "Quality" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualität"
+          }
+        }
+      }
+    },
+    "Reconnect" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut verbinden"
+          }
+        }
+      }
+    },
+    "Reconnecting…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut verbinden …"
+          }
+        }
+      }
+    },
+    "Redraw" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu zeichnen"
+          }
+        }
+      }
+    },
+    "Refresh" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualisieren"
+          }
+        }
+      }
+    },
+    "Remember Password" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort merken"
+          }
+        }
+      }
+    },
+    "Remember This Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Server merken"
+          }
+        }
+      }
+    },
+    "Remote Display" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entferntes Display"
+          }
+        }
+      }
+    },
+    "Remote Display, %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entferntes Display, %@"
+          }
+        }
+      }
+    },
+    "Remote ID" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernte ID"
+          }
+        }
+      }
+    },
+    "Remote Login must be turned on at “%@”." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf „%@“ muss „Entfernte Anmeldung“ aktiviert sein."
+          }
+        }
+      }
+    },
+    "Remove the VPN?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VPN entfernen?"
+          }
+        }
+      }
+    },
+    "Remove VPN" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VPN entfernen"
+          }
+        }
+      }
+    },
+    "Required" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erforderlich"
+          }
+        }
+      }
+    },
+    "Resizing the display" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größe des Displays wird geändert"
+          }
+        }
+      }
+    },
+    "Retina" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retina"
+          }
+        }
+      }
+    },
+    "Right Arrow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfeil nach rechts"
+          }
+        }
+      }
+    },
+    "Same as Address" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie Adresse"
+          }
+        }
+      }
+    },
+    "Same as Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie Server"
+          }
+        }
+      }
+    },
+    "Same as Sign In" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie Anmeldung"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichern"
+          }
+        }
+      }
+    },
+    "Save This Computer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Computer sichern"
+          }
+        }
+      }
+    },
+    "Saved" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesichert"
+          }
+        }
+      }
+    },
+    "Saved to Files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In „Dateien“ gesichert"
+          }
+        }
+      }
+    },
+    "Scale to Fit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größe anpassen"
+          }
+        }
+      }
+    },
+    "scr lk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rollen"
+          }
+        }
+      }
+    },
+    "Screen Sharing failed. This password is for a VNC connection and isn’t saved." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Bildschirmfreigabe ist fehlgeschlagen. Dieses Passwort gilt für eine VNC-Verbindung und wird nicht gesichert."
+          }
+        }
+      }
+    },
+    "Screen sharing travels inside an encrypted SSH connection. High Performance mode and audio are turned off." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Bildschirmfreigabe läuft über eine verschlüsselte SSH-Verbindung. Der Modus „Hochleistung“ und Audio sind deaktiviert."
+          }
+        }
+      }
+    },
+    "Scroll Lock" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rollen"
+          }
+        }
+      }
+    },
+    "Secondary Display" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zweites Display"
+          }
+        }
+      }
+    },
+    "Secondary Display Position" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position des zweiten Displays"
+          }
+        }
+      }
+    },
+    "Send File" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei senden"
+          }
+        }
+      }
+    },
+    "Send Files…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien senden …"
+          }
+        }
+      }
+    },
+    "Sent" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesendet"
+          }
+        }
+      }
+    },
+    "Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server"
+          }
+        }
+      }
+    },
+    "Session" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sitzung"
+          }
+        }
+      }
+    },
+    "Session Ended" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sitzung beendet"
+          }
+        }
+      }
+    },
+    "Setting Up a Mac" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac einrichten"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen …"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen"
+          }
+        }
+      }
+    },
+    "Share Clipboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwischenablage teilen"
+          }
+        }
+      }
+    },
+    "Shared Secret" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shared Secret"
+          }
+        }
+      }
+    },
+    "Shift" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umschalttaste"
+          }
+        }
+      }
+    },
+    "Show" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anzeigen"
+          }
+        }
+      }
+    },
+    "Show Controls" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuerelemente einblenden"
+          }
+        }
+      }
+    },
+    "Show Other Display in New Window" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anderes Display in neuem Fenster anzeigen"
+          }
+        }
+      }
+    },
+    "Showing on External Display" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anzeige auf externem Display"
+          }
+        }
+      }
+    },
+    "Shows or hides the on-screen input. Press and hold to choose input type" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blendet die Bildschirmeingabe ein oder aus. Lege den Finger darauf, um die Eingabeart auszuwählen."
+          }
+        }
+      }
+    },
+    "Sign In" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmelden"
+          }
+        }
+      }
+    },
+    "Sign In over SSH" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über SSH anmelden"
+          }
+        }
+      }
+    },
+    "Sign in to files on “%@” over SSH" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Dateien auf „%@“ über SSH anmelden"
+          }
+        }
+      }
+    },
+    "Sign in to the SSH server “%@”" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim SSH-Server „%@“ anmelden"
+          }
+        }
+      }
+    },
+    "Sign In to Use Files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Verwenden von Dateien anmelden"
+          }
+        }
+      }
+    },
+    "Sign in to “%@”" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei „%@“ anmelden"
+          }
+        }
+      }
+    },
+    "Sign Out" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abmelden"
+          }
+        }
+      }
+    },
+    "Signing in over SSH…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über SSH anmelden …"
+          }
+        }
+      }
+    },
+    "Simulated fold" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulierter Falz"
+          }
+        }
+      }
+    },
+    "Slow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langsam"
+          }
+        }
+      }
+    },
+    "Someone could be intercepting the connection. Don’t continue unless you know why the key changed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Möglicherweise wird die Verbindung abgefangen. Fahre nur fort, wenn du weißt, warum sich der Schlüssel geändert hat."
+          }
+        }
+      }
+    },
+    "SSH Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Schlüssel"
+          }
+        }
+      }
+    },
+    "SSH Keys" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Schlüssel"
+          }
+        }
+      }
+    },
+    "SSH Keys…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Schlüssel …"
+          }
+        }
+      }
+    },
+    "SSH Password" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Passwort"
+          }
+        }
+      }
+    },
+    "SSH Port" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Port"
+          }
+        }
+      }
+    },
+    "SSH Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Server"
+          }
+        }
+      }
+    },
+    "SSH servers you choose to remember appear here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier erscheinen SSH-Server, die du dir merken lässt."
+          }
+        }
+      }
+    },
+    "SSH Tunnel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Tunnel"
+          }
+        }
+      }
+    },
+    "SSH User Name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Benutzername"
+          }
+        }
+      }
+    },
+    "Stay Connected in Background" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Hintergrund verbunden bleiben"
+          }
+        }
+      }
+    },
+    "Step %lld: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritt %lld: %@"
+          }
+        }
+      }
+    },
+    "Storage" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicherort"
+          }
+        }
+      }
+    },
+    "Store in Secure Enclave" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der Secure Enclave sichern"
+          }
+        }
+      }
+    },
+    "Strength" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stärke"
+          }
+        }
+      }
+    },
+    "Switches between touching the screen directly and using it as a trackpad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wechselt zwischen direktem Berühren des Bildschirms und seiner Verwendung als Trackpad."
+          }
+        }
+      }
+    },
+    "Switches the lower screen between the trackpad and the Mac keyboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wechselt auf dem unteren Bildschirm zwischen Trackpad und Mac-Tastatur."
+          }
+        }
+      }
+    },
+    "tab" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tab"
+          }
+        }
+      }
+    },
+    "Tab" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabulator"
+          }
+        }
+      }
+    },
+    "Tap + to add a new remote connection." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf „+“, um eine neue entfernte Verbindung hinzuzufügen."
+          }
+        }
+      }
+    },
+    "Tap for the next key, tap again to lock" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe für die nächste Taste, tippe erneut zum Feststellen."
+          }
+        }
+      }
+    },
+    "That passphrase didn’t unlock the key." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Schlüssel konnte mit dieser Passphrase nicht entsperrt werden."
+          }
+        }
+      }
+    },
+    "The connection to “%@” was interrupted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindung zu „%@“ wurde unterbrochen."
+          }
+        }
+      }
+    },
+    "The key couldn’t be changed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Schlüssel konnte nicht geändert werden."
+          }
+        }
+      }
+    },
+    "The key is stored in the Secure Enclave. It can’t be backed up, moved or restored in any way: if this device is lost, erased or replaced, the key is gone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Schlüssel wird in der Secure Enclave gesichert. Er kann nicht in Backups aufgenommen, übertragen oder wiederhergestellt werden: Wenn dieses Gerät verloren geht, gelöscht oder ersetzt wird, ist der Schlüssel verloren."
+          }
+        }
+      }
+    },
+    "The user name or password is incorrect." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzername oder Passwort ist falsch."
+          }
+        }
+      }
+    },
+    "This folder is empty." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Ordner ist leer."
+          }
+        }
+      }
+    },
+    "This Server’s Identity Has Changed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Identität dieses Servers hat sich geändert"
+          }
+        }
+      }
+    },
+    "This session is no longer open." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Sitzung ist nicht mehr geöffnet."
+          }
+        }
+      }
+    },
+    "Through an SSH Tunnel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über einen SSH-Tunnel"
+          }
+        }
+      }
+    },
+    "To sign in with a key, add its public key to ~/.ssh/authorized_keys on the computer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um dich mit einem Schlüssel anzumelden, füge seinen öffentlichen Schlüssel auf dem Computer zu ~/.ssh/authorized_keys hinzu."
+          }
+        }
+      }
+    },
+    "Touch Mode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touch-Modus"
+          }
+        }
+      }
+    },
+    "Trackpad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trackpad"
+          }
+        }
+      }
+    },
+    "Trackpad Speed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trackpad-Geschwindigkeit"
+          }
+        }
+      }
+    },
+    "Transfer finished" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übertragung abgeschlossen"
+          }
+        }
+      }
+    },
+    "Transfers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übertragungen"
+          }
+        }
+      }
+    },
+    "Trust" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertrauen"
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        }
+      }
+    },
+    "Type" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typ"
+          }
+        }
+      }
+    },
+    "Up Arrow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pfeil nach oben"
+          }
+        }
+      }
+    },
+    "Upload" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upload"
+          }
+        }
+      }
+    },
+    "Use SSH Tunnel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSH-Tunnel verwenden"
+          }
+        }
+      }
+    },
+    "Use this screen as a trackpad." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende diesen Bildschirm als Trackpad."
+          }
+        }
+      }
+    },
+    "Use VPN" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VPN verwenden"
+          }
+        }
+      }
+    },
+    "User Name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzername"
+          }
+        }
+      }
+    },
+    "Verify Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server überprüfen"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        }
+      }
+    },
+    "View" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darstellung"
+          }
+        }
+      }
+    },
+    "View Only" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur beobachten"
+          }
+        }
+      }
+    },
+    "VPN" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VPN"
+          }
+        }
+      }
+    },
+    "Waiting for the first picture" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf das erste Bild warten"
+          }
+        }
+      }
+    },
+    "Waiting…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten …"
+          }
+        }
+      }
+    },
+    "Warning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warnung"
+          }
+        }
+      }
+    },
+    "Wi-Fi Network" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WLAN"
+          }
+        }
+      }
+    },
+    "Works like a Mac trackpad." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funktioniert wie ein Mac-Trackpad."
+          }
+        }
+      }
+    },
+    "“%@” couldn’t be read." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ konnte nicht gelesen werden."
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }
