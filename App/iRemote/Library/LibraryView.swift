@@ -17,9 +17,7 @@ struct LibraryView: View {
     @State private var pendingDeletion: LibraryModel.Item?
     @State private var showsSettings = false
     @State private var showsSSHKeys = false
-    @State private var showsSupport = false
     private let addComputerTip = AddComputerTip()
-    private let supportTip = SupportTip()
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
     @Environment(\.scenePhase) private var scenePhase
@@ -32,7 +30,7 @@ struct LibraryView: View {
 
     /// The library itself is what the person sees: no session and no sheet is over it.
     private var isInFront: Bool {
-        sessions.presented == nil && editor == nil && helpTopic == nil && !showsSettings && !showsSSHKeys && !showsSupport
+        sessions.presented == nil && editor == nil && helpTopic == nil && !showsSettings && !showsSSHKeys
     }
 
     var body: some View {
@@ -66,9 +64,6 @@ struct LibraryView: View {
         }
         .sheet(isPresented: $showsSSHKeys) {
             SSHKeysView(store: environment.sshKeys, hostKeys: environment.hostKeys, owner: environment.owner)
-        }
-        .sheet(isPresented: $showsSupport) {
-            SupportSheet(support: support)
         }
         .fullScreenCover(item: $sessions.presented) { session in
             SessionScreen(session: session)
@@ -108,8 +103,7 @@ struct LibraryView: View {
                 lookAgain: { Task { await library.refreshDiscovery() } },
                 showSettings: { BarButtonTipPresenter.dismissShown { showsSettings = true } },
                 showSSHKeys: { BarButtonTipPresenter.dismissShown { showsSSHKeys = true } },
-                showHelp: { BarButtonTipPresenter.dismissShown { helpTopic = .enableScreenSharing } },
-                showSupport: showSupport
+                showHelp: { BarButtonTipPresenter.dismissShown { helpTopic = .enableScreenSharing } }
             ) : nil
         }
     }
@@ -119,21 +113,6 @@ struct LibraryView: View {
     private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                if support.isDonationDue {
-                    TipView(supportTip) { action in
-                        switch action.id {
-                        case SupportTip.open: showSupport()
-                        case SupportTip.notNow: support.donationPostponed()
-                        case SupportTip.never: support.donationSettled()
-                        default: break
-                        }
-                    }
-                    .tipViewStyle(ProminentActionTipStyle())
-                    // A card, not a banner, where the library is wide.
-                    .frame(maxWidth: 480)
-                    .accessibilityElement(children: .contain)
-                    .accessibilityIdentifier("support-tip")
-                }
                 if !library.isEmpty {
                     cardGrid {
                         ForEach(library.items) { item in
@@ -259,11 +238,6 @@ struct LibraryView: View {
         ToolbarItem(placement: .secondaryAction) {
             Button("SSH Keys", systemImage: "key") { BarButtonTipPresenter.dismissShown { showsSSHKeys = true } }
         }
-        ToolbarItem(placement: .secondaryAction) {
-            Section {
-                Button("Support Us", systemImage: "heart", action: showSupport)
-            }
-        }
     }
 
     @ViewBuilder
@@ -273,12 +247,6 @@ struct LibraryView: View {
         Button("Duplicate", systemImage: "plus.square.on.square") { library.duplicate(item.id) }
         Divider()
         Button("Delete", systemImage: "trash", role: .destructive) { BarButtonTipPresenter.dismissShown { pendingDeletion = item } }
-    }
-
-    /// Having looked at the sheet answers the tip like "Not Now", wherever the sheet was opened from.
-    private func showSupport() {
-        support.donationPostponed()
-        BarButtonTipPresenter.dismissShown { showsSupport = true }
     }
 
     private func connect(_ configuration: ComputerConfiguration) {

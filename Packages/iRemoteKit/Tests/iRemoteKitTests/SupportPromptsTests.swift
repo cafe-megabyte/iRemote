@@ -54,16 +54,12 @@ private final class SettableClock: AppClock {
         }
     }
 
-    @Test func theReviewIsDueAfterFiveSessionsAndTheDonationAfterTen() {
+    @Test func theReviewIsDueAfterFiveSessions() {
         let prompts = makePrompts()
         endSessions(4, in: prompts)
         #expect(!prompts.isReviewDue)
         endSessions(1, in: prompts)
-        #expect(prompts.isReviewDue && !prompts.isDonationDue)
-        endSessions(4, in: prompts)
-        #expect(!prompts.isDonationDue)
-        endSessions(1, in: prompts)
-        #expect(prompts.isDonationDue)
+        #expect(prompts.isReviewDue)
     }
 
     @Test func daysOfUseCountLikeSessions() {
@@ -71,9 +67,7 @@ private final class SettableClock: AppClock {
         useOn(days: 4, in: prompts)
         #expect(!prompts.isReviewDue)
         useOn(days: 1, in: prompts)
-        #expect(prompts.isReviewDue && !prompts.isDonationDue)
-        useOn(days: 5, in: prompts)
-        #expect(prompts.isDonationDue)
+        #expect(prompts.isReviewDue)
     }
 
     @Test func aDayCountsOnceHoweverManySessionsStartOnIt() {
@@ -100,103 +94,23 @@ private final class SettableClock: AppClock {
         prompts.reviewRequested()
         #expect(!prompts.isReviewDue)
         endSessions(20, in: prompts)
-        prompts.donationPostponed()
-        endSessions(20, in: prompts)
+        useOn(days: 20, in: prompts)
         #expect(!prompts.isReviewDue)
     }
 
-    /// Opening Support Us counts as "Not Now" for the donation. It answers nothing about a review.
-    @Test func puttingTheDonationOffDoesNotPutOffTheReview() {
-        let prompts = makePrompts()
-        endSessions(4, in: prompts)
-        prompts.donationPostponed()
-        endSessions(1, in: prompts)
-        #expect(prompts.isReviewDue)
-        endSessions(8, in: prompts)
-        #expect(!prompts.isDonationDue, "nine sessions since it was put off")
-        endSessions(1, in: prompts)
-        #expect(prompts.isDonationDue)
-    }
-
-    @Test func notNowStartsTheCountAgain() {
-        let prompts = makePrompts()
-        endSessions(10, in: prompts)
-        prompts.donationPostponed()
-        #expect(!prompts.isDonationDue)
-        endSessions(9, in: prompts)
-        #expect(!prompts.isDonationDue)
-        endSessions(1, in: prompts)
-        #expect(prompts.isDonationDue)
-    }
-
-    /// The day of the answer was counted before it; counting it again would make nine more days enough.
-    @Test func notNowStartsTheDaysAgainWithoutCountingTodayTwice() {
-        let prompts = makePrompts()
-        useOn(days: 10, in: prompts)
-        prompts.donationPostponed()
-        prompts.sessionConnected()
-        useOn(days: 9, in: prompts)
-        #expect(!prompts.isDonationDue)
-        useOn(days: 1, in: prompts)
-        #expect(prompts.isDonationDue)
-    }
-
-    @Test func aDonationEndsThePromptBeforeItEverShows() {
-        let prompts = makePrompts()
-        endSessions(3, in: prompts)
-        prompts.setDonated(true)
-        #expect(prompts.hasDonated)
-        endSessions(30, in: prompts)
-        useOn(days: 30, in: prompts)
-        #expect(!prompts.isDonationDue)
-        #expect(makePrompts().hasDonated, "remembered until the App Store says otherwise")
-    }
-
-    /// A donation the App Store reports at launch or after a restore, with the prompt due or showing.
-    @Test func aDonationFoundLaterTakesThePromptAway() {
-        let prompts = makePrompts()
-        endSessions(10, in: prompts)
-        #expect(prompts.isDonationDue)
-        prompts.setDonated(true)
-        #expect(!prompts.isDonationDue)
-        endSessions(10, in: prompts)
-        #expect(!prompts.isDonationDue)
-    }
-
-    @Test func aRefundedDonationIsNotThankedForButDoesNotBringThePromptBack() {
-        let prompts = makePrompts()
-        endSessions(10, in: prompts)
-        prompts.setDonated(true)
-        prompts.setDonated(false)
-        #expect(!prompts.hasDonated && !prompts.isDonationDue)
-        #expect(!makePrompts().hasDonated)
-    }
-
-    @Test func doNotShowAgainEndsTheDonationPromptForGood() {
-        let prompts = makePrompts()
-        endSessions(10, in: prompts)
-        prompts.donationSettled()
-        #expect(!prompts.isDonationDue)
-        endSessions(30, in: prompts)
-        useOn(days: 30, in: prompts)
-        #expect(!prompts.isDonationDue)
-    }
-
     @Test func countsAndAnswersOutliveTheProcess() {
-        endSessions(10, in: makePrompts())
+        endSessions(5, in: makePrompts())
         let relaunched = makePrompts()
-        #expect(relaunched.isReviewDue && relaunched.isDonationDue)
+        #expect(relaunched.isReviewDue)
         relaunched.reviewRequested()
-        relaunched.donationSettled()
-        let again = makePrompts()
-        #expect(!again.isReviewDue && !again.isDonationDue)
+        #expect(!makePrompts().isReviewDue)
     }
 
     @Test func aDisabledModelNeverAsks() {
         let prompts = SupportPrompts(defaults: defaults, clock: clock, isEnabled: false)
         endSessions(20, in: prompts)
-        #expect(!prompts.isReviewDue && !prompts.isDonationDue)
-        #expect(makePrompts().isDonationDue, "the sessions are counted all the same")
+        #expect(!prompts.isReviewDue)
+        #expect(makePrompts().isReviewDue, "the sessions are counted all the same")
     }
 
     /// Live UI tests run in an app that remembers its earlier runs; a prompt would cover the library.
@@ -211,28 +125,18 @@ private final class SettableClock: AppClock {
         useOn(days: 12, in: prompts)
         endSessions(12, in: prompts)
         prompts.reviewRequested()
-        prompts.donationSettled()
         prompts.setSessionCount(0)
-        #expect(!prompts.isReviewDue && !prompts.isDonationDue)
+        #expect(!prompts.isReviewDue)
         endSessions(5, in: prompts)
         #expect(prompts.isReviewDue, "the review can be asked for again")
-        endSessions(5, in: prompts)
-        #expect(prompts.isDonationDue, "and so can the donation")
-    }
-
-    @Test func aSeededCountDoesNotAskADonorAgain() {
-        let prompts = makePrompts()
-        prompts.setDonated(true)
-        prompts.setSessionCount(10)
-        #expect(!prompts.isDonationDue)
     }
 
     @Test func aSeededCountHasHadItsReview() {
         let prompts = makePrompts()
         prompts.setSessionCount(9)
-        #expect(!prompts.isReviewDue && !prompts.isDonationDue)
+        #expect(!prompts.isReviewDue)
         endSessions(1, in: prompts)
-        #expect(prompts.isDonationDue && !prompts.isReviewDue)
+        #expect(!prompts.isReviewDue)
     }
 }
 

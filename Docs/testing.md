@@ -88,23 +88,11 @@ Scripts/external-display.sh <simulator udid> <label>   # attaches a monitor to t
 
 Screenshots are written to `Artifacts/screenshots/<device>/`.
 
-The pictures for the App Store are made differently, from real sessions:
-[App Store assets](app-store-assets.md).
-
-The live tests, the manual set-up, the App Store captures, the external display test and the
-pasteboard measurement in the same test target skip themselves unless their environment variables
-are set.
+The live tests, the manual set-up, the external display test and the pasteboard measurement in the
+same test target skip themselves unless their environment variables are set.
 
 `xcodebuild` passes a variable to the tests only when its name starts with `TEST_RUNNER_`, which it
 strips: `TEST_RUNNER_IREMOTE_TEST_HOST=… xcodebuild test …`. The scripts do this.
-
-### Donations
-
-The Support Us sheet sells one non-consumable, `Donations.productID`; App Store Connect has to offer
-it under the same identifier. In a simulator the App Store is stood in for by
-`App/iRemoteUITests/Donations.storekit`: the scheme's Run action uses it when the app is run from
-Xcode, and the UI tests load it with `SKTestSession`. An app launched with `simctl` has no store, and
-the sheet shows the donation as unavailable.
 
 ### The iPhone Duo simulator
 
@@ -180,7 +168,7 @@ booted, ready to use.
 
 | Argument | Effect |
 |---|---|
-| `-iRemoteScenario <name>` | Uses the simulated back end in the named scenario (`hp`, `standard`, `vnc`, `ssh`, `bad-password`, `host-key-changed`, `session-select`, `unreliable-network`, `showcase`, … ; see `ScenarioCatalog` in `Packages/iRemoteKit`). |
+| `-iRemoteScenario <name>` | Uses the simulated back end in the named scenario (`hp`, `standard`, `vnc`, `ssh`, `bad-password`, `host-key-changed`, `session-select`, `unreliable-network`, … ; see `ScenarioCatalog` in `Packages/iRemoteKit`). |
 | `-iRemoteUITestMode` | A seeded library, a fixed clock and no animations. |
 | `-iRemoteAutoConnect` | Opens the scenario's computer at launch. |
 | `-iRemoteFoldOverride docked\|book` | Lays a session out as on a partly open iPhone Duo. |
@@ -188,9 +176,8 @@ booted, ready to use.
 | `-iRemoteClipboardMode explicit\|automatic\|off` | Overrides the clipboard setting. |
 | `-iRemoteExternalMode mirror\|externalOnly\|dual` | Overrides the external display mode. |
 | `-iRemoteWindowed` | Behaves as in a window smaller than the screen. |
-| `-iRemoteThumbnails <folder>` | A JPEG in the folder named after a seeded computer (`Studio Mac.jpg`) is its thumbnail in the library. |
-| `-iRemoteSessionCount <n>` | Starts as after `n` sessions, with no prompt answered: the donation tip shows from 10, and the system's review prompt is asked for when the fifth session ends. On a real device it replaces what the app had counted; `0` is a clean start. |
-| `-iRemoteDiagnostics` | Puts what UI tests read (zoom, display size, input received) in the remote display's accessibility value, also against a real computer. Implied by `-iRemoteUITestMode`. Given by itself, it also keeps the prompts for a review and a donation away. |
+| `-iRemoteSessionCount <n>` | Starts as after `n` sessions: the system's review prompt is asked for when the fifth session ends. On a real device it replaces what the app had counted; `0` is a clean start. |
+| `-iRemoteDiagnostics` | Puts what UI tests read (zoom, display size, input received) in the remote display's accessibility value, also against a real computer. Implied by `-iRemoteUITestMode`. Given by itself, it also keeps the prompt for a review away. |
 
 ## Live tests
 

@@ -18,20 +18,17 @@ enum SeedData {
     /// desktop its thumbnail shows.
     private typealias Entry = (configuration: ComputerConfiguration, mode: SessionMode?, ago: TimeInterval?, desktop: SimulationScenario?)
 
-    /// `thumbnails` is the folder of `-iRemoteThumbnails`.
     @MainActor
     static func seed(
         _ setup: ScenarioSetup,
         into repository: ComputerRepository,
         secrets: any SecretStore,
-        clock: any AppClock,
-        thumbnails: URL? = nil
+        clock: any AppClock
     ) async {
         let entries: [Entry]
         switch setup.seed {
         case .empty: return
         case .populated: entries = populated(setup)
-        case .showcase: entries = showcase(setup)
         }
         let now = clock.now
         for (offset, entry) in entries.enumerated() {
@@ -41,9 +38,7 @@ enum SeedData {
             if let mode = entry.mode, let ago = entry.ago {
                 repository.recordConnection(id: configuration.id, mode: mode, at: now.addingTimeInterval(ago))
             }
-            if let picture = thumbnails.flatMap({ try? Data(contentsOf: $0.appending(path: "\(configuration.displayName).jpg")) }) {
-                repository.setThumbnail(picture, id: configuration.id)
-            } else if let desktop = entry.desktop, let thumbnail = await thumbnail(for: desktop) {
+            if let desktop = entry.desktop, let thumbnail = await thumbnail(for: desktop) {
                 repository.setThumbnail(thumbnail, id: configuration.id)
             }
             if setup.savesPasswords || setup.savesWrongPassword {
@@ -67,21 +62,6 @@ enum SeedData {
             (mini, .standard, -26 * 3600, .standard),
             (server, .standard, -6 * 86400, .genericVNC),
             (laptop, nil, nil, nil),
-        ]
-    }
-
-    private static func showcase(_ setup: ScenarioSetup) -> [Entry] {
-        var studio = ComputerConfiguration(id: studioMacID, name: "Studio Mac", host: "studio-mac.local", username: "demo", display: .remoteDisplays)
-        setup.primaryComputer(&studio)
-        let laptop = ComputerConfiguration(id: macBookID, name: "MacBook Pro", host: "macbook-pro.local", username: "demo", display: .remoteDisplays)
-        var mini = ComputerConfiguration(id: macMiniID, name: "Mac mini", host: "mini.example.com", username: "demo", display: .remoteDisplays)
-        mini.tunnel.isEnabled = true
-        mini.tunnel.username = "demo"
-        // Times whose descriptions fit on one line under a card on an iPhone.
-        return [
-            (studio, .highPerformance, -2 * 3600, .highPerformance),
-            (laptop, .highPerformance, -26 * 3600, .highPerformance),
-            (mini, .standard, -6 * 86400, .standard),
         ]
     }
 

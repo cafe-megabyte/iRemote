@@ -37,13 +37,8 @@ public struct LaunchOptions: Sendable, Hashable {
     /// `-iRemoteWindowed`: behave as in a window smaller than the screen (UI tests; nothing can
     /// resize the simulator's window from the command line).
     public var isWindowedOverride = false
-    /// `-iRemoteThumbnails <folder>`: a JPEG there named after a seeded computer
-    /// ("Studio Mac.jpg") is that computer's thumbnail in the library, in place of the simulated
-    /// desktop (pictures of the library for the App Store).
-    public var thumbnailFolder: URL?
-    /// `-iRemoteSessionCount <n>`: starts as after `n` sessions with no prompt answered, for the
-    /// prompts that wait for the app to have been used. On a real device this replaces what the app
-    /// had counted and been told.
+    /// `-iRemoteSessionCount <n>`: starts as after `n` sessions, for the review prompt, which
+    /// waits for the app to have been used. On a real device this replaces what the app had counted.
     public var sessionCount: Int?
     /// `-iRemoteHDRScreen`: the session's window is on a screen that shows HDR (UI tests; a
     /// simulator's screen may say it does not).
@@ -52,7 +47,7 @@ public struct LaunchOptions: Sendable, Hashable {
     /// (zoom, display size, input received), also against a real computer, and the Apple back end
     /// prints its trace to the console. Implied by UI-test mode.
     public var reportsDiagnostics: Bool { isUITestMode || wantsDiagnostics }
-    /// Whether the app may ask for a review or a donation. Not where `-iRemoteDiagnostics` was
+    /// Whether the app may ask for a review. Not where `-iRemoteDiagnostics` was
     /// asked for: that is a test against a real computer, in an app that has counted its earlier
     /// runs, and a prompt would come up over what the test is looking at.
     public var allowsSupportPrompts: Bool { !wantsDiagnostics }
@@ -77,7 +72,6 @@ public struct LaunchOptions: Sendable, Hashable {
             case "-iRemoteClipboardMode": clipboardMode = iterator.next().flatMap(ClipboardMode.init(rawValue:))
             case "-iRemoteExternalMode": externalDisplayMode = iterator.next().flatMap(ExternalDisplayMode.init(rawValue:))
             case "-iRemoteWindowed": isWindowedOverride = true
-            case "-iRemoteThumbnails": thumbnailFolder = iterator.next().map { URL(fileURLWithPath: $0, isDirectory: true) }
             case "-iRemoteSessionCount": sessionCount = iterator.next().flatMap { Int($0) }
             case "-iRemoteHDRScreen": isHDRScreenOverride = true
             case "-iRemoteDiagnostics": wantsDiagnostics = true
@@ -107,7 +101,7 @@ public final class AppEnvironment {
     public let repository: ComputerRepository
     public let sessions: SessionStore
     public let library: LibraryModel
-    /// When to ask for a review and for a donation.
+    /// When to ask for a review.
     public let support: SupportPrompts
 
     /// `hostKeys` and `sshKeys` default to the ones `transports` connects with, and where it has no
@@ -251,7 +245,7 @@ public final class AppEnvironment {
         let keys = SSHKeyStore(secrets: secrets, hardware: SimulatedHardwareKeys())
         let clock: any AppClock = options.isUITestMode ? FixedClock() : SystemClock()
         let repository = ComputerRepository(container: try! ComputerRepository.makeContainer(inMemory: true))
-        await SeedData.seed(setup, into: repository, secrets: secrets, clock: clock, thumbnails: options.thumbnailFolder)
+        await SeedData.seed(setup, into: repository, secrets: secrets, clock: clock)
         return AppEnvironment(
             options: options,
             registry: registry,
