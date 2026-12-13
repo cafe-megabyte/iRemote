@@ -260,6 +260,15 @@ step, including file drags, gestures and raw messages, is listed above `runInput
 ## Releases
 
 There is no continuous integration; `Scripts/test.sh` and, for changes to the UI, `Scripts/ui-test.sh`
-are run before a change goes in. The version and build are `MARKETING_VERSION` and
-`CURRENT_PROJECT_VERSION` in the project's build settings. A release is archived with Product ›
-Archive in Xcode and uploaded to App Store Connect from the Organizer.
+are run before a change goes in. A release is archived with Product › Archive in Xcode and uploaded
+to App Store Connect from the Organizer.
+
+The version is `MARKETING_VERSION` in the project's build settings and is changed by hand. The build
+number is the local time of the build, `yyyyMMdd.HHmmss`: the aggregate target Generate Build Number
+writes it to `BuildNumber.c` in the project's temporary folder as the macro `BUILD_NUMBER_VALUE`, and
+the Info.plist preprocessor puts it into `CFBundleVersion`. A new target with an Info.plist needs:
+
+- a dependency on Generate Build Number;
+- its own `INFOPLIST_FILE`, with `BUILD_NUMBER_VALUE` as the `CFBundleVersion`, written without `$(…)`;
+- the build settings `GENERATE_INFOPLIST_FILE = NO`, `INFOPLIST_PREPROCESS = YES` and
+  `INFOPLIST_PREFIX_HEADER = $(PROJECT_TEMP_DIR)/BuildNumber.c`.

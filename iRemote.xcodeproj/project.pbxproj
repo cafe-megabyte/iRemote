@@ -6,6 +6,22 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXAggregateTarget section */
+		38B87666A54F0788F8CFF9F9 /* Generate Build Number */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 0200E995A34768F58124C4E5 /* Build configuration list for PBXAggregateTarget "Generate Build Number" */;
+			buildPhases = (
+				EB2BE1BAF0A255A64997E4EE /* Generate Build Number */,
+			);
+			dependencies = (
+			);
+			name = "Generate Build Number";
+			packageProductDependencies = (
+			);
+			productName = "Generate Build Number";
+		};
+/* End PBXAggregateTarget section */
+
 /* Begin PBXBuildFile section */
 		347CF09E828C8B98CE80D8C7 /* RemoteDesktopCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6BD3EEAE21BE689A7ADFCC4E /* RemoteDesktopCore */; };
 		7B9E7A65AEE269D34FD76487 /* iRemoteKit in Frameworks */ = {isa = PBXBuildFile; productRef = 27CFA8D7B54FB7247ADE1225 /* iRemoteKit */; };
@@ -21,6 +37,20 @@
 			proxyType = 1;
 			remoteGlobalIDString = 74C87F8833B30F028E408E7A;
 			remoteInfo = iRemote;
+		};
+		0CE7625C2F0F46192FFED918 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FA6F8493A8E3AD4C93E6FE87 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 38B87666A54F0788F8CFF9F9;
+			remoteInfo = "Generate Build Number";
+		};
+		91540C9B090BBE1C61C51DA1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FA6F8493A8E3AD4C93E6FE87 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 38B87666A54F0788F8CFF9F9;
+			remoteInfo = "Generate Build Number";
 		};
 /* End PBXContainerItemProxy section */
 
@@ -42,11 +72,21 @@
 			);
 			target = 74C87F8833B30F028E408E7A /* iRemote */;
 		};
+		35C6FCD565F3A32D36464CF7 /* Exceptions for "iRemoteUITests" folder in "iRemoteUITests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 2A3E8A0938DF410B9FB9CBD4 /* iRemoteUITests */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		24C4885C3EAEF93D9595D85B /* iRemoteUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				35C6FCD565F3A32D36464CF7 /* Exceptions for "iRemoteUITests" folder in "iRemoteUITests" target */,
+			);
 			path = iRemoteUITests;
 			sourceTree = "<group>";
 		};
@@ -127,6 +167,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				A2AA653ABF48E1BF0E5D23E7 /* PBXTargetDependency */,
 				0E1E4EADABB454484C816828 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
@@ -150,6 +191,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				D963F991013DE7254D19BBCE /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				907664B46098914054F7616E /* iRemote */,
@@ -201,6 +243,7 @@
 			targets = (
 				74C87F8833B30F028E408E7A /* iRemote */,
 				2A3E8A0938DF410B9FB9CBD4 /* iRemoteUITests */,
+				38B87666A54F0788F8CFF9F9 /* Generate Build Number */,
 			);
 		};
 /* End PBXProject section */
@@ -222,6 +265,30 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		EB2BE1BAF0A255A64997E4EE /* Generate Build Number */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Generate Build Number";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(PROJECT_TEMP_DIR)/BuildNumber.c",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "printf '#define BUILD_NUMBER_VALUE %s\\n' \"$(date '+%Y%m%d.%H%M%S')\" > \"$SCRIPT_OUTPUT_FILE_0\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		7A0B86DEB2DF67EE2D12256E /* Sources */ = {
@@ -246,6 +313,16 @@
 			target = 74C87F8833B30F028E408E7A /* iRemote */;
 			targetProxy = B6F43C3795305E6E0B84296D /* PBXContainerItemProxy */;
 		};
+		D963F991013DE7254D19BBCE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 38B87666A54F0788F8CFF9F9 /* Generate Build Number */;
+			targetProxy = 0CE7625C2F0F46192FFED918 /* PBXContainerItemProxy */;
+		};
+		A2AA653ABF48E1BF0E5D23E7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 38B87666A54F0788F8CFF9F9 /* Generate Build Number */;
+			targetProxy = 91540C9B090BBE1C61C51DA1 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -253,7 +330,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/iRemoteUITests/Info.plist;
+				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
+				INFOPLIST_PREPROCESS = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -275,8 +355,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/iRemote/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
+				INFOPLIST_PREPROCESS = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -325,7 +408,6 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 7V6H28ZHKW;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -368,8 +450,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/iRemote/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
+				INFOPLIST_PREPROCESS = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -387,7 +472,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/iRemoteUITests/Info.plist;
+				INFOPLIST_PREFIX_HEADER = "$(PROJECT_TEMP_DIR)/BuildNumber.c";
+				INFOPLIST_PREPROCESS = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -438,7 +526,6 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 7V6H28ZHKW;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -468,6 +555,18 @@
 			};
 			name = Release;
 		};
+		EC5C8686039ECC998A6E335D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		ECFE3B9728BD9406BC7290AD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -494,6 +593,15 @@
 			buildConfigurations = (
 				E718DFF6478297C13217CC6E /* Debug */,
 				3182E1849C8CBE2EC9D05AAE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		0200E995A34768F58124C4E5 /* Build configuration list for PBXAggregateTarget "Generate Build Number" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC5C8686039ECC998A6E335D /* Debug */,
+				ECFE3B9728BD9406BC7290AD /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
