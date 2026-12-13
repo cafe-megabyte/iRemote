@@ -101,11 +101,13 @@ public final class AppEnvironment {
     public let repository: ComputerRepository
     public let sessions: SessionStore
     public let library: LibraryModel
+    /// The VPN that computers away from this network are reached through.
+    public let vpn: VPNController
     /// When to ask for a review.
     public let support: SupportPrompts
 
     /// `hostKeys` and `sshKeys` default to the ones `transports` connects with, and where it has no
-    /// SSH, to stores that last as long as the process.
+    /// SSH, to stores that last as long as the process. `vpnService` defaults to a simulated one.
     public init(
         options: LaunchOptions,
         registry: BackendRegistry,
@@ -114,6 +116,7 @@ public final class AppEnvironment {
         hostKeys: (any KnownHostsStore)? = nil,
         sshKeys: SSHKeyStore? = nil,
         owner: OwnerAuthentication = .simulated,
+        vpnService: (any VPNService)? = nil,
         discovery: any DiscoveryProvider,
         pasteboard: any LocalPasteboard,
         clock: any AppClock,
@@ -132,7 +135,9 @@ public final class AppEnvironment {
         self.clock = clock
         self.defaults = defaults
         self.repository = repository
-        let library = LibraryModel(repository: repository, secrets: secrets, discovery: discovery, clock: clock, owner: owner, defaults: defaults)
+        let vpn = VPNController(service: vpnService ?? SimulatedVPN(), secrets: secrets, clock: clock, defaults: defaults)
+        self.vpn = vpn
+        let library = LibraryModel(repository: repository, secrets: secrets, discovery: discovery, clock: clock, owner: owner, defaults: defaults, vpn: vpn)
         self.library = library
         let ladder = ConnectionLadder(registry: registry, transports: transports)
         let isUITestMode = options.isUITestMode
@@ -144,6 +149,7 @@ public final class AppEnvironment {
                 ladder: ladder, secrets: secrets, pasteboard: pasteboard, clock: clock, repository: repository, defaults: defaults
             )
             dependencies.owner = owner
+            dependencies.vpn = vpn
             if isUITestMode {
                 dependencies.mutesAudio = true
                 dependencies.bannerDuration = nil
@@ -197,6 +203,7 @@ public final class AppEnvironment {
             transports: LiveTransportFactory(ssh: ssh),
             secrets: secrets,
             owner: .live,
+            vpnService: PersonalVPN(),
             discovery: BonjourDiscoveryProvider(),
             pasteboard: pasteboard,
             clock: SystemClock(),
@@ -246,7 +253,8 @@ public final class AppEnvironment {
         let clock: any AppClock = options.isUITestMode ? FixedClock() : SystemClock()
         let repository = ComputerRepository(container: try! ComputerRepository.makeContainer(inMemory: true))
         await SeedData.seed(setup, into: repository, secrets: secrets, clock: clock)
-        return AppEnvironment(
+        let vpnService = SimulatedVPN(network: setup.network)
+        let environment = AppEnvironment(
             options: options,
             registry: registry,
             transports: SimulatedTransportFactory(
@@ -256,12 +264,31 @@ public final class AppEnvironment {
             ),
             secrets: secrets,
             sshKeys: keys,
+            vpnService: vpnService,
             discovery: SimulatedDiscoveryProvider(computers: setup.discovered, delay: .milliseconds(options.isUITestMode ? 50 : 600), deniesPermission: setup.discoveryDenied),
             pasteboard: pasteboard ?? InMemoryPasteboard(),
             clock: clock,
             defaults: defaults,
             repository: repository
         )
+        if let vpn = setup.vpn {
+            try? await environment.vpn.save(vpn, sharedSecret: "demo", password: "")
+            vpnService.connectFailure = setup.vpnFailure
+        }
+        return environment
+    }
+
+    /// What a launch begins with: the session `-iRemoteAutoConnect` asks for, or one with the
+    /// computer chosen in Settings unless the person opened the app without connecting.
+    public func connectAtLaunch(isDeclined: Bool) {
+        if options.autoConnect {
+            sessions.open(autoConnectComputer)
+        } else if !isDeclined, let computer = library.launchComputer {
+            sessions.open(computer)
+        }
+        library.activeComputerIDs = sessions.activeComputerIDs
+        let opensThroughVPN = sessions.sessions.contains { $0.computer.vpn.isEnabled }
+        if !opensThroughVPN { Task { await vpn.stopLeftover() } }
     }
 
     /// The computer `-iRemoteAutoConnect` opens: the first saved one, else the demo.

@@ -121,6 +121,19 @@ public struct KeychainSecretStore: SecretStore {
         }
     }
 
+    public func persistentReference(for key: SecretKey) throws -> Data? {
+        var query = query(key)
+        query[kSecReturnPersistentRef] = true
+        query[kSecMatchLimit] = kSecMatchLimitOne
+        var result: CFTypeRef?
+        let status = SecItemCopyMatching(query as CFDictionary, &result)
+        switch status {
+        case errSecSuccess: return result as? Data
+        case errSecItemNotFound: return nil
+        default: throw SecretStoreError.storeFailure(code: status)
+        }
+    }
+
     public func names(of kind: SecretKey.Kind) throws -> [String] {
         let query: [CFString: Any] = [
             kSecClass: kSecClassGenericPassword,

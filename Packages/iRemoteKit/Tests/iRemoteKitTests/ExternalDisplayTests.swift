@@ -233,7 +233,7 @@ import Testing
         let model = fixture.makeModel()
         model.stageLayoutChanged(size: CGSize(width: 1032, height: 1376), safeArea: .zero, deviceScale: 2)
         model.start()
-        try await waitUntil { model.connectionProgress >= 1 }
+        try await waitUntil { model.connectionProgress >= ConnectionPhase.reachingHost.order }
         model.windowScreenChanged(showsHDR: true)
         try await waitUntil { model.phase == .connected }
         try await waitUntil(timeout: .seconds(10)) { !model.layout.displays.isEmpty && model.layout.displays.allSatisfy(\.isHDR) }

@@ -10,12 +10,17 @@ struct ConnectingView: View {
     let session: SessionModel
     let step: ConnectionPhase?
 
-    /// Steps a direct connection goes through; a tunnel adds one in front.
-    private var totalSteps: Double { session.computer.tunnel.isEnabled ? 7 : 6 }
+    /// Steps that come before those of a direct connection: a VPN, a tunnel.
+    private var leadingSteps: Double {
+        (session.computer.vpn.isEnabled ? 1 : 0) + (session.computer.tunnel.isEnabled ? 1 : 0)
+    }
+
+    private var totalSteps: Double { 6 + leadingSteps }
 
     private var completedSteps: Double {
         guard session.connectionProgress >= 0 else { return 0.3 }
-        return Double(session.connectionProgress) + (session.computer.tunnel.isEnabled ? 1 : 0) - 0.5
+        let reachingHost = Double(ConnectionPhase.reachingHost.order)
+        return Double(session.connectionProgress) - reachingHost + leadingSteps + 0.5
     }
 
     var body: some View {

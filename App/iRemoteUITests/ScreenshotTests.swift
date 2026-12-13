@@ -127,6 +127,41 @@ final class ScreenshotTests: XCTestCase {
         }
     }
 
+    @MainActor
+    func testVPN() {
+        capture("04d-editor-vpn", scenario: "vpn") { app in
+            app.buttons["computer-Studio Mac"].waitToExist().press(forDuration: 1.0)
+            app.buttons["Edit"].waitToExist().tap()
+            app.element("address").waitToExist()
+            let add = app.buttons["add-other-network"]
+            for _ in 0..<4 where !add.isHittable { app.swipeUp() }
+            add.waitToExist()
+        }
+        capture("04e-settings-vpn", scenario: "vpn") { app in
+            libraryAction(app, "Settings")
+            let toggle = app.switches["vpn-in-background"]
+            for _ in 0..<5 where !toggle.isHittable { app.swipeUp() }
+            toggle.waitToExist()
+        }
+        for (name, type) in [("04f-vpn-ikev2", "IKEv2"), ("04g-vpn-ipsec", "IPSec")] {
+            capture(name, scenario: "vpn") { app in
+                libraryAction(app, "Settings")
+                let edit = app.buttons["edit-vpn"]
+                for _ in 0..<5 where !edit.isHittable { app.swipeUp() }
+                edit.waitToExist().tap()
+                app.textFields["vpn-server"].waitToExist()
+                if type == "IPSec" {
+                    app.buttons["vpn-type"].waitToExist().tap()
+                    app.buttons[type].firstMatch.waitToExist().tap()
+                    app.textFields["vpn-group"].waitToExist()
+                }
+            }
+        }
+        capture("04h-vpn-failed", scenario: "vpn-failed", autoConnect: true) { app in
+            app.element("connection-failure").waitToExist()
+        }
+    }
+
     // MARK: Connecting
 
     @MainActor

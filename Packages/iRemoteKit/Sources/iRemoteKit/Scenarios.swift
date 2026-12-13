@@ -64,6 +64,12 @@ public struct ScenarioSetup: Sendable {
     public var discovered = SimulatedDiscoveryProvider.sampleComputers
     /// Gives the environment a pretend SSH server, so "Sign In over SSH" is offered for files.
     public var providesSSH = false
+    /// The VPN that is set up, if any.
+    public var vpn: VPNConfiguration?
+    /// What the VPN ends in when it is started, in place of a connection.
+    public var vpnFailure: VPNFailure?
+    /// The Wi-Fi network the device is on.
+    public var network: String? = "Home"
 
     public init(_ scenario: SimulationScenario) {
         scenarios = [scenario]
@@ -83,7 +89,7 @@ public enum ScenarioCatalog {
         "hp", "standard", "ssh", "vnc", "two-displays", "tone", "empty", "slow", "credentials", "bad-password",
         "host-key", "host-key-changed", "session-select", "keyboard-interactive", "unreachable", "hp-unavailable",
         "fallback", "unreliable-network", "fit-to-device", "busy", "tunnel-failed", "local-network-denied", "drop",
-        "remote-closed", "files-send-only", "file-drag", "remote-drag",
+        "remote-closed", "files-send-only", "file-drag", "remote-drag", "vpn", "vpn-failed",
     ]
 
     /// A screen-sized desktop that fills quickly and animates gently.
@@ -212,6 +218,17 @@ public enum ScenarioCatalog {
             scenario.failure = (.openingTunnel, .tunnelFailed(detail: "The SSH server refused the connection."))
             var setup = ScenarioSetup(scenario)
             setup.primaryComputer = { $0.tunnel.isEnabled = true }
+            return setup
+        case "vpn", "vpn-failed":
+            // Away from the network the computer is on.
+            var setup = ScenarioSetup(scenario)
+            setup.vpn = VPNConfiguration(server: "vpn.example.com")
+            setup.vpnFailure = name == "vpn-failed" ? .notResponding : nil
+            setup.network = "Café"
+            setup.primaryComputer = {
+                $0.vpn.isEnabled = true
+                $0.vpn.directNetworks = ["Home"]
+            }
             return setup
         case "local-network-denied":
             scenario.failure = (.reachingHost, .localNetworkDenied)

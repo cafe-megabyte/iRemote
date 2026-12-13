@@ -10,6 +10,7 @@ public enum RecoveryAction: Sendable, Hashable {
     case openSystemSettings
     case connectWithStandardMode
     case connectWithoutTunnel
+    case connectWithoutVPN
     /// Connect once more, accepting a login that cannot prove the computer's identity (see
     /// ``ConnectionFailure/identityUnverifiable(detail:)``).
     case connectWithoutVerifying
@@ -37,6 +38,9 @@ public enum ConnectionFailure: Error, Sendable, Hashable {
     case hostKeyRejected(host: String)
     case localNetworkDenied
     case tunnelFailed(detail: String)
+    /// The VPN the computer is reached through is not set up, or did not come up for a reason that
+    /// trying again will not change. One whose server does not answer is ``timedOut(phase:)``.
+    case vpnFailed(detail: String)
     /// The server speaks something this back end cannot use.
     case unsupportedServer(detail: String)
     /// The server speaks another protocol altogether (to the Screen Sharing back end: a VNC server
@@ -67,6 +71,8 @@ public enum ConnectionFailure: Error, Sendable, Hashable {
         switch self {
         case .unreachable:
             [.retry, .editConnection, .showHelp(topic: .enableScreenSharing)]
+        case .timedOut(.connectingVPN), .vpnFailed:
+            [.retry, .editConnection, .connectWithoutVPN]
         case .timedOut:
             [.retry, .editConnection]
         case .authenticationFailed:

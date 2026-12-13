@@ -34,6 +34,7 @@ public final class LibraryModel {
     /// Whether the library looks for computers on the network (Settings). Off, nothing is browsed
     /// for, so the system has no reason to ask for Local Network access on the library's behalf.
     public private(set) var isDiscoveryEnabled: Bool
+    private var launchComputerID: UUID?
     private var found: [DiscoveredComputer] = []
 
     private let repository: ComputerRepository
@@ -42,16 +43,18 @@ public final class LibraryModel {
     private let clock: any AppClock
     private let owner: OwnerAuthentication
     private let defaults: UserDefaults?
+    private let vpn: VPNController?
     private var discoveryTask: Task<Void, Never>?
     /// Identifiers of computers with an open session; supplied by the session store.
     public var activeComputerIDs: Set<UUID> = []
 
     private static let discoveryEnabledKey = "library.discoveryEnabled"
+    private static let launchComputerKey = "library.launchComputer"
 
     /// - Parameter defaults: Where the library's settings are kept; without it they last as long as the model.
     public init(
         repository: ComputerRepository, secrets: any SecretStore, discovery: any DiscoveryProvider, clock: any AppClock,
-        owner: OwnerAuthentication = .simulated, defaults: UserDefaults? = nil
+        owner: OwnerAuthentication = .simulated, defaults: UserDefaults? = nil, vpn: VPNController? = nil
     ) {
         self.repository = repository
         self.secrets = secrets
@@ -59,7 +62,9 @@ public final class LibraryModel {
         self.clock = clock
         self.owner = owner
         self.defaults = defaults
+        self.vpn = vpn
         isDiscoveryEnabled = defaults?.object(forKey: Self.discoveryEnabledKey) as? Bool ?? true
+        launchComputerID = defaults?.string(forKey: Self.launchComputerKey).flatMap(UUID.init(uuidString:))
         reload()
     }
 
@@ -76,6 +81,16 @@ public final class LibraryModel {
 
     public var now: Date { clock.now }
 
+    /// The computer the app connects to as soon as it is launched (Settings); `nil` for none.
+    public var launchComputer: ComputerConfiguration? {
+        launchComputerID.flatMap { id in records.first { $0.id == id }?.configuration }
+    }
+
+    public func setLaunchComputer(_ id: UUID?) {
+        launchComputerID = id
+        defaults?.set(id?.uuidString, forKey: Self.launchComputerKey)
+    }
+
     public func reload() {
         records = repository.records()
     }
@@ -85,6 +100,7 @@ public final class LibraryModel {
             secrets.removeAllSecrets(for: configuration)
         }
         repository.delete(id: id)
+        if launchComputerID == id { setLaunchComputer(nil) }
         reload()
     }
 
@@ -136,7 +152,7 @@ public final class LibraryModel {
     }
 
     private func makeEditor(_ configuration: ComputerConfiguration, isNew: Bool) -> ComputerEditorModel {
-        ComputerEditorModel(configuration: configuration, isNew: isNew, repository: repository, secrets: secrets, clock: clock, owner: owner) { [weak self] in
+        ComputerEditorModel(configuration: configuration, isNew: isNew, repository: repository, secrets: secrets, clock: clock, owner: owner, vpn: vpn) { [weak self] in
             self?.reload()
         }
     }

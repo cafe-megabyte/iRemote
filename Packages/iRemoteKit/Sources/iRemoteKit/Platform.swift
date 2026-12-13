@@ -65,6 +65,10 @@ public struct SecretKey: Sendable, Hashable {
         /// Not a secret: the mark that the computer at an address encrypted its sessions. From then
         /// on its sessions there must be encrypted. Filed and removed like ``provenIdentity``.
         case encryptedBefore = "enc"
+        /// The shared secret of the app's VPN. App-wide.
+        case vpnSharedSecret = "vpns"
+        /// The password of the VPN's account, where it has one. App-wide.
+        case vpnPassword = "vpnp"
     }
 
     public var computerID: UUID
@@ -119,6 +123,11 @@ public struct SecretKey: Sendable, Hashable {
         SecretKey(computerID: computer.id, kind: .encryptedBefore, route: computer.remoteDesktopRoute)
     }
 
+    /// The shared secret of the app's one VPN configuration.
+    public static let vpnSharedSecret = SecretKey(appWide: .vpnSharedSecret, name: "vpn")
+    /// The password of the VPN's account.
+    public static let vpnPassword = SecretKey(appWide: .vpnPassword, name: "vpn")
+
     /// The `computerID` of app-wide secrets.
     public static let appWideID = UUID(uuidString: "00000000-0000-0000-0000-000000000000")!
 
@@ -167,6 +176,9 @@ public protocol SecretStore: Sendable {
     func removeSecret(for key: SecretKey) throws
     /// The names of the app-wide secrets of one kind (``SecretKey/init(appWide:name:)``).
     func names(of kind: SecretKey.Kind) throws -> [String]
+    /// Names a secret to the system, which reads it itself (the VPN's). `nil` when there is none.
+    /// The secret must not require the device owner, whom the system cannot ask.
+    func persistentReference(for key: SecretKey) throws -> Data?
 }
 
 extension SecretStore {
@@ -266,6 +278,10 @@ public final class InMemorySecretStore: SecretStore {
 
     public func names(of kind: SecretKey.Kind) throws -> [String] {
         storage.withLock { $0.keys.filter { $0.kind == kind }.compactMap(\.name) }
+    }
+
+    public func persistentReference(for key: SecretKey) throws -> Data? {
+        storage.withLock { $0[key] == nil ? nil : Data(key.account.utf8) }
     }
 
     /// How a stored secret is kept; `nil` when there is none.

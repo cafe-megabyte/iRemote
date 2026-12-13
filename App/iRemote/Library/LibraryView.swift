@@ -82,6 +82,9 @@ struct LibraryView: View {
             if !isEmpty { AddComputerTip.hasHadComputer = true }
         }
         .task { library.startDiscovery() }
+        .onChange(of: library.launchComputer != nil, initial: true) { _, connects in
+            HomeScreenAction.update(connectsAtLaunch: connects)
+        }
         // Asked for once only, so not before the scene is active: due from an earlier run, it would
         // otherwise be asked for while the app is still launching.
         .task(id: support.isReviewDue && isInFront && scenePhase == .active) {

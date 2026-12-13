@@ -343,6 +343,54 @@ final class SessionFlowTests: XCTestCase {
     }
 
     @MainActor
+    func testAVPNIsSetUpAndUsedForOneComputer() {
+        let app = XCUIApplication.iRemote()
+        app.buttons["computer-Studio Mac"].waitToExist()
+        openLibraryMenuItem(app, "Settings")
+        let edit = app.buttons["edit-vpn"]
+        for _ in 0..<5 where !edit.isHittable { app.swipeUp() }
+        XCTAssertFalse(app.switches["vpn-in-background"].waitToExist().isEnabled, "there is no VPN yet")
+        edit.waitToExist().tap()
+        let save = app.buttons["Save"].waitToExist()
+        XCTAssertFalse(save.isEnabled)
+        app.textFields["vpn-server"].waitToExist().tap()
+        app.typeText("vpn.example.com")
+        app.secureTextFields["vpn-shared-secret"].tap()
+        app.typeText("demo")
+        XCTAssertFalse(app.textFields["vpn-username"].exists, "IKEv2 signs in with the shared secret alone")
+        save.tap()
+        app.answerSavePasswordPrompt()
+        XCTAssertTrue(app.textFields["vpn-server"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.switches["vpn-in-background"].isEnabled)
+        app.buttons["Done"].tap()
+
+        app.buttons["computer-Studio Mac"].waitToExist().press(forDuration: 1.0)
+        app.buttons["Edit"].waitToExist().tap()
+        app.element("address").waitToExist()
+        let section = app.staticTexts["VPN"]
+        for _ in 0..<4 where !section.isHittable { app.swipeUp() }
+        section.waitToExist().tap()
+        flip(app.switches["use-vpn"].waitToExist())
+        let add = app.buttons["add-current-network"]
+        for _ in 0..<4 where !add.isHittable { app.swipeUp() }
+        add.waitToExist().tap()
+        XCTAssertEqual(app.textFields["direct-network-0"].waitToExist().value as? String, "Home")
+        XCTAssertFalse(add.isEnabled, "it is in the list now")
+    }
+
+    @MainActor
+    func testAComputerIsChosenToConnectToAtLaunch() {
+        let app = XCUIApplication.iRemote()
+        app.buttons["computer-Studio Mac"].waitToExist()
+        openLibraryMenuItem(app, "Settings")
+        let picker = app.buttons["launch-computer"].waitToExist()
+        picker.tap()
+        app.buttons["Mac mini"].firstMatch.waitToExist().tap()
+        let chosen = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", "Mac mini", "Mac mini"), object: picker)
+        XCTAssertEqual(XCTWaiter().wait(for: [chosen], timeout: 5), .completed)
+    }
+
+    @MainActor
     func testRedrawKeepsTheSessionOnScreen() {
         let app = XCUIApplication.iRemote(autoConnect: true)
         app.remoteDisplay.waitToExist()

@@ -48,6 +48,8 @@ public final class SessionModel: Identifiable {
         public var controlsHandleTimeout: Duration? = .seconds(4)
         /// Asks the device owner before protected secrets are used.
         public var owner: OwnerAuthentication = .simulated
+        /// The VPN for computers that are reached through one. Without it, they are dialled directly.
+        public var vpn: VPNController?
 
         public init(
             ladder: ConnectionLadder,
@@ -199,6 +201,8 @@ public final class SessionModel: Identifiable {
     @ObservationIgnored private var windowMovedAt: Double?
     /// A reconnect waiting for the app to return to the foreground: the attempts used so far.
     @ObservationIgnored private var heldReconnect: Int?
+    /// A first connection given up in the background, to be dialled again on return.
+    @ObservationIgnored private var isFirstConnectionHeld = false
     /// Until this uptime, just back from the background, a dropped connection is dialled again at
     /// once, without counting the attempt (once).
     @ObservationIgnored private var foregroundRedialUntil: Double?
@@ -374,6 +378,7 @@ public final class SessionModel: Identifiable {
         var configuration = computer
         if let mode = modeOverride ?? demotion { configuration.mode = mode }
         let (ladder, broker, clock) = (dependencies.ladder, prompts, dependencies.clock)
+        let (vpn, sessionID) = (dependencies.vpn, id)
         // Back ends report progress from any thread. A stream keeps the steps in the order they
         // were reported, which separate hops to the main actor would not guarantee.
         let (steps, progress) = AsyncStream<ConnectionPhase>.makeStream(bufferingPolicy: .bufferingNewest(16))
@@ -402,6 +407,13 @@ public final class SessionModel: Identifiable {
             guard let options = self?.sessionOptions(for: configuration) else { return }
             let isFirstContact = self?.isFirstContact ?? false
             do throws(ConnectionFailure) {
+                if let vpn {
+                    do throws(VPNFailure) {
+                        try await vpn.prepare(sessionID, use: configuration.vpn) { progress.yield(.connectingVPN) }
+                    } catch {
+                        throw error.connectionFailure
+                    }
+                }
                 let outcome = try await ladder.connect(to: configuration, options: options, isFirstContact: isFirstContact, prompts: broker) { progress.yield($0) }
                 guard let self, self.attempt == token, !Task.isCancelled else {
                     await outcome.close()
@@ -795,10 +807,12 @@ public final class SessionModel: Identifiable {
         captureThumbnail()
         tearDownSession()
         let ssh = takeTunnel()
-        close()
+        close(releasesVPN: false)
         Task {
             await session.disconnect()
             await ssh?.close()
+            // Only now: the goodbyes travel through it.
+            dependencies.vpn?.release(id)
         }
     }
 
@@ -827,6 +841,10 @@ public final class SessionModel: Identifiable {
             computer.tunnel.isEnabled = false
             prompts.computer = computer
             reconnect()
+        case .connectWithoutVPN:
+            computer.vpn.isEnabled = false
+            prompts.computer = computer
+            reconnect()
         case .connectWithoutVerifying:
             allowsUnverifiedIdentity = true
             reconnect()
@@ -839,9 +857,10 @@ public final class SessionModel: Identifiable {
         return true
     }
 
-    private func close() {
+    private func close(releasesVPN: Bool = true) {
         guard phase != .closed else { return }
         phase = .closed
+        if releasesVPN { dependencies.vpn?.release(id) }
         bannerTask?.cancel()
         files.sessionEnded()
         savePreferences()
@@ -912,6 +931,10 @@ public final class SessionModel: Identifiable {
             heldReconnect = nil
             foregroundRedialUntil = nil
             beginConnecting(reconnectAttempt: attemptsUsed)
+        } else if isFirstConnectionHeld {
+            isFirstConnectionHeld = false
+            foregroundRedialUntil = nil
+            beginConnecting(reconnectAttempt: nil)
         }
     }
 
@@ -939,7 +962,15 @@ public final class SessionModel: Identifiable {
             attempt += 1
             prompts.cancelPending()
             heldReconnect = max(0, shown - 1)
+        } else if let connectTask, case .connecting = phase, computer.vpn.isEnabled, dependencies.vpn?.staysConnectedInBackground == false {
+            // Going on would leave the VPN up for as long as the app is suspended.
+            connectTask.cancel()
+            self.connectTask = nil
+            attempt += 1
+            prompts.cancelPending()
+            isFirstConnectionHeld = true
         }
+        dependencies.vpn?.suspend(id)
     }
 
     public func dismissBanner() {

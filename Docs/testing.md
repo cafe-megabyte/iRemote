@@ -126,6 +126,8 @@ iOS 27.2 simulator; the iOS 27.1 one has not been tried.
   runs on an iOS 26 iPad.
 - Simulators share this Mac's network ports, so only one of them, or `iremotectl`, can hold a
   High Performance session at a time. The others get Standard.
+- The VPN needs a device, a VPN server and a network other than the computer's own: see
+  [The VPN](#the-vpn).
 - A hinge at an angle DeviceHub's poses do not offer, a real external monitor, HDR, a hardware
   keyboard on a Duo and hardware HEVC 4:4:4 decoding need a device.
 
@@ -151,6 +153,19 @@ xcrun devicectl device process launch --device <device udid> --terminate-existin
 
 `xcrun devicectl list devices` lists the devices. Launching fails while the device is locked; the
 install still succeeds. Launch arguments follow a `--`.
+
+### The VPN
+
+Tests and scenarios (`vpn`, `vpn-failed`) use `SimulatedVPN`. What iOS itself does has to be looked
+at on a device whose development profile includes Personal VPN and Access Wi-Fi Information:
+
+1. Set up the VPN in Settings. iOS asks to add a configuration, the first time only.
+2. In a computer's VPN section, Add Current Network is enabled on Wi-Fi.
+3. On that network, connecting leaves the VPN off; on cellular data, the VPN comes up first.
+4. Disconnecting turns the VPN off, and so does leaving the app for half a minute, unless Stay
+   Connected in Background is on.
+5. A VPN turned on in iOS's Settings beforehand stays on after disconnecting.
+6. With another VPN profile selected in iOS's Settings, steps 3 and 4 still hold.
 
 ## Testing by hand
 

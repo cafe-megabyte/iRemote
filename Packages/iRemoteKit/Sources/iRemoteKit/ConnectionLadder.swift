@@ -222,7 +222,7 @@ public struct ConnectionLadder: Sendable {
         case .protocolViolation:
             next.backendID != step.backendID
         case .unreachable, .timedOut, .authenticationFailed, .permissionDenied, .hostKeyRejected,
-             .localNetworkDenied, .tunnelFailed, .cancelled:
+             .localNetworkDenied, .tunnelFailed, .vpnFailed, .cancelled:
             false
         case .serverNotAuthenticated, .identityUnverifiable:
             // Whatever answered could not prove it knows the password. Any other rung would hand

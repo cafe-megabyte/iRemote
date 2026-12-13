@@ -444,6 +444,7 @@ import Testing
             func setSecret(_ secret: String, for key: SecretKey, protection: SecretProtection) throws { try base.setSecret(secret, for: key, protection: protection) }
             func removeSecret(for key: SecretKey) throws { try base.removeSecret(for: key) }
             func names(of kind: SecretKey.Kind) throws -> [String] { try base.names(of: kind) }
+            func persistentReference(for key: SecretKey) throws -> Data? { try base.persistentReference(for: key) }
         }
         let repository = ComputerRepository(container: try ComputerRepository.makeContainer(inMemory: true))
         var computer = ComputerConfiguration(name: "Studio", host: "studio-mac.local")

@@ -5,12 +5,14 @@ import SwiftUI
 import UIKit
 import iRemoteKit
 
-/// App-wide settings: input, the clipboard, looking for computers nearby, and the licences of what it is built from.
+/// App-wide settings: the connection at launch, input, the clipboard, looking for computers nearby,
+/// the VPN, and the licences of what it is built from.
 struct SettingsView: View {
     let environment: AppEnvironment
     @Environment(\.dismiss) private var dismiss
 
     @State private var preferences = SessionPreferences()
+    @State private var showsVPN = false
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -22,6 +24,19 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    Picker("Connect at Launch", selection: Binding(
+                        get: { environment.library.launchComputer?.id },
+                        set: { environment.library.setLaunchComputer($0) }
+                    )) {
+                        Text("None").tag(UUID?.none)
+                        ForEach(environment.library.records) { record in
+                            Text(record.configuration.displayName).tag(Optional(record.id))
+                        }
+                    }
+                    .disabled(environment.library.isEmpty)
+                    .accessibilityIdentifier("launch-computer")
+                }
                 Section {
                     Picker("Default Input", selection: $preferences.defaultInputPanel) {
                         ForEach(InputPanel.shown, id: \.self) { panel in
@@ -71,6 +86,7 @@ struct SettingsView: View {
                     ))
                     .accessibilityIdentifier("computers-on-this-network")
                 }
+                vpn
                 Section("About") {
                     LabeledContent("Version", value: version)
                     NavigationLink {
@@ -87,6 +103,7 @@ struct SettingsView: View {
                     Button("Done") { dismiss() }
                 }
             }
+            .sheet(isPresented: $showsVPN) { VPNFormView(controller: environment.vpn) }
             .onAppear { preferences = SessionPreferences(defaults: environment.defaults) }
             .onChange(of: preferences) { _, new in
                 // Only the input settings are this screen's; the rest is written by sessions.
@@ -98,6 +115,21 @@ struct SettingsView: View {
                 stored.clipboardMode = new.clipboardMode
                 stored.save(to: environment.defaults)
             }
+        }
+    }
+
+    private var vpn: some View {
+        @Bindable var vpn = environment.vpn
+        return Section {
+            Button(vpn.configuration == nil ? "Set Up VPN" : "Edit VPN") { showsVPN = true }
+                .accessibilityIdentifier("edit-vpn")
+            Toggle("Stay Connected in Background", isOn: $vpn.staysConnectedInBackground)
+                .disabled(vpn.configuration == nil)
+                .accessibilityIdentifier("vpn-in-background")
+        } header: {
+            Text("VPN")
+        } footer: {
+            Text("If iOS quits iRemote in the background, the VPN stays on.")
         }
     }
 }

@@ -17,6 +17,8 @@ struct ComputerEditorView: View {
 
     @State private var showsConnection = false
     @State private var showsTunnel = false
+    @State private var showsVPN = false
+    @State private var showsVPNForm = false
     @State private var showsDisplay = false
     @State private var showsAudio = false
     @State private var showsPasswordSecurity = false
@@ -41,6 +43,7 @@ struct ComputerEditorView: View {
                 passwordSecurity
                 connection
                 tunnel
+                if let controller = model.vpn { vpn(controller) }
                 display
                 audio
                 if !model.isNew {
@@ -79,6 +82,12 @@ struct ComputerEditorView: View {
             .sheet(isPresented: $showsSSHKeys, onDismiss: reloadKeys) {
                 SSHKeysView(store: sshKeys, hostKeys: hostKeys, owner: model.owner)
             }
+            .sheet(isPresented: $showsVPNForm) {
+                Task { await model.findCurrentNetwork() }
+            } content: {
+                if let controller = model.vpn { VPNFormView(controller: controller) }
+            }
+            .task { await model.findCurrentNetwork() }
             .onChange(of: focus) { _, field in
                 // A password only the owner can read is shown once they agree to it; both are
                 // unlocked by one agreement.
@@ -92,6 +101,7 @@ struct ComputerEditorView: View {
             ownerCheck = model.owner.check()
             reloadKeys()
             showsTunnel = model.isTunnelEnabled
+            showsVPN = model.configuration.vpn.isEnabled
             if model.isNew && model.address.isEmpty { focus = .address }
         }
     }
@@ -220,6 +230,47 @@ struct ComputerEditorView: View {
                 Text("Screen sharing travels inside an encrypted SSH connection. High Performance mode and audio are turned off.")
             }
         }
+    }
+
+    private func vpn(_ controller: VPNController) -> some View {
+        Section {
+            DisclosureGroup("VPN", isExpanded: $showsVPN) {
+                Toggle("Use VPN", isOn: $model.configuration.vpn.isEnabled)
+                    .disabled(!model.canChangeVPNUse)
+                    .accessibilityIdentifier("use-vpn")
+                Button(controller.configuration == nil ? "Set Up VPN" : "Edit VPN") { showsVPNForm = true }
+                    .accessibilityIdentifier("edit-vpn")
+                if model.configuration.vpn.isEnabled {
+                    Text("Except on These Wi-Fi Networks")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .accessibilityAddTraits(.isHeader)
+                    ForEach(model.configuration.vpn.directNetworks.indices, id: \.self) { index in
+                        TextField("Wi-Fi Network", text: directNetwork(at: index), prompt: Text("Network Name"))
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .accessibilityIdentifier("direct-network-\(index)")
+                    }
+                    .onDelete { model.configuration.vpn.directNetworks.remove(atOffsets: $0) }
+                    Button("Add Current Network", systemImage: "wifi") { model.addCurrentNetwork() }
+                        .disabled(!model.canAddCurrentNetwork)
+                        .accessibilityIdentifier("add-current-network")
+                    Button("Add Other Network", systemImage: "plus") { model.configuration.vpn.directNetworks.append("") }
+                        .accessibilityIdentifier("add-other-network")
+                }
+            }
+        }
+    }
+
+    /// A row may be drawn once more after it was deleted.
+    private func directNetwork(at index: Int) -> Binding<String> {
+        Binding(
+            get: {
+                let networks = model.configuration.vpn.directNetworks
+                return networks.indices.contains(index) ? networks[index] : ""
+            },
+            set: { if model.configuration.vpn.directNetworks.indices.contains(index) { model.configuration.vpn.directNetworks[index] = $0 } }
+        )
     }
 
     private var display: some View {

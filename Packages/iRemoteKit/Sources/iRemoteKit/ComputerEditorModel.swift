@@ -27,6 +27,8 @@ public final class ComputerEditorModel: Identifiable {
     public var problem: String?
     /// A ``save()`` is under way, perhaps waiting for the owner.
     public private(set) var isSaving = false
+    /// The Wi-Fi network this device was on when it was last looked up.
+    private var currentNetwork: String?
 
     private let original: ComputerConfiguration
     private var originalPassword: String
@@ -36,6 +38,8 @@ public final class ComputerEditorModel: Identifiable {
     private let clock: any AppClock
     /// Confirms the owner before a protected password is read.
     public let owner: OwnerAuthentication
+    /// The app's VPN, for its settings and the network this device is on.
+    public let vpn: VPNController?
     private let onSave: () -> Void
 
     init(
@@ -45,6 +49,7 @@ public final class ComputerEditorModel: Identifiable {
         secrets: any SecretStore,
         clock: any AppClock,
         owner: OwnerAuthentication = .simulated,
+        vpn: VPNController? = nil,
         onSave: @escaping () -> Void
     ) {
         self.isNew = isNew
@@ -59,6 +64,7 @@ public final class ComputerEditorModel: Identifiable {
         self.secrets = secrets
         self.clock = clock
         self.owner = owner
+        self.vpn = vpn
         self.onSave = onSave
         address = configuration.host
         portText = configuration.port.map(String.init) ?? ""
@@ -129,11 +135,30 @@ public final class ComputerEditorModel: Identifiable {
 
     public var isTunnelEnabled: Bool { configuration.tunnel.isEnabled }
 
+    /// Whether Use VPN can be changed: a computer that uses a VPN removed since can still be told not to.
+    public var canChangeVPNUse: Bool { vpn?.configuration != nil || configuration.vpn.isEnabled }
+
     /// The mode the picker shows: forced to Standard while the tunnel is on, without losing the
     /// user's own choice for when it is turned off again.
     public var effectiveMode: ComputerConfiguration.Mode { configuration.effectiveMode }
 
     // MARK: Intents
+
+    /// Looks up the Wi-Fi network this device is on, for ``addCurrentNetwork()``.
+    public func findCurrentNetwork() async {
+        currentNetwork = await vpn?.currentNetwork()
+    }
+
+    /// The Wi-Fi network this device is on is not among the computer's direct ones yet.
+    public var canAddCurrentNetwork: Bool {
+        currentNetwork.map { !configuration.vpn.directNetworks.contains($0) } ?? false
+    }
+
+    /// The computer is reached without the VPN from the network this device is on.
+    public func addCurrentNetwork() {
+        guard canAddCurrentNetwork, let currentNetwork else { return }
+        configuration.vpn.directNetworks.append(currentNetwork)
+    }
 
     /// Asks the device owner once, then shows the saved passwords in their fields. Returns whether
     /// they are unlocked; if the owner declines, the fields stay empty and the passwords saved.
@@ -185,6 +210,10 @@ public final class ComputerEditorModel: Identifiable {
         result.tunnel.port = UInt16(tunnelPortText) ?? 22
         result.tunnel.host = result.tunnel.host.trimmingCharacters(in: .whitespaces)
         result.tunnel.username = result.tunnel.username.trimmingCharacters(in: .whitespaces)
+        // A network's name may begin or end with a space; only empty rows and repeats go.
+        var networks: [String] = []
+        for network in result.vpn.directNetworks where !network.isEmpty && !networks.contains(network) { networks.append(network) }
+        result.vpn.directNetworks = networks
         return result
     }
 

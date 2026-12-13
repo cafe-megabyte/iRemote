@@ -38,6 +38,8 @@ mode, and works with any VNC server as a fallback.
 - **SSH.** Tunnels a session over SSH, and browses, uploads and downloads the computer's files over SFTP,
   with Ed25519, ECDSA, RSA and Secure Enclave keys, and known hosts. Passwords and keys can require
   Face ID or Touch ID and be kept out of backups; keys can also go to iCloud Keychain.
+- **VPN.** Starts an IKEv2 or IPSec VPN before connecting to a computer, except on the Wi-Fi networks
+  it is reached from directly, and stops it afterwards. Set up by hand or from a configuration profile.
 - **Files and clipboard.** Sends files to a Mac and drags them in and out with Apple's native file
   transfer; shares the clipboard on request or automatically.
 - **Input.** Touch or Mac-style trackpad, with magnify, rotate, smart zoom, swipe and momentum scrolling
@@ -60,6 +62,9 @@ or later.
 git clone <repository> && cd <repository>
 open iRemote.xcodeproj     # choose your team under Signing & Capabilities, then run the iRemote scheme
 ```
+
+To run on a device, the team needs a paid developer account: the app uses the Personal VPN and
+Access Wi-Fi Information capabilities, which a free one does not have. A simulator needs neither.
 
 `App/iRemote` and `App/iRemoteUITests` are folders Xcode keeps in step with the disk: a file
 added there belongs to its target without further steps. To sign from the command line, pass

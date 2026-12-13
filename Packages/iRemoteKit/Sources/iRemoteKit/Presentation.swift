@@ -38,18 +38,20 @@ extension ConnectionPhase {
     /// Ordinal used for progress display.
     public var order: Int {
         switch self {
-        case .openingTunnel: 0
-        case .reachingHost: 1
-        case .negotiating: 2
-        case .authenticating: 3
-        case .waitingForRemoteUser: 4
-        case .preparingDisplays: 5
-        case .startingMedia: 6
+        case .connectingVPN: 0
+        case .openingTunnel: 1
+        case .reachingHost: 2
+        case .negotiating: 3
+        case .authenticating: 4
+        case .waitingForRemoteUser: 5
+        case .preparingDisplays: 6
+        case .startingMedia: 7
         }
     }
 
     public var title: String {
         switch self {
+        case .connectingVPN: String(localized: "Connecting to VPN…", bundle: #bundle)
         case .openingTunnel: String(localized: "Opening SSH tunnel…", bundle: #bundle)
         case .reachingHost: String(localized: "Contacting computer…", bundle: #bundle)
         case .negotiating: String(localized: "Negotiating…", bundle: #bundle)
@@ -90,6 +92,7 @@ extension ConnectionFailure {
         case .hostKeyRejected: String(localized: "Host Key Not Trusted", bundle: #bundle)
         case .localNetworkDenied: String(localized: "Local Network Access Is Off", bundle: #bundle)
         case .tunnelFailed: String(localized: "SSH Tunnel Failed", bundle: #bundle)
+        case .vpnFailed: String(localized: "VPN Connection Failed", bundle: #bundle)
         case .unsupportedServer, .otherProtocol: String(localized: "Unsupported Computer", bundle: #bundle)
         case .modeUnavailable(let mode, _): String(localized: "\(mode.title) Isn’t Available", bundle: #bundle)
         case .busy: String(localized: "Computer Is Busy", bundle: #bundle)
@@ -121,6 +124,8 @@ extension ConnectionFailure {
             String(localized: "The SSH tunnel couldn’t be set up.", bundle: #bundle)
         case .tunnelFailed(let detail):
             String(localized: "The SSH tunnel couldn’t be set up. \(detail)", bundle: #bundle)
+        case .vpnFailed(let detail):
+            detail
         case .unsupportedServer(let detail), .otherProtocol(let detail):
             detail
         case .modeUnavailable(_, let reason):
@@ -144,7 +149,7 @@ extension ConnectionFailure {
         case .authenticationFailed, .permissionDenied: "person.badge.key"
         case .hostKeyRejected: "exclamationmark.shield"
         case .localNetworkDenied: "network.slash"
-        case .tunnelFailed: "lock.trianglebadge.exclamationmark"
+        case .tunnelFailed, .vpnFailed: "lock.trianglebadge.exclamationmark"
         case .unsupportedServer, .otherProtocol, .protocolViolation: "questionmark.app.dashed"
         case .serverNotAuthenticated, .identityUnverifiable: "exclamationmark.shield"
         case .notEncrypted: "lock.trianglebadge.exclamationmark"
@@ -173,6 +178,7 @@ extension ConnectionPhase {
     /// A whole sentence for each phase: a sentence put together from parts cannot be translated.
     fileprivate var timedOutMessage: String {
         switch self {
+        case .connectingVPN: String(localized: "The VPN server didn’t respond.", bundle: #bundle)
         case .openingTunnel: String(localized: "The computer stopped responding while opening the SSH tunnel.", bundle: #bundle)
         case .reachingHost: String(localized: "The computer stopped responding while being contacted.", bundle: #bundle)
         case .negotiating: String(localized: "The computer stopped responding while negotiating.", bundle: #bundle)
@@ -193,6 +199,7 @@ extension RecoveryAction {
         case .openSystemSettings: String(localized: "Open Settings", bundle: #bundle)
         case .connectWithStandardMode: String(localized: "Connect in Standard Mode", bundle: #bundle)
         case .connectWithoutTunnel: String(localized: "Connect Without SSH Tunnel", bundle: #bundle)
+        case .connectWithoutVPN: String(localized: "Connect Without VPN", bundle: #bundle)
         case .connectWithoutVerifying: String(localized: "Connect Anyway", bundle: #bundle)
         case .showHelp(let topic): topic.title
         }
@@ -205,7 +212,7 @@ extension RecoveryAction {
         case .editConnection: "pencil"
         case .openSystemSettings: "gear"
         case .connectWithStandardMode: "display"
-        case .connectWithoutTunnel: "lock.open"
+        case .connectWithoutTunnel, .connectWithoutVPN: "lock.open"
         case .connectWithoutVerifying: "exclamationmark.shield"
         case .showHelp: "questionmark.circle"
         }
@@ -319,6 +326,52 @@ extension SessionChoice {
         switch self {
         case .askToShareConsole: String(localized: "\(consoleUser) sees a request and can let you view and control what’s on screen.", bundle: #bundle)
         case .logInAsSelf: String(localized: "Use the computer in your own session.", bundle: #bundle)
+        }
+    }
+}
+
+extension VPNConfiguration.Kind {
+    public var title: String {
+        switch self {
+        case .ikev2: "IKEv2"
+        case .ipsec: "IPSec"
+        }
+    }
+}
+
+extension VPNFailure {
+    var message: String {
+        switch self {
+        case .notConfigured: String(localized: "No VPN is set up. Set one up in iRemote’s settings.", bundle: #bundle)
+        case .notAllowed: String(localized: "iOS didn’t save the VPN configuration. Try again, and choose Allow when iOS asks.", bundle: #bundle)
+        case .invalidConfiguration: String(localized: "The VPN server and the VPN’s settings don’t match. Check the type, the IDs and the shared secret.", bundle: #bundle)
+        case .signInFailed: String(localized: "The VPN server didn’t accept the sign-in.", bundle: #bundle)
+        case .notResponding: ConnectionFailure.timedOut(phase: .connectingVPN).message
+        case .cancelled: ""
+        case .other(let detail): detail
+        }
+    }
+
+    /// The failure as a connection attempt reports it. A server that does not answer may do so on a
+    /// later attempt; the rest would fail the same way.
+    var connectionFailure: ConnectionFailure {
+        switch self {
+        case .cancelled: .cancelled
+        case .notResponding: .timedOut(phase: .connectingVPN)
+        default: .vpnFailed(detail: message)
+        }
+    }
+}
+
+extension VPNProfileError {
+    var message: String {
+        switch self {
+        case .notAProfile: String(localized: "This file isn’t a configuration profile.", bundle: #bundle)
+        case .encrypted: String(localized: "This profile is encrypted.", bundle: #bundle)
+        case .noVPN: String(localized: "This profile contains no VPN.", bundle: #bundle)
+        case .unsupportedType: String(localized: "iRemote can use IKEv2 and IPSec. This profile’s VPN is of another type.", bundle: #bundle)
+        case .unsupportedSignIn: String(localized: "iRemote signs in to a VPN with a shared secret. This profile’s VPN uses another method.", bundle: #bundle)
+        case .unsupportedSecurity: String(localized: "This profile’s VPN uses encryption that iOS no longer supports.", bundle: #bundle)
         }
     }
 }

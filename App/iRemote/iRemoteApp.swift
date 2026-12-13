@@ -8,6 +8,7 @@ import iRemoteKit
 
 @main
 struct iRemoteApp: App {
+    @UIApplicationDelegateAdaptor private var delegate: AppDelegate
     @State private var bootstrap = Bootstrap()
 
     var body: some Scene {
@@ -47,11 +48,9 @@ final class Bootstrap {
         }
         try? Tips.configure([.displayFrequency(.immediate)])
         ExternalDisplayController.shared.preferredModeOverride = environment.options.externalDisplayMode
-        lifecycle = SessionLifecycle(sessions: environment.sessions)
+        lifecycle = SessionLifecycle(sessions: environment.sessions, vpn: environment.vpn)
         self.environment = environment
-        if environment.options.autoConnect {
-            environment.sessions.open(environment.autoConnectComputer)
-        }
+        environment.connectAtLaunch(isDeclined: HomeScreenAction.declinesConnection)
     }
 }
 
@@ -64,6 +63,7 @@ final class Bootstrap {
 @MainActor
 private final class SessionLifecycle {
     private let sessions: SessionStore
+    private let vpn: VPNController
     private var observers: [any NSObjectProtocol] = []
     private var backgroundTask = UIBackgroundTaskIdentifier.invalid
     private var graceTimer: Task<Void, Never>?
@@ -71,14 +71,16 @@ private final class SessionLifecycle {
     private static let gracePeriod = 25.0
     private static let goodbyeTime = 5.0
 
-    init(sessions: SessionStore) {
+    init(sessions: SessionStore, vpn: VPNController) {
         self.sessions = sessions
+        self.vpn = vpn
         let center = NotificationCenter.default
         let handlers: [(Notification.Name, @MainActor (SessionLifecycle) -> Void)] = [
             (UIApplication.willResignActiveNotification, { $0.sessions.applicationWillResignActive() }),
             (UIApplication.didEnterBackgroundNotification, { $0.didEnterBackground() }),
             (UIApplication.willEnterForegroundNotification, { $0.willEnterForeground() }),
             (UIApplication.didBecomeActiveNotification, { $0.sessions.applicationDidBecomeActive() }),
+            (UIApplication.willTerminateNotification, { $0.vpn.applicationWillTerminate() }),
         ]
         for (name, handler) in handlers {
             observers.append(center.addObserver(forName: name, object: nil, queue: nil) { [weak self] _ in

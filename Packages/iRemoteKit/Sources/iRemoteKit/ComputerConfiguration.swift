@@ -38,6 +38,15 @@ public struct ComputerConfiguration: Sendable, Hashable, Codable, Identifiable {
         public init() {}
     }
 
+    /// When the computer is reached through the app's VPN (``VPNController``).
+    public struct VPNUse: Sendable, Hashable, Codable {
+        public var isEnabled = false
+        /// Names of the Wi-Fi networks the computer is reached from directly, without the VPN.
+        public var directNetworks: [String] = []
+
+        public init() {}
+    }
+
     public var id: UUID
     /// Display name. Empty means "use the address".
     public var name: String
@@ -61,6 +70,13 @@ public struct ComputerConfiguration: Sendable, Hashable, Codable, Identifiable {
     private var retina: Bool?
     private var secondDisplay: Bool?
     private var passwordStorage: SecretProtection?
+    private var vpnUse: VPNUse?
+
+    public var vpn: VPNUse {
+        get { vpnUse ?? VPNUse() }
+        // The default is stored as none, so that choosing it again is no change.
+        set { vpnUse = newValue == VPNUse() ? nil : newValue }
+    }
 
     /// How the computer's saved passwords are kept (the remote-desktop one and its SSH ones), and
     /// the marks kept beside them. Never in iCloud Keychain, since the computer is not either.

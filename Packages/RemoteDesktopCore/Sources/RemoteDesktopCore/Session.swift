@@ -11,6 +11,8 @@ public enum SessionMode: String, Sendable, Hashable, Codable, CaseIterable {
 
 /// Steps of a connection attempt, in order, for progress display.
 public enum ConnectionPhase: Sendable, Hashable {
+    /// The device is joining the computer's network through a VPN.
+    case connectingVPN
     case openingTunnel
     case reachingHost
     case negotiating
