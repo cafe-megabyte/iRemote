@@ -944,6 +944,23 @@ private func expected(width: Int, height: Int, generation: (Int, Int) -> Int = {
         await session.disconnect()
     }
 
+    @Test func aRedrawAsksForTheWholeScreenAgainUnlessSuspended() async throws {
+        let transport = ScriptedMacTransport()
+        let session = try await AppleScreenSharingBackend().connect(request(transport))
+        let mac = transport.latest
+        func wholeScreenRequests() -> Int {
+            mac.record.withLock { $0.messages.count { $0 == .updateRequest(incremental: false, x: 0, y: 0, width: 64, height: 48) } }
+        }
+        let before = wholeScreenRequests()
+        await session.redraw()
+        await until("the request") { wholeScreenRequests() == before + 1 }
+        await session.suspend()
+        await session.redraw()
+        await until("updates to be switched off") { mac.record.withLock { $0.messages.last } == .autoUpdate(interval: .max, width: 64, height: 48) }
+        #expect(wholeScreenRequests() == before + 1)
+        await session.disconnect()
+    }
+
     /// A Mac sends a heartbeat every two seconds. One that goes quiet while the connection stays
     /// open (it lost power, the path went away) ends the session as lost, so it can reconnect.
     @Test func aMacThatGoesQuietEndsTheSessionAsLost() async throws {
@@ -1370,6 +1387,22 @@ private func expected(width: Int, height: Int, generation: (Int, Int) -> Int = {
         await session.resume()
         await until("a fresh stream") { Self.negotiation(mac) == "coco" }
         await until("its picture") { (try? Self.display(session).state) == .live }
+        await session.disconnect()
+    }
+
+    /// A redraw brings a keyframe on the stream already running; the displays are not asked for again.
+    @Test func aRedrawBringsAKeyframeOnTheSameStream() async throws {
+        let transport = Self.transport()
+        let session = try await Self.backend.connect(Self.request(transport))
+        let mac = transport.latest
+        let frames = session.frames(for: try Self.display(session).id)
+        _ = await frames.next()
+        let before = mac.media.withLock { $0.pictures[0] ?? 0 }
+        await session.redraw()
+        await until("a keyframe", timeout: .seconds(5)) { mac.media.withLock { $0.pictures[0] ?? 0 } > before }
+        let frame = try #require(await frames.next())
+        #expect(frame.damage.bounds == PixelRect(size: frame.pixelSize))
+        #expect(Self.negotiation(mac) == "co")
         await session.disconnect()
     }
 

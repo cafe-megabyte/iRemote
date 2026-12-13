@@ -147,6 +147,24 @@ public struct BackendConformance: Sendable {
                 try expect(acceptable, "after resume the session must be connected or report a lost connection, was \(state)")
             }
         },
+        Check(name: "redraw brings the whole picture again") { suite in
+            try await suite.withSession("redraw brings the whole picture again") { session, expect in
+                guard let display = session.layout.displays.first(where: { $0.state == .live }) else { return }
+                let frames = session.frames(for: display.id)
+                _ = try await suite.withTimeout("first frame") { await frames.next() }
+                await session.redraw()
+                // A back end may deliver the picture in parts.
+                let isWhole = try await suite.withTimeout("the whole picture") {
+                    var damage = DamageRegion()
+                    while let frame = await frames.next() {
+                        damage.formUnion(frame.damage)
+                        if damage.bounds == PixelRect(size: frame.pixelSize) { return true }
+                    }
+                    return false
+                }
+                try expect(isWhole, "the frame stream ended before the whole picture came again")
+            }
+        },
         Check(name: "disconnect is terminal and announced") { suite in
             let name = "disconnect is terminal and announced"
             let session = try await suite.connect(name)
@@ -179,6 +197,7 @@ public struct BackendConformance: Sendable {
             // Must be harmless after the end.
             session.input.send(.releaseAll)
             session.input.send(.text("ignored"))
+            await session.redraw()
             let late = session.events()
             let lateEnded = try await suite.withTimeout("late event subscription to end") {
                 for await _ in late {}

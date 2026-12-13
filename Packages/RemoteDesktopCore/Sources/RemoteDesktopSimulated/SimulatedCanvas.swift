@@ -152,6 +152,11 @@ final class SimulatedCanvas {
         return damage
     }
 
+    /// Makes the next ``update(to:)`` draw everything, changed or not.
+    func invalidate() {
+        drawn = nil
+    }
+
     private func draw(_ content: SimulatedDesktopContent) -> DamageRegion {
         defer { drawn = content }
         guard let previous = drawn else {

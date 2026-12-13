@@ -668,6 +668,10 @@ public final class ARDSession: RemoteSession {
         }
     }
 
+    public func redraw() async {
+        await engine.redraw()
+    }
+
     /// Returns once the connection is closed (or has had its bounded time to send what was queued).
     public func disconnect() async {
         core.finish(.userInitiated)

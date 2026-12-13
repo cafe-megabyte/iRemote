@@ -370,6 +370,7 @@ func runSession(_ arguments: Arguments) async throws {
 ///     key:cmd+space        press a key with modifiers, as a hardware keyboard would report it
 ///     text:hello world     committed text, as a software keyboard would send it
 ///     wait:1500            pause, in milliseconds
+///     redraw:              ask for the whole picture again, as the app's Redraw does
 ///     show:all  show:ID    Standard mode: show all of the Mac's displays, or the one with that id
 ///     snap:NAME            save the picture as it is now (session --output decides where)
 ///     click:400,300        primary click at a position in the first display's pixels
@@ -417,6 +418,8 @@ func runInputScript(_ script: String, on session: any RemoteSession, wantsHDR wa
             await session.suspend()
             try await Task.sleep(for: .milliseconds(Int(argument) ?? 500))
             await session.resume()
+        case "redraw":
+            await session.redraw()
         case "wait":
             try await Task.sleep(for: .milliseconds(Int(argument) ?? 500))
         case "show":

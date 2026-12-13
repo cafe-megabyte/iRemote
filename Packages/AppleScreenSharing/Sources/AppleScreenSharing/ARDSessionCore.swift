@@ -994,6 +994,11 @@ final class ARDSessionCore: Sendable, InputSink {
         shared.withLock { $0.mediaReceiver }?.requestKeyframe(leg: slot.leg)
     }
 
+    /// Starts every leg's pictures over from a keyframe, with a fresh decoder, at the user's wish.
+    func restartPictures() {
+        for slot in videoDecoders.withLock({ $0 }) { rebuild(slot, because: "a redraw was asked for") }
+    }
+
     /// A decoder's result, on a VideoToolbox thread.
     fileprivate func decoded(_ result: Result<DecodedPicture, VideoDecoderError>, leg: Int, token: UInt64) {
         guard let slot = videoDecoders.withLock({ $0.indices.contains(leg) && $0[leg].token == token ? $0[leg] : nil }) else { return }

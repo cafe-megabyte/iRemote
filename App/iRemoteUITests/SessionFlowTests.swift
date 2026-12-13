@@ -343,6 +343,16 @@ final class SessionFlowTests: XCTestCase {
     }
 
     @MainActor
+    func testRedrawKeepsTheSessionOnScreen() {
+        let app = XCUIApplication.iRemote(autoConnect: true)
+        app.remoteDisplay.waitToExist()
+        app.buttons["more-menu"].waitToExist().tap()
+        app.buttons["redraw"].waitToExist().tap()
+        XCTAssertTrue(app.buttons["redraw"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.waitForRemoteDisplay(containing: "High Performance"))
+    }
+
+    @MainActor
     func testComputersOnThisNetworkCanBeTurnedOff() {
         let app = XCUIApplication.iRemote()
         let header = app.staticTexts["On This Network"].waitToExist()

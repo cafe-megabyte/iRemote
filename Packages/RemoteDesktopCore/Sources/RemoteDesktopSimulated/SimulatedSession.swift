@@ -50,6 +50,14 @@ public final class SimulatedSession: RemoteSession {
         core.setSuspended(true)
     }
     public func resume() async { core.setSuspended(false) }
+    public func redraw() async {
+        let accepted = core.shared.withLock { shared in
+            guard shared.state == .connected else { return false }
+            shared.redraws += 1
+            return true
+        }
+        if accepted { await core.engine.redraw() }
+    }
     public func disconnect() async { core.finish(.userInitiated) }
 
     // MARK: Simulation hooks
@@ -59,6 +67,9 @@ public final class SimulatedSession: RemoteSession {
 
     /// Remote actions performed through the ``RemoteActions`` capability, in order.
     public var performedActions: [RemoteAction] { core.shared.withLock { $0.performedActions } }
+
+    /// How many times the whole picture was asked for again with ``redraw()``.
+    public var redraws: Int { core.shared.withLock { $0.redraws } }
 
     /// Every set of virtual displays asked for through ``DisplayConfiguration``, in order.
     public var requestedDisplays: [[VirtualDisplayRequest]] { core.shared.withLock { $0.requestedDisplays } }
@@ -152,6 +163,7 @@ final class SimulatedSessionCore: Sendable, InputSink {
         var pendingInput: [InputEvent] = []
         var receivedInput: [InputEvent] = []
         var performedActions: [RemoteAction] = []
+        var redraws = 0
         var requestedDisplays: [[VirtualDisplayRequest]] = []
         var remoteClipboard: [ClipboardItem] = []
         var clipboardChangeCount: UInt64 = 0
@@ -593,6 +605,12 @@ actor SimulatedEngine {
 
     /// Applies pending input and publishes a frame immediately.
     func renderNow() {
+        render(advanceCounter: false)
+    }
+
+    /// Draws every screen from nothing and publishes it whole.
+    func redraw() {
+        for screen in screens { screen.canvas.invalidate() }
         render(advanceCounter: false)
     }
 

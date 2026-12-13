@@ -650,6 +650,13 @@ public final class VNCSession: RemoteSession {
     public func suspend() async { _ = core.setSuspended(true) }
     public func resume() async { _ = core.setSuspended(false) }
 
+    /// Adaptive quality keeps the colour depth it has from here on; see
+    /// ``SwiftVNCClient/VNCClient/requestFullUpdate()``.
+    public func redraw() async {
+        let client = core.shared.withLock { $0.state == .connected ? $0.client : nil }
+        client?.requestFullUpdate()
+    }
+
     public func disconnect() async {
         guard !state.isDisconnected else { return }
         let ended = core.events.subscribe()

@@ -455,10 +455,7 @@ actor ARDEngine {
             core?.note("Adaptive quality's picture could not be decoded (\(error)); going on at Full quality")
             quality = .full
             connection.send(ClientMessage.setEncodings(Encoding.standardFull))
-            connection.send(ClientMessage.framebufferUpdateRequest(
-                incremental: false, x: 0, y: 0,
-                width: UInt16(clamping: framebuffer.size.width), height: UInt16(clamping: framebuffer.size.height)
-            ))
+            requestWholePicture()
         }
     }
 
@@ -1004,11 +1001,25 @@ actor ARDEngine {
         }
         // Either way the whole picture is wanted afresh: exact pixels in place of approximate
         // ones, or tiles the Mac and this side both start from.
-        if let framebuffer {
-            connection.send(ClientMessage.framebufferUpdateRequest(
-                incremental: false, x: 0, y: 0,
-                width: UInt16(clamping: framebuffer.size.width), height: UInt16(clamping: framebuffer.size.height)
-            ))
+        requestWholePicture()
+    }
+
+    /// Standard mode: asks for every pixel again, changed or not.
+    private func requestWholePicture() {
+        guard let framebuffer else { return }
+        connection.send(ClientMessage.framebufferUpdateRequest(
+            incremental: false, x: 0, y: 0,
+            width: UInt16(clamping: framebuffer.size.width), height: UInt16(clamping: framebuffer.size.height)
+        ))
+    }
+
+    /// Brings every display's whole picture again: the framebuffer's pixels in Standard mode, and in
+    /// High Performance a keyframe for a decoder that starts over.
+    func redraw() {
+        guard let core, core.shared.withLock({ $0.state == .connected && !$0.isSuspended }) else { return }
+        switch mode {
+        case .standard: requestWholePicture()
+        case .highPerformance: core.restartPictures()
         }
     }
 

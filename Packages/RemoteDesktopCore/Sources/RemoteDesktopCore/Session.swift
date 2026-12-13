@@ -118,6 +118,11 @@ public protocol RemoteSession: AnyObject, Sendable {
     /// session moves to `disconnected(.connectionLost)`.
     func resume() async
 
+    /// Asks the remote machine for the whole picture of every display again, changed or not, for
+    /// when what is shown has gone wrong. The last picture stays until the new one arrives, as a
+    /// frame like any other. Does nothing while suspended or disconnected.
+    func redraw() async
+
     /// Ends the session. Returns once the state is `disconnected`. Idempotent.
     func disconnect() async
 }

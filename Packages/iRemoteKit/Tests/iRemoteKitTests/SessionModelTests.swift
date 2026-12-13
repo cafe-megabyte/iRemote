@@ -65,6 +65,19 @@ import Testing
         model.disconnect()
     }
 
+    @Test func aRedrawReachesTheRemoteMachineOnlyWhileConnected() async throws {
+        let fixture = try Fixture()
+        let model = fixture.makeModel()
+        model.redraw()
+        model.start()
+        try await waitUntil { model.phase == .connected }
+        let session = fixture.backend.sessions[0]
+        #expect(session.redraws == 0)
+        model.redraw()
+        try await waitUntil { session.redraws == 1 }
+        model.disconnect()
+    }
+
     @Test func longPressIsDeliveredByTheModelsTimer() async throws {
         let fixture = try Fixture()
         let model = try await fixture.connectedModel()

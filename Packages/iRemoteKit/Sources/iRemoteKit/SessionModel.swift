@@ -986,6 +986,14 @@ public final class SessionModel: Identifiable {
         Task { try? await control.setPreset(preset) }
     }
 
+    /// Draws what is on screen again at once, and asks the remote machine for the whole picture.
+    public func redraw() {
+        guard phase == .connected, let session else { return }
+        renderer.setNeedsRender()
+        externalRenderer.setNeedsRender()
+        Task { await session.redraw() }
+    }
+
     public func perform(_ action: RemoteAction) {
         guard acceptsInput, let actions = session?.capabilities.remoteActions.value else { return }
         Task { try? await actions.perform(action) }

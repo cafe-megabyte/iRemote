@@ -176,6 +176,7 @@ package final class ScriptedServer: Sendable {
     private let extendedDesktopSizeScreenID: UInt32?
     private let offersExtendedClipboard: Bool
     private let firstFrameInZRLE: Bool
+    private let repeatsDesktop: Bool
     private let end: PipeEnd
     private let steps: Mutex<[Step]>
     private let desktop: Mutex<Desktop>
@@ -189,10 +190,12 @@ package final class ScriptedServer: Sendable {
     ///     screen of this id, as QEMU does with 0, and resizes with it while the client asks for it.
     ///   - extendedClipboard: whether the server speaks the extended clipboard.
     ///   - firstFrameInZRLE: whether the first picture comes as ZRLE rather than Raw.
+    ///   - repeatsDesktop: whether every later request that is not incremental brings the whole
+    ///     desktop again, as a real server's does, rather than only what is queued.
     package init(
         end: PipeEnd, width: Int = 64, height: Int = 48, password: String? = nil, version: String = "RFB 003.008\n",
         refusal: Refusal? = nil, failureReason: String = "Authentication failed", extendedDesktopSizeScreenID: UInt32? = nil,
-        extendedClipboard: Bool = false, firstFrameInZRLE: Bool = false
+        extendedClipboard: Bool = false, firstFrameInZRLE: Bool = false, repeatsDesktop: Bool = false
     ) {
         self.end = end
         self.password = password
@@ -202,6 +205,7 @@ package final class ScriptedServer: Sendable {
         self.extendedDesktopSizeScreenID = extendedDesktopSizeScreenID
         offersExtendedClipboard = extendedClipboard
         self.firstFrameInZRLE = firstFrameInZRLE
+        self.repeatsDesktop = repeatsDesktop
         steps = Mutex([])
         desktop = Mutex(Desktop(width: width, height: height))
     }
@@ -443,6 +447,8 @@ package final class ScriptedServer: Sendable {
                 if !sentFirstFrame, width > 0, height > 0 {
                     sentFirstFrame = true
                     try await write(firstFrameInZRLE ? zrle(width: width, height: height) : raw(x: 0, y: 0, width: width, height: height, generation: 0))
+                } else if repeatsDesktop, recorded.withLock({ $0.incrementalRequests.last }) == false {
+                    try await write(raw(x: 0, y: 0, width: width, height: height, generation: 0))
                 }
                 try await playSteps()
             }

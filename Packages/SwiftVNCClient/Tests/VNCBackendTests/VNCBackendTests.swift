@@ -92,7 +92,7 @@ private func until(_ what: String, timeout: Duration = .seconds(5), _ condition:
 
     @Test(arguments: BackendConformance.allChecks)
     func conformsToTheSessionContract(check: BackendConformance.Check) async throws {
-        let transport = ScriptedTransport()
+        let transport = ScriptedTransport { ScriptedServer(end: $0, password: $1, repeatsDesktop: true) }
         let suite = BackendConformance(backend: VNCBackend(), timeout: .seconds(10)) {
             ConnectionRequest(transport: transport, prompts: StaticPromptHandler(username: "", password: ""))
         }
@@ -578,6 +578,20 @@ private func until(_ what: String, timeout: Duration = .seconds(5), _ condition:
         await session.resume()
         #expect(await frames.next() != nil)
         #expect(transport.latest.recorded.withLock { $0.updateRequests } == requests)
+        await session.disconnect()
+    }
+
+    /// A still desktop leaves the outstanding request unanswered, so a redraw needs one of its own.
+    @Test(.timeLimit(.minutes(1))) func aRedrawAsksTheServerForTheWholeDesktop() async throws {
+        let transport = ScriptedTransport()
+        let session = try await connect(transport)
+        let server = transport.latest
+        let frames = session.frames(for: try #require(session.layout.displays.first).id)
+        _ = await frames.next()
+        await until("the request after the first picture") { server.isRequestOutstanding }
+        let requests = server.recorded.withLock { $0.incrementalRequests.count }
+        await session.redraw()
+        await until("the request for everything") { server.recorded.withLock { $0.incrementalRequests.dropFirst(requests).contains(false) } }
         await session.disconnect()
     }
 

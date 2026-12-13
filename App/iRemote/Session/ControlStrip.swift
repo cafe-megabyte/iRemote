@@ -253,6 +253,9 @@ struct ControlStrip: View {
                     .disabled(!session.isHDRAvailable)
                     .accessibilityIdentifier("high-dynamic-range")
             }
+            Button("Redraw", systemImage: "arrow.clockwise") { session.redraw() }
+                .disabled(session.phase != .connected)
+                .accessibilityIdentifier("redraw")
             if !session.features.remoteActions.isEmpty || session.features.curtain != .unavailable(.notSupportedByBackend) {
                 Section("On the Computer") {
                     ForEach(session.features.remoteActions, id: \.self) { action in
