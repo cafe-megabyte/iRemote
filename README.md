@@ -1,7 +1,10 @@
 # iRemote
 
 <p align="center">
-  <img src="Docs/images/icon.png" width="128" alt="iRemote app icon">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Docs/images/icon-dark.png">
+    <img src="Docs/images/icon.png" width="128" alt="iRemote app icon">
+  </picture>
 </p>
 
 iRemote is a remote desktop app for iPhone, iPad and iPhone Duo. It is built first for the Screen
