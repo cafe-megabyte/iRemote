@@ -343,6 +343,27 @@ final class SessionFlowTests: XCTestCase {
     }
 
     @MainActor
+    func testComputersOnThisNetworkCanBeTurnedOff() {
+        let app = XCUIApplication.iRemote()
+        let header = app.staticTexts["On This Network"].waitToExist()
+        openLibraryMenuItem(app, "Settings")
+        let nearby = app.switches["computers-on-this-network"]
+        for _ in 0..<4 where !nearby.isHittable { app.swipeUp() }
+        XCTAssertEqual(nearby.waitToExist().value as? String, "1", "computers nearby are shown by default")
+        flip(nearby)
+        XCTAssertEqual(nearby.value as? String, "0")
+        app.buttons["Done"].tap()
+        app.buttons["computer-Studio Mac"].waitToExist()
+        XCTAssertTrue(header.waitForNonExistence(timeout: 5))
+
+        openLibraryMenuItem(app, "Settings")
+        for _ in 0..<4 where !nearby.isHittable { app.swipeUp() }
+        flip(nearby.waitToExist())
+        app.buttons["Done"].tap()
+        header.waitToExist()
+    }
+
+    @MainActor
     func testSSHKeysAreMadeImportedAndListed() {
         let app = XCUIApplication.iRemote()
         app.buttons["computer-Studio Mac"].waitToExist()

@@ -11,6 +11,8 @@ import iRemoteKit
 struct LibraryActions {
     var newComputer: () -> Void
     var lookAgain: () -> Void
+    /// Whether the library looks for computers on the network at all.
+    var canLookAgain: () -> Bool
     var showSettings: () -> Void
     var showSSHKeys: () -> Void
     var showHelp: () -> Void
@@ -84,7 +86,7 @@ struct iRemoteCommands: Commands {
                 .disabled(library == nil)
             Button("Refresh") { library?.lookAgain() }
                 .keyboardShortcut("r", modifiers: .command)
-                .disabled(library == nil)
+                .disabled(library?.canLookAgain() != true)
         }
         CommandGroup(replacing: .appSettings) {
             Button("Settings…") { library?.showSettings() }

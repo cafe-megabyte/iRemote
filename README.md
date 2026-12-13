@@ -46,7 +46,7 @@ mode, and works with any VNC server as a fallback.
   below the fold on iPhone Duo.
 - **Displays.** Fits the remote display to the device, shows a second display in its own window on
   iPad, and drives an external monitor (mirrored, external only, or both displays).
-- **Discovery.** Finds Macs and SSH servers nearby with Bonjour; passwords and keys stay in the keychain.
+- **Discovery.** Finds Macs and SSH servers nearby with Bonjour, unless turned off in Settings; passwords and keys stay in the keychain.
 - **Resilience.** Falls back from High Performance to Standard on a poor network and reconnects after
   interruptions.
 

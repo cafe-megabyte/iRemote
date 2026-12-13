@@ -132,7 +132,7 @@ public final class AppEnvironment {
         self.clock = clock
         self.defaults = defaults
         self.repository = repository
-        let library = LibraryModel(repository: repository, secrets: secrets, discovery: discovery, clock: clock, owner: owner)
+        let library = LibraryModel(repository: repository, secrets: secrets, discovery: discovery, clock: clock, owner: owner, defaults: defaults)
         self.library = library
         let ladder = ConnectionLadder(registry: registry, transports: transports)
         let isUITestMode = options.isUITestMode

@@ -36,7 +36,7 @@ struct LibraryView: View {
     var body: some View {
         @Bindable var sessions = sessions
         NavigationStack {
-            content
+            refreshableContent
                 .navigationTitle("Computers")
                 .toolbar { toolbar }
                 // SwiftUI's popover tips do not show on bar buttons (iOS 26 and 27); UIKit's do.
@@ -101,6 +101,7 @@ struct LibraryView: View {
                     BarButtonTipPresenter.dismissShown { editor = library.editorForNewComputer() }
                 },
                 lookAgain: { Task { await library.refreshDiscovery() } },
+                canLookAgain: { library.isDiscoveryEnabled },
                 showSettings: { BarButtonTipPresenter.dismissShown { showsSettings = true } },
                 showSSHKeys: { BarButtonTipPresenter.dismissShown { showsSSHKeys = true } },
                 showHelp: { BarButtonTipPresenter.dismissShown { helpTopic = .enableScreenSharing } }
@@ -109,6 +110,16 @@ struct LibraryView: View {
     }
 
     // MARK: Pieces
+
+    /// Pulling to refresh looks for computers again, so there is none while the library does not look.
+    @ViewBuilder
+    private var refreshableContent: some View {
+        if library.isDiscoveryEnabled {
+            content.refreshable { await library.refreshDiscovery() }
+        } else {
+            content
+        }
+    }
 
     private var content: some View {
         ScrollView {
@@ -164,7 +175,6 @@ struct LibraryView: View {
             .padding(.horizontal)
             .padding(.vertical, 8)
         }
-        .refreshable { await library.refreshDiscovery() }
     }
 
     /// Two columns on a phone; larger cards where there is room for them. At the largest text sizes
@@ -184,7 +194,7 @@ struct LibraryView: View {
         ContentUnavailableView {
             Label("No Computers", systemImage: "desktopcomputer")
         } description: {
-            Text("No Macs discovered on the network. To add one manually, tap +.")
+            if library.isDiscoveryEnabled { Text("No Macs discovered on the network. To add one manually, tap +.") }
         } actions: {
             Button("How to Turn On Screen Sharing") { BarButtonTipPresenter.dismissShown { helpTopic = .enableScreenSharing } }
         }

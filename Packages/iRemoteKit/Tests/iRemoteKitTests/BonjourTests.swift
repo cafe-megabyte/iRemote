@@ -262,4 +262,43 @@ private final class ScriptedBrowser: BonjourBrowsing {
         await library.stopDiscovery()
         await eventually { browser.isStopped }
     }
+
+    @Test func turningDiscoveryOffStopsTheSearchAndKeepsItOffAtTheNextLaunch() async throws {
+        let suite = "BonjourTests.\(UUID().uuidString)"
+        defer { UserDefaults.standard.removePersistentDomain(forName: suite) }
+        let browser = ScriptedBrowser(addresses: addresses)
+        let library = try await makeLibrary(browser: browser, suite: suite)
+        await library.startDiscovery()
+        await eventually { browser.browsedTypes.count == 1 }
+        browser.advertise("Studio Mac")
+        try await waitUntil { library.discovered.count == 1 }
+
+        await library.setDiscoveryEnabled(false)
+        await eventually { browser.isStopped }
+        #expect(await library.discovered.isEmpty)
+        #expect(await library.discoveryState == .idle)
+
+        let nextBrowser = ScriptedBrowser(addresses: addresses)
+        let next = try await makeLibrary(browser: nextBrowser, suite: suite)
+        #expect(await !next.isDiscoveryEnabled)
+        await next.startDiscovery()
+        await next.resumeDiscovery()
+        await next.refreshDiscovery()
+        #expect(await next.discoveryState == .idle)
+        #expect(nextBrowser.browsedTypes.isEmpty)
+
+        await next.setDiscoveryEnabled(true)
+        await eventually { nextBrowser.browsedTypes.count == 1 }
+        #expect(try await makeLibrary(browser: ScriptedBrowser(), suite: suite).isDiscoveryEnabled)
+        await next.stopDiscovery()
+    }
+
+    @MainActor
+    private func makeLibrary(browser: ScriptedBrowser, suite: String) throws -> LibraryModel {
+        LibraryModel(
+            repository: ComputerRepository(container: try ComputerRepository.makeContainer(inMemory: true)),
+            secrets: InMemorySecretStore(), discovery: BonjourDiscoveryProvider(browser: browser), clock: QuickClock(),
+            defaults: try #require(UserDefaults(suiteName: suite))
+        )
+    }
 }

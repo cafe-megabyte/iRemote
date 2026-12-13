@@ -10,7 +10,7 @@ import RemoteDesktopCore
 @Observable
 public final class LibraryModel {
     public enum DiscoveryState: Sendable, Hashable {
-        /// Not looking (yet).
+        /// Not looking: not yet, or not at all (``LibraryModel/isDiscoveryEnabled``).
         case idle
         case searching
         /// The app is not allowed to use the local network.
@@ -31,6 +31,9 @@ public final class LibraryModel {
 
     public private(set) var records: [ComputerRecord] = []
     public private(set) var discoveryState: DiscoveryState = .idle
+    /// Whether the library looks for computers on the network (Settings). Off, nothing is browsed
+    /// for, so the system has no reason to ask for Local Network access on the library's behalf.
+    public private(set) var isDiscoveryEnabled: Bool
     private var found: [DiscoveredComputer] = []
 
     private let repository: ComputerRepository
@@ -38,19 +41,25 @@ public final class LibraryModel {
     private let discovery: any DiscoveryProvider
     private let clock: any AppClock
     private let owner: OwnerAuthentication
+    private let defaults: UserDefaults?
     private var discoveryTask: Task<Void, Never>?
     /// Identifiers of computers with an open session; supplied by the session store.
     public var activeComputerIDs: Set<UUID> = []
 
+    private static let discoveryEnabledKey = "library.discoveryEnabled"
+
+    /// - Parameter defaults: Where the library's settings are kept; without it they last as long as the model.
     public init(
         repository: ComputerRepository, secrets: any SecretStore, discovery: any DiscoveryProvider, clock: any AppClock,
-        owner: OwnerAuthentication = .simulated
+        owner: OwnerAuthentication = .simulated, defaults: UserDefaults? = nil
     ) {
         self.repository = repository
         self.secrets = secrets
         self.discovery = discovery
         self.clock = clock
         self.owner = owner
+        self.defaults = defaults
+        isDiscoveryEnabled = defaults?.object(forKey: Self.discoveryEnabledKey) as? Bool ?? true
         reload()
     }
 
@@ -140,10 +149,18 @@ public final class LibraryModel {
         return found.filter { !savedHosts.contains($0.host.lowercased()) }
     }
 
-    /// Starts looking for machines, if not looking already. The first call makes the system ask for
-    /// Local Network access.
+    /// Turns looking for machines on or off, at once and for later launches.
+    public func setDiscoveryEnabled(_ isEnabled: Bool) {
+        guard isEnabled != isDiscoveryEnabled else { return }
+        isDiscoveryEnabled = isEnabled
+        defaults?.set(isEnabled, forKey: Self.discoveryEnabledKey)
+        if isEnabled { startDiscovery() } else { stopDiscovery() }
+    }
+
+    /// Starts looking for machines, if that is enabled and not happening already. The first search
+    /// makes the system ask for Local Network access.
     public func startDiscovery() {
-        guard discoveryTask == nil else { return }
+        guard isDiscoveryEnabled, discoveryTask == nil else { return }
         discoveryState = .searching
         discoveryTask = Task { [weak self, discovery, clock] in
             for await event in discovery.browse() {
@@ -178,6 +195,7 @@ public final class LibraryModel {
     /// Looks again from scratch (pull to refresh). Returns once the first answers have had a moment
     /// to arrive, so the refresh indicator means something.
     public func refreshDiscovery() async {
+        guard isDiscoveryEnabled else { return }
         stopDiscovery()
         startDiscovery()
         try? await clock.sleep(for: .seconds(1.5))

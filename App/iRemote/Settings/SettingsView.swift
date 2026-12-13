@@ -5,7 +5,7 @@ import SwiftUI
 import UIKit
 import iRemoteKit
 
-/// App-wide settings: input, the clipboard, and the licences of what it is built from.
+/// App-wide settings: input, the clipboard, looking for computers nearby, and the licences of what it is built from.
 struct SettingsView: View {
     let environment: AppEnvironment
     @Environment(\.dismiss) private var dismiss
@@ -63,6 +63,13 @@ struct SettingsView: View {
                     .accessibilityIdentifier("clipboard-mode")
                 } header: {
                     Text("Clipboard Sharing")
+                }
+                Section {
+                    Toggle("Computers on This Network", isOn: Binding(
+                        get: { environment.library.isDiscoveryEnabled },
+                        set: { environment.library.setDiscoveryEnabled($0) }
+                    ))
+                    .accessibilityIdentifier("computers-on-this-network")
                 }
                 Section("About") {
                     LabeledContent("Version", value: version)
