@@ -124,10 +124,12 @@ extension XCUIApplication {
 
     /// Dismisses iOS's "Save Password?" offer, if it appears after a sign-in form. It covers the app
     /// and takes every touch until answered; whether it appears depends on the simulator's AutoFill
-    /// state. It is in the app's hierarchy, or on older systems SpringBoard's.
+    /// state. It is in the app's hierarchy, or on older systems SpringBoard's, and in the
+    /// simulator's language, not the app's: English and German are known here.
     func answerSavePasswordPrompt() {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let candidates = [buttons["Not Now"], springboard.buttons["Not Now"]]
+        let title = NSPredicate(format: "label IN %@", ["Not Now", "Später"])
+        let candidates = [buttons.matching(title).firstMatch, springboard.buttons.matching(title).firstMatch]
         guard let notNow = candidates.first(where: { $0.waitForExistence(timeout: 3) }) else { return }
         // The button exists while the sheet is still sliding in, and a tap then is lost (seen on the
         // iPhone 17 simulator, iOS 27): tap until the sheet has gone.

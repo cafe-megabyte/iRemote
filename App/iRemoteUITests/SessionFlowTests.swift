@@ -348,8 +348,10 @@ final class SessionFlowTests: XCTestCase {
         app.buttons["computer-Studio Mac"].waitToExist()
         openLibraryMenuItem(app, "Settings")
         let add = app.buttons["add-vpn"]
-        for _ in 0..<5 where !add.isHittable { app.swipeUp() }
-        XCTAssertFalse(app.switches["vpn-in-background"].waitToExist().isEnabled, "there is no VPN yet")
+        // The last row of the section; the list has no element for a row that is out of sight.
+        let background = app.switches["vpn-in-background"]
+        for _ in 0..<5 where !background.exists { app.swipeUp() }
+        XCTAssertFalse(background.waitToExist().isEnabled, "there is no VPN yet")
         add.waitToExist().tap()
         let save = app.buttons["Save"].waitToExist()
         XCTAssertFalse(save.isEnabled)
@@ -364,7 +366,9 @@ final class SessionFlowTests: XCTestCase {
         app.answerSavePasswordPrompt()
         XCTAssertTrue(app.textFields["vpn-server"].waitForNonExistence(timeout: 5))
         app.buttons["vpn-Home"].waitToExist()
-        XCTAssertTrue(app.switches["vpn-in-background"].isEnabled)
+        // The new VPN's row can push the switch out of sight.
+        for _ in 0..<3 where !background.exists { app.swipeUp() }
+        XCTAssertTrue(background.waitToExist().isEnabled)
         app.buttons["Done"].tap()
 
         app.buttons["computer-Studio Mac"].waitToExist().press(forDuration: 1.0)
