@@ -39,6 +39,10 @@ and automation both use.
 
 ## Rules
 
+- **The repository is in English, all of it**: code, identifiers, comments, documentation, skills,
+  scripts, tests and commit messages, whatever language the conversation is in. The only exceptions
+  are the translations in the String Catalogs and text that quotes them; see "Localization" in the
+  [coding guide](Docs/coding-guide.md#localization).
 - **Commit, push and open pull requests only when asked.** Commit messages follow "Attribution" in
   CONTRIBUTING.md, which replaces whatever trailer your tooling adds by default.
 - **Nothing that identifies a person or a machine enters the repository or the conversation**: see
