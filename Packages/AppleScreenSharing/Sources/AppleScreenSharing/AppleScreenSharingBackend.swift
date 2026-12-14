@@ -756,9 +756,22 @@ final class ARDClipboard: ClipboardSync {
         core?.clipboardOffers.subscribe() ?? AsyncStream { $0.finish() }
     }
 
+    func remoteContents() async throws -> [ClipboardItem]? {
+        guard let core else { throw ARDError.closedByPeer }
+        return try await core.fetchPasteboard()
+    }
+
     func sendToRemote(_ items: [ClipboardItem]) async throws {
         guard let core, !core.shared.withLock({ $0.state.isDisconnected }) else { throw ARDError.closedByPeer }
-        core.connection.send(try PasteboardArchive.message(items))
+        let message = try PasteboardArchive.message(items)
+        // While AutoPasteboard is on, a Mac may hand the contents to a helper process of its own,
+        // and its pasteboard keeps what it had. While it is off, the Mac writes them itself.
+        // Under the lock, so that two pastes cannot mix their messages.
+        core.shared.withLock { _ in
+            core.connection.send(ClientMessage.autoPasteboard(false))
+            core.connection.send(message)
+            core.connection.send(ClientMessage.autoPasteboard(true))
+        }
     }
 }
 

@@ -753,7 +753,14 @@ on a touch screen. Screen Sharing.app sends them only when the server's bitmap l
   announced with `MiscStatus` 2 and fetched by the viewer.
 - **A pasteboard archive must be a zlib stream that is sync-flushed and not finished.** A complete
   stream (final block and checksum) is silently ignored. Verified both ways.
-- A Mac does not announce a pasteboard change the viewer itself made.
+- **Contents sent while AutoPasteboard is on may never reach the Mac's pasteboard.** In a Standard
+  session the Mac still held its old contents 1.5 s later, and after sending them again; with
+  AutoPasteboard switched off just before and on again just after, it held the new ones at the first
+  fetch, 45 to 120 ms later. ScreensharingAgent hands the contents to its helper process
+  (SSPasteboardHelper) while AutoPasteboard is on and the helper is connected, and otherwise writes
+  them itself *(static analysis)*, so a Mac whose helper is not running takes them either way.
+- A Mac does not announce a pasteboard change the viewer itself made, except when AutoPasteboard is
+  switched on again after it: `MiscStatus` 2 then follows within about 1.5 s.
 - Screen Sharing.app does not fetch the pasteboard on `MiscStatus` 2 *(captured)*: with AutoPasteboard
   on, the Mac sends it.
 

@@ -100,8 +100,14 @@ public struct RemoteClipboardOffer: Sendable {
 public protocol ClipboardSync: Sendable {
     /// Remote clipboard changes, newest only.
     func remoteOffers() -> AsyncStream<RemoteClipboardOffer>
+    /// What the remote clipboard holds now; `nil` when the protocol has no way to ask.
+    func remoteContents() async throws -> [ClipboardItem]?
     /// Replaces the remote clipboard. An empty array clears it.
     func sendToRemote(_ items: [ClipboardItem]) async throws
+}
+
+extension ClipboardSync {
+    public func remoteContents() async throws -> [ClipboardItem]? { nil }
 }
 
 // MARK: - Files

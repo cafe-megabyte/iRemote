@@ -285,7 +285,7 @@ final class ScriptedMac: Sendable {
         case pointer(mask: UInt8, x: Int, y: Int)
         case mode(UInt16)
         case autoUpdate(interval: UInt32, width: Int, height: Int)
-        case autoPasteboard
+        case autoPasteboard(Bool)
         case setDisplay(UInt32?)
         case encryption(command: UInt16)
         case framed(type: UInt8, length: Int)
@@ -658,8 +658,15 @@ final class ScriptedMac: Sendable {
             try reader.skip(command == 1 ? 8 : 4)
             return .encryption(command: command)
         case ClientMessageType.autoPasteboard:
-            try reader.skip(7)
-            return .autoPasteboard
+            try reader.skip(1)
+            let command = try reader.u16()
+            try reader.skip(4)
+            return .autoPasteboard(command == 1)
+        case ClientMessageType.pasteboardData:
+            try reader.skip(11)
+            let length = Int(try reader.u32())
+            try reader.skip(length)
+            return .framed(type: type, length: length)
         case ClientMessageType.event2:
             try reader.skip(1)
             let length = try reader.u16()

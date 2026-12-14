@@ -18,6 +18,10 @@ struct SystemPasteboard: LocalPasteboard {
         get async { await MainActor.run { UIPasteboard.general.contains(pasteboardTypes: [PasteboardType.concealed]) } }
     }
 
+    var isEmpty: Bool {
+        get async { await MainActor.run { UIPasteboard.general.numberOfItems == 0 } }
+    }
+
     func contains(_ type: String) async -> Bool {
         await MainActor.run { UIPasteboard.general.contains(pasteboardTypes: [type]) }
     }

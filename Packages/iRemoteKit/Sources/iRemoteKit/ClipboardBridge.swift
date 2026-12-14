@@ -14,7 +14,8 @@ public enum ClipboardMode: String, Sendable, Hashable, Codable, CaseIterable {
     case explicit
     /// As `explicit`, and in addition whatever this device copies is sent as soon as iRemote sees it.
     /// Reading the clipboard without a paste gesture makes iOS ask "Allow Paste?" each time the
-    /// contents came from another app. Contents marked as concealed (passwords) are never sent this way.
+    /// contents came from another app. Contents marked as concealed (passwords) are never sent this
+    /// way, nor are those that Universal Clipboard brought here.
     case automatic
     /// Nothing is shared in either direction.
     case off
@@ -32,6 +33,8 @@ public enum ClipboardMode: String, Sendable, Hashable, Codable, CaseIterable {
 public enum PasteboardType {
     /// Set by password managers on what they copy: the item must not be synced or shown.
     public static let concealed = "org.nspasteboard.ConcealedType"
+    /// Set by the system on what Universal Clipboard brought here from another device.
+    public static let universalClipboard = "com.apple.is-remote-clipboard"
 }
 
 /// The clipboard side of one session: carries remote copies to this device, notices when this
@@ -40,8 +43,9 @@ public enum PasteboardType {
 /// Echoes are suppressed in both directions: what iRemote itself wrote to the local pasteboard never
 /// counts as a local change (so it is neither flagged nor sent back), and a remote offer that only
 /// repeats what was just sent from here is not written again. A Mac also announces its clipboard
-/// again, unchanged, after clicks and copy shortcuts; such a repeat is never written, so it cannot
-/// replace something copied here since.
+/// again, unchanged, after clicks and copy shortcuts; such a repeat never replaces what this device
+/// holds, which may have been copied since. What the remote clipboard held when the session opened
+/// counts as known, so its first announcement is a repeat too.
 ///
 /// On a session that is not encrypted, ``ClipboardMode/automatic`` acts as
 /// ``ClipboardMode/explicit``: what is copied here (passwords included) crosses the network only
@@ -83,8 +87,8 @@ public final class ClipboardBridge {
     /// still iRemote's.
     @ObservationIgnored private var ownStamp: String?
     @ObservationIgnored private var lastSent: [ClipboardItem]?
-    /// The last contents the remote computer delivered, as it delivered them; kept across
-    /// reconnects, which deliver the remote clipboard again.
+    /// What the remote clipboard is known to hold, as the remote computer delivered it; kept
+    /// across reconnects, which deliver the remote clipboard again.
     @ObservationIgnored private var lastRemote: [ClipboardItem]?
     /// What the local clipboard held at a change count, as iRemote last wrote it there.
     @ObservationIgnored private var lastWritten: (items: [ClipboardItem], changeCount: Int)?
@@ -117,7 +121,9 @@ public final class ClipboardBridge {
         sendsAutomatically = mode == .automatic && isEncrypted
         let token = generation
         tasks.append(Task { [weak self] in
-            for await offer in sync.remoteOffers() {
+            let offers = sync.remoteOffers()
+            await self?.learnRemoteContents(from: sync, token: token)
+            for await offer in offers {
                 guard let self, self.generation == token else { return }
                 await self.receive(offer, token: token)
             }
@@ -150,17 +156,29 @@ public final class ClipboardBridge {
         if active { Task { await checkLocalPasteboard() } }
     }
 
+    /// Notes what the remote clipboard holds as the session opens, without writing it here: only
+    /// then can an announcement of the same contents be told from a copy.
+    private func learnRemoteContents(from sync: any ClipboardSync, token: Int) async {
+        guard lastRemote == nil, lastSent == nil, let items = try? await sync.remoteContents(),
+              generation == token, lastRemote == nil, lastSent == nil else { return }
+        lastRemote = items
+    }
+
     private func receive(_ offer: RemoteClipboardOffer, token: Int) async {
+        let knownBefore = lastRemote, sendsBefore = sendCount
         guard let items = try? await offer.load(), !items.isEmpty, generation == token else { return }
-        // A repeat of the remote clipboard is not news: either this device still holds it, or
-        // what was copied here since is newer and must stay.
+        // Asked for before something was sent from here, and since replaced by it.
+        if sendCount != sendsBefore, items == knownBefore { return }
+        // A repeat of the remote clipboard is not news: what this device holds is either the same
+        // or was copied here, and must stay.
         let isRepeat = items == lastRemote
         lastRemote = items
-        // A server that announces our own write as a change of its clipboard would otherwise bounce
-        // it straight back.
-        if isRepeat || items == lastSent { return }
+        if isRepeat, await !pasteboard.isEmpty { return }
         let converted = await Task.detached(priority: .userInitiated) { ClipboardConversion.incoming(items) }.value
         guard generation == token, !converted.isEmpty else { return }
+        // A server that announces our own write as a change of its clipboard would otherwise bounce
+        // it straight back.
+        if let lastSent, Self.isEcho(converted, of: lastSent) { return }
         if let lastWritten, lastWritten.items == converted, await pasteboard.changeCount == lastWritten.changeCount { return }
         isWriting = true
         writes += 1
@@ -176,6 +194,15 @@ public final class ClipboardBridge {
         lastWritten = (converted, count)
         lastSent = nil
         hasUnsentChange = false
+    }
+
+    /// Whether `received` is what was sent from here. A Mac adds types of its own to what it was
+    /// given (a text comes back in UTF-16 and as traditional Mac text too), so only the types that
+    /// were sent are compared.
+    private static func isEcho(_ received: [ClipboardItem], of sent: [ClipboardItem]) -> Bool {
+        received.count == sent.count && zip(received, sent).allSatisfy { received, sent in
+            sent.representations.allSatisfy { received.representations[$0.key] == $0.value }
+        }
     }
 
     /// Looks at the local change count; flags a change, and in automatic mode sends it.
@@ -196,7 +223,11 @@ public final class ClipboardBridge {
         // Whatever happens next, this change has had its turn: a refused paste prompt must not come
         // back every second.
         acknowledgedChangeCount = count
-        if await pasteboard.isConcealed {
+        // Universal Clipboard brings back whatever a Mac on the same Apple Account was just sent:
+        // sending that again would never end.
+        let isConcealed = await pasteboard.isConcealed
+        let cameFromAnotherDevice = await pasteboard.contains(PasteboardType.universalClipboard)
+        if isConcealed || cameFromAnotherDevice {
             // Never sent by itself; the user can still paste it on purpose.
             hasUnsentChange = true
             return

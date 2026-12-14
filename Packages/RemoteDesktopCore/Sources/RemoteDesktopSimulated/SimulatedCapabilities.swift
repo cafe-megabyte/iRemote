@@ -77,6 +77,10 @@ struct SimulatedClipboard: ClipboardSync {
         core.clipboardOffers.subscribe()
     }
 
+    func remoteContents() async throws -> [ClipboardItem]? {
+        core.shared.withLock { $0.remoteClipboard }
+    }
+
     func sendToRemote(_ items: [ClipboardItem]) async throws {
         guard !core.shared.withLock({ $0.state.isDisconnected }) else { throw SimulationError.sessionEnded }
         // Our own write must not come back as a remote change.

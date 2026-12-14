@@ -546,10 +546,13 @@ final class SessionFlowTests: XCTestCase {
     /// the test times out, so the ⌘V half runs on iOS 27 and later.
     @MainActor
     func testClipboardHardwarePasteAndPasteControl() {
+        // The simulated Mac's clipboard arrives as it connects only where there is nothing to replace.
+        UIPasteboard.general.items = []
         let app = XCUIApplication.iRemote(autoConnect: true)
         app.remoteDisplay.waitToExist()
         XCTAssertTrue(app.waitForRemoteDisplay(containing: "High Performance"))
-        // The simulated Mac puts something on the clipboard as it connects; let that land first.
+        app.waitForTheMacsCopy()
+        // Long enough for the app to look at the clipboard again.
         Thread.sleep(forTimeInterval: 2)
         XCTAssertFalse(app.element("clipboard-changed").exists, "a remote copy is not news")
 

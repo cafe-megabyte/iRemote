@@ -131,7 +131,7 @@ private func expected(width: Int, height: Int, generation: (Int, Int) -> Int = {
         #expect(seen.logins.map(\.password) == ["s3cret"])
         #expect(seen.isEncrypted)
         // The prelude goes in clear and in this order; a Mac ignores parts of it otherwise.
-        #expect(seen.prelude == [.framed(type: 0x21, length: 62), .mode(1), .autoPasteboard, .encryption(command: 1), .encryption(command: 2)])
+        #expect(seen.prelude == [.framed(type: 0x21, length: 62), .mode(1), .autoPasteboard(true), .encryption(command: 1), .encryption(command: 2)])
         #expect(seen.messages.first == .setPixelFormat)
         #expect(seen.messages.contains(.updateRequest(incremental: false, x: 0, y: 0, width: 64, height: 48)))
 
@@ -1087,6 +1087,31 @@ private func expected(width: Int, height: Int, generation: (Int, Int) -> Int = {
         }
         #expect(last?.remoteMoves == 2)
         #expect(last?.position == PixelPoint(x: 50, y: 5))
+        await session.disconnect()
+    }
+
+    /// With AutoPasteboard on, a Mac may never put what it gets on its pasteboard. ⌘V must find it there.
+    @Test func aPasteboardIsSentWithAutoPasteboardOffAndAheadOfTheKeys() async throws {
+        let transport = ScriptedMacTransport()
+        let session = try await AppleScreenSharingBackend().connect(request(transport))
+        let mac = transport.latest
+        func sent() -> [ScriptedMac.Received] {
+            mac.record.withLock { $0.messages }.filter {
+                switch $0 {
+                case .autoPasteboard, .framed(type: 0x1f, _), .key: true
+                default: false
+                }
+            }
+        }
+        try await #require(session.capabilities.clipboard.value).sendToRemote([ClipboardItem(text: "new")])
+        session.input.send(.key(KeyEvent(key: .v, charactersIgnoringModifiers: "v", phase: .down)))
+        await until("the key") { sent().count >= 4 }
+        let messages = sent()
+        try #require(messages.count == 4)
+        #expect(messages[0] == .autoPasteboard(false))
+        guard case .framed(type: 0x1f, _) = messages[1] else { Issue.record("no pasteboard: \(messages)"); return }
+        #expect(messages[2] == .autoPasteboard(true))
+        guard case .key = messages[3] else { Issue.record("no key: \(messages)"); return }
         await session.disconnect()
     }
 

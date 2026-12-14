@@ -309,6 +309,8 @@ public protocol LocalPasteboard: Sendable {
     /// Whether the contents are marked as concealed (``PasteboardType/concealed``), as password
     /// managers do. Must not show the system paste confirmation.
     var isConcealed: Bool { get async }
+    /// Whether there is nothing on the pasteboard. Must not show the system paste confirmation.
+    var isEmpty: Bool { get async }
     /// Whether an item has a representation of `type`. Must not show the system paste confirmation.
     func contains(_ type: String) async -> Bool
     /// Reads the contents. On iOS this may show the system paste confirmation.
@@ -333,6 +335,8 @@ public actor InMemoryPasteboard: LocalPasteboard {
     public var isConcealed: Bool {
         items.contains { $0.representations[PasteboardType.concealed] != nil }
     }
+
+    public var isEmpty: Bool { items.isEmpty }
 
     public func contains(_ type: String) -> Bool {
         items.contains { $0.representations[type] != nil }

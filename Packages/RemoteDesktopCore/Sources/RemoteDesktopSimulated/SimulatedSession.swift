@@ -78,7 +78,12 @@ public final class SimulatedSession: RemoteSession {
 
     /// Makes the simulated machine copy text, as if its user pressed Command-C.
     public func simulateRemoteCopy(_ text: String) {
-        core.setRemoteClipboard([ClipboardItem(text: text)], announce: true)
+        simulateRemoteCopy([ClipboardItem(text: text)])
+    }
+
+    /// The remote side announces `items`, as after a copy or when it repeats what it holds.
+    public func simulateRemoteCopy(_ items: [ClipboardItem]) {
+        core.setRemoteClipboard(items, announce: true)
     }
 
     /// Ends the session as if the remote side or the network did it.

@@ -32,6 +32,16 @@ import Testing
         await fixture.pasteboard.write(items, localOnly: false)
     }
 
+    /// A text as a Mac hands it over: in four types, whatever it was sent as.
+    private func macText(_ text: String) throws -> [ClipboardItem] {
+        [ClipboardItem(representations: [
+            "public.utf8-plain-text": Data(text.utf8),
+            "public.utf16-external-plain-text": try #require(text.data(using: .utf16)),
+            "public.utf16-plain-text": try #require(text.data(using: .utf16LittleEndian)),
+            "com.apple.traditional-mac-plain-text": Data(text.utf8),
+        ])]
+    }
+
     /// Lets a few polls of the local change count go by.
     private func settle() async throws {
         try await Task.sleep(for: .milliseconds(80))
@@ -177,6 +187,64 @@ import Testing
         model.disconnect()
     }
 
+    /// Copied here, then connected: what the Mac held all along does not replace it, however often
+    /// it is announced. What is copied there afterwards does.
+    @Test(arguments: [ClipboardMode.explicit, .automatic])
+    func whatTheMacAlreadyHeldDoesNotReplaceACopyMadeBeforeConnecting(mode: ClipboardMode) async throws {
+        let fixture = try fixture(mode: mode, remoteText: "old, on the Mac")
+        await copyLocally(fixture, [ClipboardItem(text: "from the phone")])
+        let model = try await connected(fixture)
+        let session = fixture.backend.sessions[0]
+        try await settle()
+        session.simulateRemoteCopy("old, on the Mac")
+        try await settle()
+        #expect(await fixture.pasteboard.items.first?.text == "from the phone")
+
+        session.simulateRemoteCopy("new, on the Mac")
+        try await waitUntil { await fixture.pasteboard.items.first?.text == "new, on the Mac" }
+        model.disconnect()
+    }
+
+    /// After a paste the Mac holds the pasted text, in more types than it was sent in, and
+    /// announces it after a click like anything else it holds.
+    @Test func everyNewCopyIsPastedThoughTheMacKeepsAnnouncingTheLastOne() async throws {
+        let fixture = try fixture(mode: .explicit, remoteText: "old, on the Mac")
+        await copyLocally(fixture, [ClipboardItem(text: "before the session")])
+        let model = try await connected(fixture)
+        let session = fixture.backend.sessions[0]
+        try await settle()
+        var held = session.remoteClipboard
+        for round in 1...3 {
+            await copyLocally(fixture, [ClipboardItem(text: "copy \(round)")])
+            try await waitUntil { model.clipboard.hasUnsentChange }
+            session.simulateRemoteCopy(held)
+            try await settle()
+            #expect(model.clipboard.hasUnsentChange)
+            model.paste(try #require(await fixture.pasteboard.items.first?.text))
+            try await waitUntil { !model.clipboard.hasUnsentChange && model.clipboard.sendCount == round }
+            #expect(session.remoteClipboard.first?.text == "copy \(round)")
+            held = try macText("copy \(round)")
+        }
+        model.disconnect()
+    }
+
+    /// The Mac's contents were on their way when the user pasted: they are from before the paste.
+    @Test func contentsFetchedBeforeAPasteDoNotReplaceWhatWasPasted() async throws {
+        let pasteboard = InMemoryPasteboard()
+        let sync = SlowToLoad(held: try macText("old, on the Mac"))
+        let bridge = ClipboardBridge(mode: .explicit, pasteboard: pasteboard, clock: SystemClock(), pollInterval: .milliseconds(10))
+        await pasteboard.write([ClipboardItem(text: "from the phone")], localOnly: false)
+        bridge.connected(sync, isEncrypted: true)
+        try await settle()
+        sync.announce()
+        try await waitUntil { sync.isLoading }
+        try await bridge.sendPasted([ClipboardItem(text: "from the phone")])
+        sync.finishLoading()
+        try await settle()
+        #expect(await pasteboard.items.first?.text == "from the phone")
+        bridge.disconnected()
+    }
+
     // MARK: Local to remote, explicit
 
     @Test func explicitFlagsALocalChangeButSendsNothingUntilPasted() async throws {
@@ -228,6 +296,27 @@ import Testing
         try await waitUntil { await fixture.pasteboard.items.first?.text == "from the Mac" }
         try await settle()
         #expect(await fixture.pasteboard.readCount == 1)
+        model.disconnect()
+    }
+
+    /// A Mac on the same Apple Account hands everything it is sent back through Universal
+    /// Clipboard. Sending that again would never end.
+    @Test func automaticDoesNotSendWhatUniversalClipboardBringsBack() async throws {
+        let fixture = try fixture(mode: .automatic)
+        let model = try await connected(fixture)
+        let session = fixture.backend.sessions[0]
+        let image = Data([1, 2, 3])
+        await copyLocally(fixture, [ClipboardItem(representations: ["public.png": image])])
+        try await waitUntil { model.clipboard.sendCount == 1 }
+        for _ in 1...3 {
+            await copyLocally(fixture, [ClipboardItem(representations: ["public.png": image, "com.apple.is-remote-clipboard": Data()])])
+            try await settle()
+        }
+        #expect(model.clipboard.sendCount == 1)
+        #expect(await fixture.pasteboard.readCount == 1, "reading it makes iOS fetch it from the other device")
+
+        await copyLocally(fixture, [ClipboardItem(text: "copied here next")])
+        try await waitUntil { session.remoteClipboard.first?.text == "copied here next" }
         model.disconnect()
     }
 
@@ -454,6 +543,35 @@ import Testing
     }
 }
 
+/// A remote clipboard whose contents arrive only when told to.
+@MainActor
+private final class SlowToLoad: ClipboardSync {
+    private let held: [ClipboardItem]
+    private let offers = AsyncStream.makeStream(of: RemoteClipboardOffer.self)
+    private var load: CheckedContinuation<Void, Never>?
+    var isLoading: Bool { load != nil }
+
+    init(held: [ClipboardItem]) { self.held = held }
+
+    func announce() {
+        offers.continuation.yield(RemoteClipboardOffer(changeCount: 1, typeIdentifiers: []) { await self.loaded() })
+    }
+
+    func finishLoading() {
+        load?.resume()
+        load = nil
+    }
+
+    private func loaded() async -> [ClipboardItem] {
+        await withCheckedContinuation { load = $0 }
+        return held
+    }
+
+    nonisolated func remoteOffers() -> AsyncStream<RemoteClipboardOffer> { offers.stream }
+    nonisolated func remoteContents() async throws -> [ClipboardItem]? { held }
+    nonisolated func sendToRemote(_ items: [ClipboardItem]) async throws {}
+}
+
 /// A clipboard on which another app copies something the moment iRemote's first write is done.
 private actor CopiedOverAfterWrite: LocalPasteboard {
     private(set) var items: [ClipboardItem] = []
@@ -461,6 +579,8 @@ private actor CopiedOverAfterWrite: LocalPasteboard {
     private var hasBeenCopiedOver = false
 
     var isConcealed: Bool { false }
+
+    var isEmpty: Bool { items.isEmpty }
 
     func contains(_ type: String) -> Bool { items.contains { $0.representations[type] != nil } }
 
@@ -499,6 +619,8 @@ private actor SlowToCount: LocalPasteboard {
 
     var isConcealed: Bool { false }
 
+    var isEmpty: Bool { items.isEmpty }
+
     func contains(_ type: String) -> Bool { items.contains { $0.representations[type] != nil } }
 
     func read() -> [ClipboardItem] { items }
@@ -519,6 +641,8 @@ private actor CatchesUpLate: LocalPasteboard {
     func catchUp() { changeCount += 2 }
 
     var isConcealed: Bool { false }
+
+    var isEmpty: Bool { items.isEmpty }
 
     func contains(_ type: String) -> Bool { items.contains { $0.representations[type] != nil } }
 
