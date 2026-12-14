@@ -280,12 +280,17 @@ There is no continuous integration; `Scripts/test.sh` and, for changes to the UI
 are run before a change goes in. A release is archived with Product › Archive in Xcode and uploaded
 to App Store Connect from the Organizer.
 
-The version is `MARKETING_VERSION` in the project's build settings and is changed by hand. The build
-number is the local time of the build, `yyyyMMdd.HHmmss`: the aggregate target Generate Build Number
-writes it to `BuildNumber.c` in the project's temporary folder as the macro `BUILD_NUMBER_VALUE`, and
-the Info.plist preprocessor puts it into `CFBundleVersion`. A new target with an Info.plist needs:
+The version is `MARKETING_VERSION` in `Config/Version.xcconfig`, the base configuration of the whole
+project, and is changed there by hand. A version entered in a target's General tab is stored in the
+target and overrides it.
 
-- a dependency on Generate Build Number;
-- its own `INFOPLIST_FILE`, with `BUILD_NUMBER_VALUE` as the `CFBundleVersion`, written without `$(…)`;
-- the build settings `GENERATE_INFOPLIST_FILE = NO`, `INFOPLIST_PREPROCESS = YES` and
-  `INFOPLIST_PREFIX_HEADER = $(PROJECT_TEMP_DIR)/BuildNumber.c`.
+The build number is the local time of the build, `yyyyMMdd.HHmmss`. The scheme's build pre-action runs
+`Scripts/bump_build_number.sh`, which writes a new `CURRENT_PROJECT_VERSION` to the git-ignored
+`Config/BuildNumber.xcconfig` before Xcode reads the build settings, so the number applies to that
+build and to all of its targets. To keep the number for the next build, set `KEEP_BUILD_NUMBER = YES`
+in that file; the build after it gets a new number again. The pre-action's output is in
+`/tmp/iRemote-build-number.log`, and no such file means that it did not run.
+
+A new scheme needs the same pre-action: Edit Scheme › Build › Pre-actions, the script
+`"$PROJECT_DIR/Scripts/bump_build_number.sh"`, and the app's target under "Provide build settings
+from". A build through a scheme without it keeps the last number.
