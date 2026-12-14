@@ -162,6 +162,7 @@ public final class AppEnvironment {
             library?.activeComputerIDs = sessions?.activeComputerIDs ?? []
             library?.reload()
         }
+        repository.onThumbnailSaved = { [weak library] in library?.reload() }
     }
 
     /// The environment for a launch: simulated when the arguments name a scenario or ask for UI-test

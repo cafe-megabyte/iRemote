@@ -15,7 +15,7 @@ public final class SessionStore {
     public var editRequest: UUID?
 
     @ObservationIgnored private let makeDependencies: () -> SessionModel.Dependencies
-    /// Called when a session closes, so the library can refresh thumbnails and dates.
+    /// Called when a session closes, so the library can refresh its dates.
     @ObservationIgnored public var onSessionClosed: (() -> Void)?
 
     /// Told of every session that connects, and of its end.

@@ -353,6 +353,18 @@ import Testing
         #expect(environment.sessions.presented == nil)
     }
 
+    /// The thumbnail is encoded in the background and saved after the session has closed.
+    @Test func theLibraryShowsTheThumbnailOfASessionThatJustClosed() async throws {
+        let environment = await AppEnvironment.make(arguments: ["iRemote", "-iRemoteUITestMode"], pasteboard: InMemoryPasteboard())
+        let computer = environment.autoConnectComputer
+        environment.repository.setThumbnail(nil, id: computer.id)
+        environment.library.reload()
+        let session = environment.sessions.open(computer)
+        try await waitUntil { session.hasFirstFrame }
+        session.disconnect()
+        try await waitUntil { environment.library.items.first { $0.id == computer.id }?.record.thumbnail != nil }
+    }
+
     @Test func theEmptyScenarioHasNoComputers() async {
         let environment = await AppEnvironment.make(arguments: ["iRemote", "-iRemoteScenario", "empty"], pasteboard: InMemoryPasteboard())
         #expect(environment.library.isEmpty)

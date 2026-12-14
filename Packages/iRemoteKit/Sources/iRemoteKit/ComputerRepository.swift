@@ -51,6 +51,9 @@ public final class SavedComputer {
 public final class ComputerRepository {
     public let container: ModelContainer
     private var context: ModelContext { container.mainContext }
+    /// Called when a thumbnail has been saved. A session's last one is encoded in the background and
+    /// arrives after the session has closed.
+    public var onThumbnailSaved: (() -> Void)?
 
     public init(container: ModelContainer) {
         self.container = container
@@ -101,6 +104,7 @@ public final class ComputerRepository {
         guard let existing = model(id: id) else { return }
         existing.thumbnail = data
         try? context.save()
+        onThumbnailSaved?()
     }
 
     private func model(id: UUID) -> SavedComputer? {
