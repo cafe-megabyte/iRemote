@@ -508,8 +508,9 @@ private struct SeededGenerator: RandomNumberGenerator {
 
 // MARK: - Settings around it
 
+/// Serialised: simulated environments keep their settings, the chosen computer among them, in one place.
 @MainActor
-@Suite struct VPNAndLaunchSettingsTests {
+@Suite(.serialized) struct VPNAndLaunchSettingsTests {
     private func environment(_ scenario: String = "vpn") async -> AppEnvironment {
         await AppEnvironment.make(arguments: ["iRemote", "-iRemoteUITestMode", "-iRemoteScenario", scenario], pasteboard: InMemoryPasteboard())
     }
@@ -575,6 +576,50 @@ private struct SeededGenerator: RandomNumberGenerator {
         environment.connectAtLaunch(isDeclined: false)
         #expect(environment.sessions.presented?.computer.id == SeedData.macMiniID)
         environment.sessions.presented?.disconnect()
+    }
+
+    @Test func theChosenComputerIsConnectedToOnReturn() async throws {
+        let environment = await environment("hp")
+        environment.connectOnReturn(isDeclined: false)
+        #expect(environment.sessions.sessions.isEmpty, "none is chosen at first")
+        environment.library.setLaunchComputer(SeedData.macMiniID)
+        environment.connectAtLaunch(isDeclined: false)
+        let first = try #require(environment.sessions.presented)
+        try await waitUntil { first.phase == .connected }
+        environment.connectOnReturn(isDeclined: false)
+        #expect(environment.sessions.presented === first && first.phase == .connected, "an open session stays as it is")
+        first.disconnect()
+        #expect(environment.sessions.sessions.isEmpty)
+        environment.connectOnReturn(isDeclined: true)
+        #expect(environment.sessions.sessions.isEmpty)
+        environment.connectOnReturn(isDeclined: false)
+        let second = try #require(environment.sessions.presented)
+        #expect(second !== first && second.computer.id == SeedData.macMiniID)
+        try await waitUntil { second.phase == .connected }
+        second.disconnect()
+    }
+
+    @Test func returningLeavesASessionWithAnotherComputerAlone() async throws {
+        let environment = await environment("hp")
+        environment.library.setLaunchComputer(SeedData.macMiniID)
+        let other = environment.sessions.open(environment.autoConnectComputer)
+        #expect(other.computer.id != SeedData.macMiniID)
+        environment.connectOnReturn(isDeclined: false)
+        #expect(environment.sessions.sessions.count == 1 && environment.sessions.presented === other)
+        other.disconnect()
+    }
+
+    @Test(arguments: [("unreachable", true), ("local-network-denied", false)])
+    func returningRetriesAFailureThatMayHavePassed(scenario: String, retries: Bool) async throws {
+        let environment = await environment(scenario)
+        environment.library.setLaunchComputer(environment.autoConnectComputer.id)
+        environment.connectAtLaunch(isDeclined: false)
+        let session = try #require(environment.sessions.presented)
+        func hasFailed() -> Bool { if case .failed = session.phase { true } else { false } }
+        try await waitUntil { hasFailed() }
+        environment.connectOnReturn(isDeclined: false)
+        #expect(session.phase.isConnecting == retries && hasFailed() != retries)
+        session.disconnect()
     }
 
     @Test func theChoiceIsKeptAndGoesWithItsComputer() async {

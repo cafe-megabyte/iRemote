@@ -81,7 +81,8 @@ public final class LibraryModel {
 
     public var now: Date { clock.now }
 
-    /// The computer the app connects to as soon as it is launched (Settings); `nil` for none.
+    /// The computer the app connects to when it is launched or comes back from the background
+    /// (Settings); `nil` for none.
     public var launchComputer: ComputerConfiguration? {
         launchComputerID.flatMap { id in records.first { $0.id == id }?.configuration }
     }

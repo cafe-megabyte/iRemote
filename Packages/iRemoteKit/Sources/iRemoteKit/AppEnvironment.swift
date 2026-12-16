@@ -290,6 +290,19 @@ public final class AppEnvironment {
         if !opensThroughVPN { Task { await vpn.stopLeftover() } }
     }
 
+    /// What coming back from the background begins with: a session with the computer chosen in
+    /// Settings, unless one with any computer is open. If the chosen computer's session is over but
+    /// still on screen, it is dialled again.
+    public func connectOnReturn(isDeclined: Bool) {
+        guard !isDeclined, let computer = library.launchComputer else { return }
+        if sessions.sessions.isEmpty {
+            sessions.open(computer)
+            library.activeComputerIDs = sessions.activeComputerIDs
+        } else if let session = sessions.sessions.first(where: { $0.computer.id == computer.id }) {
+            session.reconnectIfOver()
+        }
+    }
+
     /// The computer `-iRemoteAutoConnect` opens: the first saved one, else the demo.
     public var autoConnectComputer: ComputerConfiguration {
         library.records.first?.configuration ?? .demo

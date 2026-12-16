@@ -400,6 +400,41 @@ final class SessionFlowTests: XCTestCase {
     }
 
     @MainActor
+    func testReturningToTheAppConnectsToTheChosenComputer() {
+        let app = XCUIApplication.iRemote()
+        app.buttons["computer-Studio Mac"].waitToExist()
+        openLibraryMenuItem(app, "Settings")
+        app.buttons["launch-computer"].waitToExist().tap()
+        app.buttons["Mac mini"].firstMatch.waitToExist().tap()
+
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 10))
+        app.activate()
+        app.buttons["Done"].waitToExist().tap()
+        app.buttons["computer-Mac mini"].waitToExist()
+        XCTAssertFalse(app.remoteDisplay.waitForExistence(timeout: 2), "nothing connects behind a sheet")
+
+        for _ in 0..<2 {
+            XCUIDevice.shared.press(.home)
+            XCTAssertTrue(app.wait(for: .runningBackground, timeout: 10))
+            app.activate()
+            app.remoteDisplay.waitToExist()
+            XCTAssertTrue(app.waitForRemoteDisplay(containing: "Standard"))
+            app.buttons["close-session"].waitToExist().tap()
+            app.buttons["computer-Mac mini"].waitToExist()
+        }
+
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 10))
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        springboard.icons["iRemote"].firstMatch.waitToExist().press(forDuration: 1.5)
+        springboard.buttons["Open Without Connecting"].waitToExist().tap()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        app.buttons["computer-Mac mini"].waitToExist()
+        XCTAssertFalse(app.remoteDisplay.waitForExistence(timeout: 3), "the icon's menu item leaves the connection out")
+    }
+
+    @MainActor
     func testRedrawKeepsTheSessionOnScreen() {
         let app = XCUIApplication.iRemote(autoConnect: true)
         app.remoteDisplay.waitToExist()

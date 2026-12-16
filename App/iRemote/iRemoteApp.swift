@@ -50,7 +50,7 @@ final class Bootstrap {
         ExternalDisplayController.shared.preferredModeOverride = environment.options.externalDisplayMode
         lifecycle = SessionLifecycle(sessions: environment.sessions, vpn: environment.vpn)
         self.environment = environment
-        environment.connectAtLaunch(isDeclined: HomeScreenAction.declinesConnection)
+        environment.connectAtLaunch(isDeclined: HomeScreenAction.takeDeclinedConnection())
     }
 }
 

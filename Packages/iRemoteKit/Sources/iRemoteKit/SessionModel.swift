@@ -823,6 +823,16 @@ public final class SessionModel: Identifiable {
         beginConnecting(reconnectAttempt: nil)
     }
 
+    /// Starts over if the session has ended, or could not be opened for a reason that may have passed
+    /// (``ConnectionFailure/isWorthRetrying``).
+    func reconnectIfOver() {
+        switch phase {
+        case .ended: reconnect()
+        case .failed(let failure) where failure.isWorthRetrying: reconnect()
+        default: break
+        }
+    }
+
     /// Carries out a recovery action. Actions that need the interface (help, Settings) are the
     /// caller's to handle; this returns `false` for those.
     @discardableResult

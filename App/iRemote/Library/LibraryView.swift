@@ -17,6 +17,7 @@ struct LibraryView: View {
     @State private var pendingDeletion: LibraryModel.Item?
     @State private var showsSettings = false
     @State private var showsSSHKeys = false
+    @State private var wasInBackground = false
     private let addComputerTip = AddComputerTip()
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
@@ -29,8 +30,10 @@ struct LibraryView: View {
     private var support: SupportPrompts { environment.support }
 
     /// The library itself is what the person sees: no session and no sheet is over it.
-    private var isInFront: Bool {
-        sessions.presented == nil && editor == nil && helpTopic == nil && !showsSettings && !showsSSHKeys
+    private var isInFront: Bool { sessions.presented == nil && !showsSheet }
+
+    private var showsSheet: Bool {
+        editor != nil || helpTopic != nil || showsSettings || showsSSHKeys
     }
 
     var body: some View {
@@ -94,7 +97,18 @@ struct LibraryView: View {
         }
         // Restarts a search the system stopped while in the background or behind a session.
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { library.resumeDiscovery() }
+            switch phase {
+            case .background:
+                wasInBackground = true
+            case .active:
+                library.resumeDiscovery()
+                if wasInBackground {
+                    wasInBackground = false
+                    connectOnReturn()
+                }
+            default:
+                break
+            }
         }
         .onChange(of: sessions.presented == nil, initial: true) { _, showsLibrary in
             if showsLibrary { library.resumeDiscovery() }
@@ -260,6 +274,14 @@ struct LibraryView: View {
         Button("Duplicate", systemImage: "plus.square.on.square") { library.duplicate(item.id) }
         Divider()
         Button("Delete", systemImage: "trash", role: .destructive) { BarButtonTipPresenter.dismissShown { pendingDeletion = item } }
+    }
+
+    /// Not while a sheet or a question is up: a session cannot be presented over it, and what the
+    /// person was entering would be in the way.
+    private func connectOnReturn() {
+        let isDeclined = HomeScreenAction.takeDeclinedConnection()
+        guard !showsSheet, pendingDeletion == nil else { return }
+        BarButtonTipPresenter.dismissShown { environment.connectOnReturn(isDeclined: isDeclined) }
     }
 
     private func connect(_ configuration: ComputerConfiguration) {
