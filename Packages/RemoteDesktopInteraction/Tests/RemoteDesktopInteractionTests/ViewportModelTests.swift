@@ -214,6 +214,26 @@ private func isFinite(_ model: ViewportModel) -> Bool {
         #expect(zoomed.mode == .free)
     }
 
+    /// Regression: a wide desktop zoomed on an upright phone could not be moved up or down.
+    @Test func aFreeZoomPansOnTheAxisWhereItFitsToo() {
+        var model = viewport(400, 1000)
+        model.setScale(1, around: ViewPoint(x: 200, y: 500))   // 800 × 600, 200 points above and below
+        #expect(model.origin == ViewPoint(x: -200, y: 200))
+        #expect(model.pan(by: ViewVector(dx: -30, dy: -50)) == ViewVector(dx: -30, dy: -50))
+        // It stays whole in view.
+        model.pan(by: ViewVector(dx: 0, dy: -1e6))
+        #expect(model.contentFrame.minY == 0)
+        model.pan(by: ViewVector(dx: 0, dy: 1e6))
+        #expect(model.contentFrame.maxY == 1000)
+
+        // The two zooms of the menu keep it centred.
+        for mode in [ViewportModel.ZoomMode.fit, .actualSize] {
+            model.setMode(mode)
+            #expect(approximately(model.contentFrame.midY, 500))
+            #expect(model.pan(by: ViewVector(dx: 0, dy: 50)) == .zero)
+        }
+    }
+
     @Test func setScaleIgnoresNonsense() {
         var model = viewport(400, 300)
         let before = model
@@ -333,6 +353,27 @@ private func isFinite(_ model: ViewportModel) -> Bool {
         model.obstructionInsets = .zero
         #expect(!model.isPannable)
         #expect(model.contentFrame.minY == 275)
+    }
+
+    @Test func theKeyboardLeavesAFreeZoomWhereItWasInTheSpaceLeft() {
+        var model = viewport(400, 1000)
+        model.setScale(1, around: ViewPoint(x: 200, y: 500))
+        model.obstructionInsets = ViewInsets(bottom: 300)
+        #expect(model.contentFrame.minY == 50)   // centred still
+        model.obstructionInsets = .zero
+        #expect(model.contentFrame.minY == 200)
+
+        model.pan(by: ViewVector(dx: 0, dy: -100))   // a quarter of the way down the space
+        model.obstructionInsets = ViewInsets(bottom: 300)
+        #expect(model.contentFrame.minY == 25)
+        model.obstructionInsets = .zero
+        #expect(model.contentFrame.minY == 100)
+
+        // Too little space for it, and then enough again: centred.
+        model.obstructionInsets = ViewInsets(bottom: 600)
+        #expect(model.contentFrame.minY <= 0)
+        model.obstructionInsets = .zero
+        #expect(model.contentFrame.minY == 200)
     }
 
     @Test func zoomedContentEdgesReachTheUnobstructedArea() {

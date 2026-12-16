@@ -296,6 +296,27 @@ private func twoUp<I: GestureInterpreter>(
         #expect(rig.log.inputs.isEmpty)
     }
 
+    /// Regression: on an upright phone a pinch that went on as a slide moved the picture sideways only.
+    @Test func aLatchedZoomPansBothWaysOnAnUprightPhone() {
+        func check<I: GestureInterpreter>(_ interpreter: I) {
+            var context = fittedContext()
+            context.viewport.viewSize = ViewSize(width: 400, height: 900)
+            var rig = Rig(interpreter, context)
+            rig.send([sample(0, .began, 150, 450, 0), sample(1, .began, 250, 450, 0)])
+            rig.send([sample(0, .moved, 100, 450, 0.02), sample(1, .moved, 300, 450, 0.02)])
+            let before = rig.context.viewport
+            #expect(before.contentFrame.height < 900)
+            rig.send([sample(0, .moved, 60, 400, 0.04), sample(1, .moved, 260, 400, 0.04)])
+            #expect(approximately(rig.context.viewport.origin.x, before.origin.x - 40))
+            #expect(approximately(rig.context.viewport.origin.y, before.origin.y - 50))
+            rig.send([sample(0, .ended, 60, 400, 0.1), sample(1, .ended, 260, 400, 0.1)])
+            #expect(approximately(rig.context.viewport.origin.y, before.origin.y - 50))
+            #expect(rig.log.inputs.isEmpty)
+        }
+        check(TouchInterpreter())
+        check(TrackpadInterpreter())
+    }
+
     @Test func aScrollThatDriftsApartAFewPointsStaysAScroll() {
         var rig = Rig(TouchInterpreter())
         rig.send([sample(0, .began, 150, 150, 0), sample(1, .began, 200, 150, 0)])

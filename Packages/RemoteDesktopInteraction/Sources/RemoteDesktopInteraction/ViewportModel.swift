@@ -12,10 +12,12 @@ public import RemoteDesktopCore
 /// Rules:
 /// - *Fit* letterboxes inside the safe area only; the software keyboard never rescales the desktop.
 /// - *Fill* covers the whole view, edge to edge.
-/// - On each axis the content is clamped against ``availableRect``: content that fits is centred in
-///   it (so a letterboxed desktop slides up when the keyboard appears); larger content may be panned
-///   until either of its edges reaches the corresponding edge of the available area (so the remote
-///   menu bar and Dock can always be brought out from under bars and the keyboard).
+/// - On each axis the content is clamped against ``availableRect``: larger content may be panned until
+///   either of its edges reaches the corresponding edge of the available area (so the remote menu bar
+///   and Dock can always be brought out from under bars and the keyboard).
+/// - Content that fits on an axis is centred there (so a letterboxed desktop slides up when the
+///   keyboard appears), except in a *free* zoom, which may be panned anywhere inside the available
+///   area: a wide desktop zoomed on an upright phone moves up and down as well as sideways.
 public struct ViewportModel: Sendable, Hashable, Codable {
     public enum ZoomMode: String, Sendable, Hashable, Codable, CaseIterable {
         /// Scale to Fit: the whole display, letterboxed inside the safe area, fitted again whenever
@@ -286,7 +288,8 @@ public struct ViewportModel: Sendable, Hashable, Codable {
         func axis(_ value: Double, lower: Double, upper: Double, extent: Double) -> Double {
             let room = upper - lower
             if extent <= room + Self.tolerance {
-                return lower + (room - extent) / 2
+                guard mode == .free, extent < room else { return lower + (room - extent) / 2 }
+                return min(upper - extent, max(lower, value))
             }
             return min(lower, max(upper - extent, value))
         }
@@ -300,6 +303,8 @@ public struct ViewportModel: Sendable, Hashable, Codable {
         let old = inputs
         change(&inputs)
         guard inputs != old else { return }
+        let oldAvailable = old.availableRect
+        let oldFrame = ViewRect(x: origin.x, y: origin.y, width: old.contentWidth * scale, height: old.contentHeight * scale)
 
         // Which part of the content was in the middle of what the user could see.
         let oldWidth = old.contentWidth * scale
@@ -326,6 +331,27 @@ public struct ViewportModel: Sendable, Hashable, Codable {
             origin = ViewPoint(
                 x: centre.x - anchorX * inputs.contentWidth * scale,
                 y: centre.y - anchorY * inputs.contentHeight * scale
+            )
+        }
+        if mode == .free {
+            // Content that fits keeps its place relative to the space around it, so what was centred
+            // stays centred; content that only now fits is centred.
+            let available = availableRect
+            let frame = contentFrame
+            func axis(_ value: Double, extent: Double, lower: Double, room: Double, oldOffset: Double, oldSlack: Double) -> Double {
+                let slack = room - extent
+                guard slack >= 0 else { return value }
+                return lower + slack * (oldSlack > Self.tolerance ? oldOffset / oldSlack : 0.5)
+            }
+            origin = ViewPoint(
+                x: axis(
+                    origin.x, extent: frame.width, lower: available.minX, room: available.width,
+                    oldOffset: oldFrame.minX - oldAvailable.minX, oldSlack: oldAvailable.width - oldFrame.width
+                ),
+                y: axis(
+                    origin.y, extent: frame.height, lower: available.minY, room: available.height,
+                    oldOffset: oldFrame.minY - oldAvailable.minY, oldSlack: oldAvailable.height - oldFrame.height
+                )
             )
         }
         origin = clampedOrigin(origin)
